@@ -234,7 +234,7 @@ const DA={
  pBR:[800,800,800,800,800,800,800,800],pBR2:[0,0,0,0,0,860,860,860],pcChip:{3:7650},
  rdX:[150,150,150,150,150,150,150,150],rdY:[70,70,70,250,250,250,250,250],mrSel:{},
  mk:{d0:9000,pe:2.2,ae:0.8,thr:80,cso:5,lift:4,decay:75,m2:70},msim:{p:800,n:4,ads:200,two:1},
- loan:{amt:1000,rate:3,type:'balloon',term:8},bond:{q2:0,q3:0},
+ loan:{amt:1000,rate:3,type:'balloon',term:8},bond:{q2:0,q3:0},stl:[],
  pol:{open:30},pcFix:{3:8000},keepHO:300,pcShip:{m:'surf',from:4},rest:{on:1,from:3,p:35,d:'EU',m:'surf'},calc:{d:'EU',u:15000,p:40,n:6,m:'surf'},pbm:'surf',conv:{v:26,c:'EU'},mi:{X:[0,20,20,20,20,20,20,20],Y:[0,0,0,0,0,0,0,0]},now:1,act:{},fxq:{EU:[],BR:[]}};
 function mktY(G,A,r,t){const gy=at(A.gY,Math.max(1,t-1));return Math.round(G.base.Y[r]*(1+G.gpY[r]*gy/100)/G.step.Y[r])*G.step.Y[r]}
 function norm(G,A){const Q=Math.max(1,Math.round(G.quarters)),pad=a=>{while(a.length<Q)a.push(a.length?a[a.length-1]:0);return a};
@@ -274,6 +274,7 @@ function run0(G,A,SEC){
  const CT=(A.contracts||[]).map((c,i)=>({...c,i,u:+c.u||0,p:+c.p||0,from:+c.from,to:+c.to})).filter(c=>c.st==='closed'||(c.st==='plan'&&+A.useAll));
  const active=t=>CT.filter(c=>t>=c.from&&t<=c.to&&cU(c,t)>0);
  const onAt=(pr,r,t)=>P.filter(p=>p.p===pr&&p.r===r&&p.on<=t).length;
+ let stlOut=0;
  const rows=[],miS={X:{US:0,EU:0,BR:0},Y:{US:0,EU:0,BR:0}};
  for(let t=1;t<=Q;t++){
   const fx=fxAt(G,A,t),ev=[],wr=[],g={},PX={X:{rev:0,cogs:0,fr:0,car:0,fix:0,dep:0,mi:0,sell:0,ads:0},Y:{rev:0,cogs:0,cogsChip:0,fr:0,car:0,fix:0,dep:0,mi:0,sell:0,ads:0}};R.forEach(r=>g[r]={rev:0,cogs:0,sell:0,ads:0,fix:0,dep:0,fr:0,car:0,inc:0});
@@ -281,9 +282,14 @@ function run0(G,A,SEC){
   const F={newPlants:[],prodX:{},prodY:{},ship:[],loan:null,bond:0,dep:0,tr:{},w1:null,office:null,price:null,ads:0};
   if(rdX>0&&rdX<G.rdMinX)wr.push(`מו"פ צ'יפים מתחת למינימום של ${G.rdMinX}K SF: אין סיכוי לפטנט`);
   if(rdY>0&&rdY<G.rdMinY)wr.push(`מו"פ מחשבים מתחת למינימום של ${G.rdMinY}K SF: אין סיכוי לפטנט`);
-  let fin=0,prin=0,capex=0,depOut=0,depBack=0;
+  let fin=0,prin=0,capex=0,depOut=0,depBack=0;F.stl=stlOut;
   if(SEC){const sc=Math.max(0,SEC[t-1]||0);h.inc+=sc*G.secRate/100+Math.max(0,hoCash-sc)*G.cashRate/100}else if(cash>0){const kp=Math.min(cash,+A.keepHO||0);h.inc+=kp*G.cashRate/100+(cash-kp)*G.secRate/100}
   if(cash<0)h.int+=-cash*G.scRate/100;
+  (A.stl||[]).forEach(l=>{const q=+l.q,b=+l.back,cur=l.r==='HO'?'SF':l.r,v=(+l.amt||0)*(l.r==='HO'?1:fx[l.r]);if(!(v>0)||!(b>q))return;const who=l.r==='HO'?`${l.src||'הלוואה בין חברות'} למשרד הראשי`:`הלוואה בנקאית קצרה ב${RN[l.r]}`,amtS=l.r==='HO'?k$(v):l$((+l.amt)*1000,l.r);
+   if(t>=q&&t<b)(F.stlA=F.stlA||[]).push({...l,kind:t===q?'new':'renew'});if(t===b)(F.stlA=F.stlA||[]).push({...l,kind:'repay'});
+   if(t===q){fin+=v;stlOut+=v;ev.push(['fin',`${who}: ${amtS}, ${l.rate}% לרבעון, חוזרת ברבעון ${b}${l.r!=='HO'&&b-q>1?' (מחדשים כל רבעון בטופס A3)':''}`])}
+   if(t>=q&&t<b){const i=v*(+l.rate||0)/100;if(l.r==='HO')h.int+=i;else g[l.r].inc-=i}
+   if(t===b){prin+=v;stlOut-=v;ev.push(['fin',`מחזירים ${who}: ${amtS}`])}});
   if(t===1){if(L.amt>0){loan=L.amt;fin+=L.amt;F.loan={...L,term};h.int+=L.amt*lr;ev.push(['fin',`הלוואה ארוכת טווח: ${k$(L.amt)}, ${L.rate}% לרבעון, ${L.type==='balloon'?'בלון, הקרן חוזרת ברבעון '+(1+term):'תשלומים שווים ל־'+term+' רבעונים'} (אפשר רק ברבעון 1)`])}}
   else if(loan>0){const i=loan*lr;h.int+=i;if(L.type==='amort'){const pr=Math.min(loan,pmt-i);prin+=pr;loan-=pr;if(loan<0.01)loan=0}else if(t===1+term){prin+=loan;ev.push(['fin',`פירעון קרן ההלוואה ${k$(loan)}`]);loan=0}}
   if(bond>0)h.int+=bond*G.bondRate/100;
@@ -374,7 +380,7 @@ function run0(G,A,SEC){
  }
  const ar=R.reduce((s,r)=>s+recvR[r].slice(Q+1).reduce((a,b)=>a+b,0),0),ap=R.reduce((s,r)=>s+payR[r].slice(Q+1).reduce((a,b)=>a+b,0),0);
  const inv=R.reduce((s,r)=>s+cv[r]+pv[r],0),plantNet=P.filter(p=>p.q<=Q).reduce((s,p)=>s+p.cost*Math.max(0,1-Math.max(0,Q-p.on+1)*G.dep[p.p]/100),0);
- return {rows,Q,end:{cash,eq:cash+ar+inv+plantNet+depHeld-ap-taxDue-loan-bond}};
+ return {rows,Q,end:{cash,stl:stlOut,eq:cash+ar+inv+plantNet+depHeld-ap-taxDue-loan-bond-stlOut}};
 }
 // price book: chip sold in quarter t (made in t-1) to region d at volume u
 function price(G,A,res,t,d,u,m){
@@ -417,6 +423,7 @@ function migrate(){let ch=false;if(!S.A.m5){S.A.contracts=[JSON.parse(JSON.strin
  if(!S.A.m8){(S.A.contracts||[]).forEach(c=>{if(String(c.co).startsWith('חברה 5')&&c.sched)Object.keys(AIR5).forEach(q=>{if(c.sched[q])c.sched[q].air=AIR5[q]})});if(S.A.rest)S.A.rest.from=6;S.A.m8=1;ch=true}
  if(!S.A.m7){S.A.adsQ=[0,0,0,80,100,120,160,120];S.A.m7=1;ch=true}
  if(!S.A.m15){S.A.plants=S.A.plants||[];const nUX=S.A.plants.filter(p=>p.r==='US'&&p.p==='X').length;if(nUX<3)S.A.plants.push(...Array(3-nUX).fill(0).map(()=>({r:'US',p:'X',q:4})));if(!S.A.plants.some(p=>p.r==='BR'&&p.p==='Y'&&p.buy))S.A.plants.push({r:'BR',p:'Y',q:4,buy:1,m:1.6});S.A.contracts=(S.A.contracts||[]).filter(c=>+c.coNo!==4);S.A.contracts.push(JSON.parse(JSON.stringify(DEAL4)));(S.A.contracts||[]).forEach(c=>{if(+c.coNo===5&&c.sched&&c.sched[7])c.sched[7].air=36000});S.A.m15=1;ch=true}
+ if(!S.A.m16){if(!(S.A.plants||[]).some(p=>p.r==='EU'&&p.p==='X'))S.A.plants.push({r:'EU',p:'X',q:4});S.A.rest={...(S.A.rest||{}),on:1,from:6,p:34.5,d:'EU',m:'air'};S.A.stl=[{r:'US',q:4,back:6,amt:600,rate:4},{r:'BR',q:4,back:6,amt:800,rate:6},{r:'HO',q:4,back:7,amt:1400,rate:3,src:'הלוואה מחברה 5'}];S.A.m16=1;ch=true}
  return ch}
 migrate();norm(S.G,S.A);
 let res=null,pq=Math.max(3,+S.A.now||1);
@@ -563,7 +570,8 @@ function asUI(){plantsUI();
   sel('A.ch.m','מכירות בברזיל דרך',[['cso','משרד מכירות'],['agents','סוכנים']]),inp('A.ch.q','משרד המכירות פעיל מרבעון',{min:2}),inp('A.ch.o','משרדים אזוריים',{min:0}),
   inp('A.varX.US',"עלות משתנה לצ'יפ בארה\"ב ($)",{step:.5}),inp('A.varY.BR','עלות משתנה למחשב בברזיל (R$)',{step:5}),inp('A.pol.open','מחיר פתיחה: כמה מעל המחיר המוביל (%)',{step:5}),
   inp('A.loan.amt','הלוואה ברבעון 1 (K SF, 1,000–5,000)',{step:250}),inp('A.loan.rate','ריבית ההלוואה (% לרבעון)',{step:.5}),sel('A.loan.type','סוג ההלוואה',[['balloon','בלון'],['amort','תשלומים שווים']]),inp('A.loan.term','תקופה (רבעונים)'),
-  inp('A.bond.q2','אג"ח ברבעון 2 (K SF)',{step:250}),inp('A.bond.q3','אג"ח ברבעון 3 (K SF)',{step:250})].join('');
+  inp('A.bond.q2','אג"ח ברבעון 2 (K SF)',{step:250}),inp('A.bond.q3','אג"ח ברבעון 3 (K SF)',{step:250}),
+   ...(S.A.stl||[]).flatMap((l,i)=>{const nm=l.r==='HO'?(l.src||'הלוואה בין חברות')+' (K SF)':`הלוואה קצרה ב${RN[l.r]} (K ${CUR[l.r]})`;return [inp(`A.stl.${i}.amt`,nm,{step:50}),inp(`A.stl.${i}.rate`,'ריבית (% לרבעון)',{step:.5}),inp(`A.stl.${i}.q`,'נלקחת ברבעון',{min:1}),inp(`A.stl.${i}.back`,'מוחזרת ברבעון',{min:2})]})].join('');
  $('#rules').innerHTML=[inp('G.capital','הון התחלתי (K SF)'),inp('G.fx.EU','שער €'),inp('G.fx.BR','שער R$'),inp('G.tax.US','מס ארה"ב (%)'),inp('G.tax.EU','מס אירופה (%)'),inp('G.tax.BR','מס ברזיל (%)'),inp('G.taxHO','מס משרד ראשי (%)'),
   inp('G.carry.X.US',"החזקת צ'יפ לרבעון ($)",{step:.1}),inp('G.air.US.US','שילוח אווירי בתוך ארה"ב ($)',{step:.1}),inp('G.air.US.EU','שילוח אווירי לאירופה ($)',{step:.1}),inp('G.air.US.BR','שילוח אווירי לברזיל ($)',{step:.1}),
   inp('G.dep.X',"פחת מפעל צ'יפים (% לרבעון)"),inp('G.dep.Y','פחת מפעל מחשבים (% לרבעון)'),inp('G.gcX',"עליית עלות לכל דרג צ'יפ (%)"),inp('G.gcY','עליית עלות לכל דרג מחשב (%)'),inp('G.scRate','אשראי ספקים (% לרבעון)')].join('')}
@@ -712,6 +720,8 @@ function decHTML(t){const r=res.rows[t-1],F=r.F,G=S.G,A=S.A,nx=res.rows[t],rows=
  add('משרד ראשי','מחקרי שוק','H1',r.mrl.map(x=>`<b>${x.n}</b>`).join(', '));
  if(F.loan)add('משרד ראשי','הלוואה ארוכת טווח','H3',`<b>${F.loan.amt}</b> אלף SF, ${F.loan.rate}%, בלון ל־${F.loan.term} רבעונים`);
  if(F.bond)add('משרד ראשי','אג"ח','H2',`<b>${F.bond}</b> אלף SF`);
+  (F.stlA||[]).forEach(l=>{const ho=l.r==='HO',amt=`<b>${l.amt}</b> אלף ${ho?'SF':CUR[l.r]}`;if(ho){if(l.kind==='new')add('משרד ראשי',l.src||'הלוואה בין חברות','L1',`${amt}, ${l.rate}% לרבעון, חוזרת ברבעון ${l.back}. החוזה נרשם אצל המנחה, והמלווה מגיש את הטפסים`);else if(l.kind==='repay')add('משרד ראשי','החזר '+(l.src||'הלוואה בין חברות'),'L2',`${amt}`);return}
+   const f='A3 · '+RN[l.r];if(l.kind==='repay')add('כסף','הלוואה בנקאית קצרה: לא מחדשים',f,`${amt} חוזרים לבנק`);else add('כסף',l.kind==='new'?'הלוואה בנקאית קצרה':'חידוש הלוואה בנקאית קצרה',f,`B ${amt}, ${l.rate}% לרבעון. הבנק חותך אוטומטית אם זה מעל המסגרת לפי ההון החוזר`)});
  add('משרד ראשי','ניירות ערך ממשלתיים','H2',F.sec>0?`<b>${F.sec}</b> אלף SF, מטבע 4 (פרנק)`:'0, אין עודף במשרד הראשי ברבעון הזה');
  R.forEach(k=>{const tr=F.tr[k]||{};if(tr.f>0)add('כסף','העברה מהמשרד הראשי','W3 + A3 · '+RN[k],`<b>${Math.round(tr.f)}</b> אלף ${CNAME[CN[k]]} (קונים במשרד הראשי ב־W3 ושולחים ב־A3, F)`);if(tr.back>0)add('כסף','החזרה למשרד הראשי','A3 · '+RN[k],`<b>${Math.round(tr.back)}</b> אלף ${CNAME[CN[k]]} (R)`)});
  if(F.dep>0)add('כסף','פיקדון בברזיל','A3 · ברזיל',`<b>${Math.round(F.dep)}</b> אלף ריאל (I), חובה עד רבעון ${G.brDepLastQ}`);
