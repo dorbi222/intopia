@@ -221,7 +221,7 @@ const DG={quarters:8,capital:8000,fx:{US:1,EU:1.5,BR:0.5},scRate:7,cashRate:0.5,
 const CONV=[[1,2,3,0,0,0,0,0,0,0],[1,1,2,3,4,0,0,0,0,0],[1,1,2,2,3,0,0,0,0,0],[0,1,1,2,2,3,3,5,0,0],[0,1,1,1,2,3,3,4,0,0],[0,0,0,1,1,2,2,3,0,0],[0,0,0,0,0,2,2,2,3,0],[0,0,0,0,0,1,1,2,3,0],[0,0,0,0,0,0,0,1,2,3],[0,0,0,0,0,0,0,0,1,2]];
 const at=(a,t)=>a[Math.max(0,Math.min(t-1,a.length-1))];
 const DA={
- plants:[{r:'US',p:'X',q:1},{r:'BR',p:'Y',q:2},{r:'US',p:'X',q:4},{r:'BR',p:'Y',q:4,buy:1,m:1.6}],
+ plants:[{r:'US',p:'X',q:1},{r:'BR',p:'Y',q:2},{r:'US',p:'X',q:4},{r:'US',p:'X',q:4},{r:'BR',p:'Y',q:4,buy:1,m:1.6}],
  contracts:[
   {co:'יצרן מחשבים באירופה 1',d:'EU',from:3,to:8,u:15000,p:40,st:'plan',mode:'surf'},
   {co:'יצרן מחשבים באירופה 2',d:'EU',from:3,to:8,u:10000,p:40,st:'plan',mode:'surf'},
@@ -404,8 +404,9 @@ const KEY='intopia-v2',clone=o=>JSON.parse(JSON.stringify(o)),$=s=>document.quer
 const deep=(d,v)=>{if(v===undefined)return d;if(d&&typeof d==='object'&&!Array.isArray(d)&&v&&typeof v==='object'&&!Array.isArray(v)){const o={...d};Object.keys(v).forEach(k=>o[k]=deep(d[k],v[k]));return o}return v};
 let S={G:clone(DG),A:clone(DA)};
 try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.G&&j.A){S.G=deep(clone(DG),j.G);S.A=deep(clone(DA),j.A)}}catch(e){}
-const AIR5={3:30000,4:31300,5:36000,6:36000,7:3650};const DEAL5={co:'חברה 5 (ברק ניב)',coNo:5,d:'EU',from:3,to:7,u:36000,p:25,cur:'EU',pay:[50,50,0],mode:'mix',st:'closed',sched:{3:{u:30000,p:25,air:30000},4:{u:36000,p:25,air:31300},5:{u:36000,p:25,air:36000},6:{u:36000,p:28,air:36000},7:{u:36000,p:28,air:0}}};
-function migrate(){let ch=false;if(!S.A.m5){S.A.contracts=[JSON.parse(JSON.stringify(DEAL5))];S.A.m5=1;ch=true}
+const AIR5={3:30000,4:31300,5:36000,6:36000,7:36000};const DEAL5={co:'חברה 5 (ברק ניב)',coNo:5,d:'EU',from:3,to:7,u:36000,p:25,cur:'EU',pay:[50,50,0],mode:'mix',st:'closed',sched:{3:{u:30000,p:25,air:30000},4:{u:36000,p:25,air:31300},5:{u:36000,p:25,air:36000},6:{u:36000,p:28,air:36000},7:{u:36000,p:28,air:36000}}};
+const DEAL4={co:'חברה 4 (תום בק)',coNo:4,d:'EU',from:6,to:8,u:100000,p:23,cur:'EU',pay:[50,50,0],mode:'air',st:'closed',sched:{6:{u:100000,p:23,air:100000},7:{u:100000,p:26,air:100000},8:{u:100000,p:26,air:100000}}};
+function migrate(){let ch=false;if(!S.A.m5){S.A.contracts=[JSON.parse(JSON.stringify(DEAL5)),JSON.parse(JSON.stringify(DEAL4))];S.A.m5=1;ch=true}
  if(!S.A.m6){(S.A.contracts||[]).forEach(c=>{if(String(c.co).startsWith('חברה 5')&&c.sched){c.coNo=5;c.mode='mix';Object.keys(AIR5).forEach(q=>{if(c.sched[q])c.sched[q].air=AIR5[q]})}});S.A.pcShip={m:'surf',from:4};S.A.rdX=Array(8).fill(150);S.A.rdY=Array(8).fill(70);S.A.m6=1;ch=true}
  if(!S.A.m14){S.A.plants=[{r:'US',p:'X',q:1},{r:'BR',p:'Y',q:2},{r:'US',p:'X',q:4},{r:'BR',p:'Y',q:4,buy:1,m:1.6}];S.A.util=100;S.A.pcChip={3:7650};S.A.dual={on:1,from:5};S.A.pBR=[800,800,800,800,800,800,800,800];S.A.pBR2=[0,0,0,0,0,860,860,860];S.A.adsQ=[0,0,0,150,200,200,200,160];S.A.chO={5:4};S.A.rdY=[70,70,70,250,250,250,250,250];S.A.mk={...(S.A.mk||{}),m2:70};S.A.msim={p:800,n:4,ads:200,two:1};S.G.csoOpen={US:10,EU:10,BR:10};(S.A.contracts||[]).forEach(c=>{if(String(c.co).startsWith('חברה 5')&&c.sched){c.sched[5].air=36000;c.sched[6].air=36000;c.sched[7].air=3650}});S.A.m14=1;S.A.m13=1;S.A.m12=1;ch=true}
  if(!S.A.m13){S.A.varX={...S.A.varX,US:8.53};S.A.varY={...S.A.varY,BR:180};S.G.gcX=3;S.A.loan={...S.A.loan,rate:3,term:8};S.A.pcFix={3:8000};S.A.act={...(S.A.act||{}),1:{net:-161.2,cash:6839.5},2:{net:-441.9,cash:5115.2},3:{net:237.3,cash:4692.5}};S.A.now=4;S.A.m13=1;ch=true}
@@ -415,6 +416,7 @@ function migrate(){let ch=false;if(!S.A.m5){S.A.contracts=[JSON.parse(JSON.strin
  if(!S.A.m9){(S.A.contracts||[]).forEach(c=>{if(String(c.co).startsWith('חברה 5')&&c.sched)Object.keys(AIR5).forEach(q=>{if(c.sched[q])c.sched[q].air=AIR5[q]})});S.A.util=8000/90;S.A.m9=1;S.A.m8=1;ch=true}
  if(!S.A.m8){(S.A.contracts||[]).forEach(c=>{if(String(c.co).startsWith('חברה 5')&&c.sched)Object.keys(AIR5).forEach(q=>{if(c.sched[q])c.sched[q].air=AIR5[q]})});if(S.A.rest)S.A.rest.from=6;S.A.m8=1;ch=true}
  if(!S.A.m7){S.A.adsQ=[0,0,0,80,100,120,160,120];S.A.m7=1;ch=true}
+ if(!S.A.m15){S.A.plants=S.A.plants||[];const nUX=S.A.plants.filter(p=>p.r==='US'&&p.p==='X').length;if(nUX<3)S.A.plants.push(...Array(3-nUX).fill(0).map(()=>({r:'US',p:'X',q:4})));if(!S.A.plants.some(p=>p.r==='BR'&&p.p==='Y'&&p.buy))S.A.plants.push({r:'BR',p:'Y',q:4,buy:1,m:1.6});S.A.contracts=(S.A.contracts||[]).filter(c=>+c.coNo!==4);S.A.contracts.push(JSON.parse(JSON.stringify(DEAL4)));(S.A.contracts||[]).forEach(c=>{if(+c.coNo===5&&c.sched&&c.sched[7])c.sched[7].air=36000});S.A.m15=1;ch=true}
  return ch}
 migrate();norm(S.G,S.A);
 let res=null,pq=Math.max(3,+S.A.now||1);
@@ -810,7 +812,7 @@ const RES={
  plants:[
   ['חברה 1',[1,0,0,2,0,0],'צ\'יפים בארה"ב, מחשבים באירופה'],
   ['חברה 2',[2,1,0,0,0,0],'צ\'יפים ומחשבים בארה"ב. מוכרת צ\'יפים לחברות'],
-  ['חברה 3 (אנחנו)',[1,0,0,0,0,1],'מפעל צ\'יפים שני בארה"ב נבנה ברבעון 4 ומייצר מרבעון 5'],
+  ['חברה 3 (אנחנו)',[1,0,0,0,0,1],'שני מפעלי צ\'יפים חדשים בארה"ב נבנים ברבעון 4 ומייצרים מרבעון 5 (3 סה"כ, המקסימום)'],
   ['חברה 4',[0,1,0,3,0,0],'אין לה מפעל צ\'יפים. קונה הכל'],
   ['חברה 5',[0,0,0,2,0,0],'אין לה מפעל צ\'יפים. הקונה שלנו'],
   ['חברה 6',[1,1,0,1,0,0],''],
