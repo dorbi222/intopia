@@ -423,8 +423,9 @@ function migrate(){let ch=false;if(!S.A.m5){S.A.contracts=[JSON.parse(JSON.strin
  if(!S.A.m8){(S.A.contracts||[]).forEach(c=>{if(String(c.co).startsWith('חברה 5')&&c.sched)Object.keys(AIR5).forEach(q=>{if(c.sched[q])c.sched[q].air=AIR5[q]})});if(S.A.rest)S.A.rest.from=6;S.A.m8=1;ch=true}
  if(!S.A.m7){S.A.adsQ=[0,0,0,80,100,120,160,120];S.A.m7=1;ch=true}
  if(!S.A.m15){S.A.plants=S.A.plants||[];const nUX=S.A.plants.filter(p=>p.r==='US'&&p.p==='X').length;if(nUX<3)S.A.plants.push(...Array(3-nUX).fill(0).map(()=>({r:'US',p:'X',q:4})));if(!S.A.plants.some(p=>p.r==='BR'&&p.p==='Y'&&p.buy))S.A.plants.push({r:'BR',p:'Y',q:4,buy:1,m:1.6});S.A.contracts=(S.A.contracts||[]).filter(c=>+c.coNo!==4);S.A.contracts.push(JSON.parse(JSON.stringify(DEAL4)));(S.A.contracts||[]).forEach(c=>{if(+c.coNo===5&&c.sched&&c.sched[7])c.sched[7].air=36000});S.A.m15=1;ch=true}
- if(!S.A.m16){if(!(S.A.plants||[]).some(p=>p.r==='EU'&&p.p==='X'))S.A.plants.push({r:'EU',p:'X',q:4});S.A.rest={...(S.A.rest||{}),on:1,from:6,p:34.5,d:'EU',m:'air'};S.A.stl=[{r:'US',q:4,back:6,amt:600,rate:4},{r:'BR',q:4,back:6,amt:800,rate:6}];S.A.m16=1;ch=true}
+ if(!S.A.m16){if(!(S.A.plants||[]).some(p=>p.r==='EU'&&p.p==='X'))S.A.plants.push({r:'EU',p:'X',q:4});S.A.rest={...(S.A.rest||{}),on:1,from:6,p:34.5,d:'EU',m:'air'};S.A.stl=[{r:'US',q:4,back:6,amt:375,rate:4},{r:'BR',q:4,back:6,amt:850,rate:6}];S.A.m16=1;ch=true}
  if(!S.A.m17){S.A.stl=(S.A.stl||[]).filter(l=>l.r!=='HO');S.A.m17=1;ch=true}
+ if(!S.A.m18){S.A.stl=[{r:'US',q:4,back:6,amt:375,rate:4},{r:'BR',q:4,back:6,amt:850,rate:6}];S.A.m18=1;ch=true}
  return ch}
 migrate();norm(S.G,S.A);
 let res=null,pq=Math.max(3,+S.A.now||1);
