@@ -221,7 +221,7 @@ const DG={quarters:8,capital:8000,fx:{US:1,EU:1.5,BR:0.5},scRate:7,cashRate:0.5,
  surfBp:{US:{US:18000,EU:20000,BR:12000},EU:{US:20000,EU:19000,BR:12000},BR:{US:16000,EU:16000,BR:12000}},
  airBp:{US:{US:10000,EU:10000,BR:6000},EU:{US:10000,EU:10000,BR:6000},BR:{US:8000,EU:8000,BR:6000}},
  base:{Y:{US:155,EU:130,BR:800}},step:{Y:{US:5,EU:10,BR:20}},gpY:{US:8,EU:5,BR:3},
- gcX:3,gcY:5,obs:{X:{US:3,EU:2,BR:1.5},Y:{US:2,EU:1.5,BR:1}},miMax:{X:{US:15,EU:10,BR:6},Y:{US:10,EU:7,BR:4}},miK:{X:60,Y:120},miKeep:50,brCap:1400,lossCarry:{US:60,EU:30,BR:0,HO:100},w1Pct:10,rdMinX:40,rdMinY:70,bondRate:5.8,bondTerm:10,bondMax:2000};
+ gcX:3,gcY:5,obs:{X:{US:3,EU:2,BR:1.5},Y:{US:2,EU:1.5,BR:1}},miMax:{X:{US:15,EU:10,BR:6},Y:{US:10,EU:7,BR:4}},miK:{X:60,Y:120},miKeep:50,brCap:1400,lossCarry:{US:60,EU:30,BR:0,HO:100},w1Pct:10,rdMinX:40,rdMinY:70,rdFloor:200,bondRate:5.8,bondTerm:10,bondMax:2000};
 const CONV=[[1,2,3,0,0,0,0,0,0,0],[1,1,2,3,4,0,0,0,0,0],[1,1,2,2,3,0,0,0,0,0],[0,1,1,2,2,3,3,5,0,0],[0,1,1,1,2,3,3,4,0,0],[0,0,0,1,1,2,2,3,0,0],[0,0,0,0,0,2,2,2,3,0],[0,0,0,0,0,1,1,2,3,0],[0,0,0,0,0,0,0,1,2,3],[0,0,0,0,0,0,0,0,1,2]];
 const at=(a,t)=>a[Math.max(0,Math.min(t-1,a.length-1))];
 const DA={
@@ -285,6 +285,7 @@ function run0(G,A,SEC){
   const fx=fxAt(G,A,t),ev=[],wr=[],g={},PX={X:{rev:0,cogs:0,fr:0,car:0,fix:0,dep:0,mi:0,sell:0,ads:0},Y:{rev:0,cogs:0,cogsChip:0,fr:0,car:0,fix:0,dep:0,mi:0,sell:0,ads:0}};R.forEach(r=>g[r]={rev:0,cogs:0,sell:0,ads:0,fix:0,dep:0,fr:0,car:0,inc:0});
   const rdX=+at(A.rdX,t)||0,rdY=+at(A.rdY,t)||0,mrl=mrList(G,A,t,Q),mr=mrl.reduce((s,x)=>s+x.c,0),h={rd:rdX+rdY,mr,int:0,inc:0};
   const F={newPlants:[],prodX:{},prodY:{},ship:[],loan:null,bond:0,dep:0,tr:{},w1:null,office:null,price:null,ads:0};
+  if(t>=+A.now&&rdX<(G.rdFloor||0))wr.push(`מו"פ צ'יפים ${k$(rdX)}: מתחת לכלל של הצוות (לפחות ${k$(G.rdFloor)} לכל מוצר)`);if(t>=+A.now&&rdY<(G.rdFloor||0))wr.push(`מו"פ מחשבים ${k$(rdY)}: מתחת לכלל של הצוות (לפחות ${k$(G.rdFloor)} לכל מוצר)`);
   if(rdX>0&&rdX<G.rdMinX)wr.push(`מו"פ צ'יפים מתחת למינימום של ${G.rdMinX}K SF: אין סיכוי לפטנט`);
   if(rdY>0&&rdY<G.rdMinY)wr.push(`מו"פ מחשבים מתחת למינימום של ${G.rdMinY}K SF: אין סיכוי לפטנט`);
   let fin=0,prin=0,capex=0,depOut=0,depBack=0;F.stl=stlOut;
@@ -454,6 +455,7 @@ function migrate(){let ch=false;if(!S.A.m5){S.A.contracts=[JSON.parse(JSON.strin
    bal:{ar:{US:[586.9,0],EU:[0,0],BR:[960,1280]},ap:{US:[323.8,0],EU:[0,0],BR:[789.6,648]},tax:{US:155.5,EU:0,BR:544.1,HO:0},
     inv:{X:{US:[50000,539.7],EU:[0,0],BR:[8350,89]},Y:{BR:[18000,1827.3,207.3]}},reg:{US:151.4,EU:15.1,BR:152.2}}});
   S.A.mrSel={...(S.A.mrSel||{}),4:[2,81,41]};S.A.now=5;S.A.m19=1;ch=true}
+ if(!S.A.m22){const n=+S.A.now||5;['rdX','rdY'].forEach(k=>{S.A[k]=(S.A[k]||[]).map((v,i)=>i+1>=n?Math.max(200,+v||0):v)});S.A.m22=1;ch=true}
  if(!S.A.m21){S.A.lic=[{q:5,amt:1037,what:'מכרז פטנט X2 (ייצור X2 כבר ברבעון 5, חובה לחוזה של חברה 4)'}];S.A.stl=(S.A.stl||[]).filter(l=>!(l.r==='BR'&&+l.q===5));S.A.stl.push({r:'BR',q:5,back:7,amt:1150,rate:6});S.A.m21=1;ch=true}
  if(!S.A.m20){const a=S.A.act&&S.A.act[4];if(a&&a.bal){a.bal.ctrl={US:5700,EU:1515,BR:2600};a.bal.re={US:243.6,EU:0.1,BR:1237.8}}S.A.w1on=1;S.A.m20=1;ch=true}
  return ch}
