@@ -221,7 +221,7 @@ const DG={quarters:8,capital:8000,fx:{US:1,EU:1.5,BR:0.5},scRate:7,cashRate:0.5,
  surfBp:{US:{US:18000,EU:20000,BR:12000},EU:{US:20000,EU:19000,BR:12000},BR:{US:16000,EU:16000,BR:12000}},
  airBp:{US:{US:10000,EU:10000,BR:6000},EU:{US:10000,EU:10000,BR:6000},BR:{US:8000,EU:8000,BR:6000}},
  base:{Y:{US:155,EU:130,BR:800}},step:{Y:{US:5,EU:10,BR:20}},gpY:{US:8,EU:5,BR:3},
- gcX:3,gcY:5,obs:{X:{US:3,EU:2,BR:1.5},Y:{US:2,EU:1.5,BR:1}},miMax:{X:{US:15,EU:10,BR:6},Y:{US:10,EU:7,BR:4}},miK:{X:60,Y:120},miKeep:50,brCap:1400,rdMinX:40,rdMinY:70,bondRate:5.8,bondTerm:10,bondMax:2000};
+ gcX:3,gcY:5,obs:{X:{US:3,EU:2,BR:1.5},Y:{US:2,EU:1.5,BR:1}},miMax:{X:{US:15,EU:10,BR:6},Y:{US:10,EU:7,BR:4}},miK:{X:60,Y:120},miKeep:50,brCap:1400,lossCarry:{US:60,EU:30,BR:0,HO:100},w1Pct:10,rdMinX:40,rdMinY:70,bondRate:5.8,bondTerm:10,bondMax:2000};
 const CONV=[[1,2,3,0,0,0,0,0,0,0],[1,1,2,3,4,0,0,0,0,0],[1,1,2,2,3,0,0,0,0,0],[0,1,1,2,2,3,3,5,0,0],[0,1,1,1,2,3,3,4,0,0],[0,0,0,1,1,2,2,3,0,0],[0,0,0,0,0,2,2,2,3,0],[0,0,0,0,0,1,1,2,3,0],[0,0,0,0,0,0,0,1,2,3],[0,0,0,0,0,0,0,0,1,2]];
 const at=(a,t)=>a[Math.max(0,Math.min(t-1,a.length-1))];
 const DA={
@@ -272,7 +272,7 @@ function run0(G,A,SEC){
  const recvR={},payR={};R.forEach(r=>{recvR[r]=Array(Q+5).fill(0);payR[r]=Array(Q+5).fill(0)});
  const sched=(arr,t,v,r)=>{const pt=G.cashPat[r];for(let k=0;k<3;k++)arr[r][t+k]+=v*pt[k]/100};
  const ci={US:0,EU:0,BR:0},cv={US:0,EU:0,BR:0},pi={US:0,EU:0,BR:0},pv={US:0,EU:0,BR:0},pvc={US:0,EU:0,BR:0},avg=r=>ci[r]>0?cv[r]/ci[r]:0;
- const carryL={US:0,EU:0,BR:0,HO:0},soldEver={US:0,EU:0,BR:0},regCash={US:0,EU:0,BR:0},ctrl={US:0,EU:0,BR:0},taxR={US:0,EU:0,BR:0},taxPrev={US:0,EU:0,BR:0,HO:0};
+ const carryL={US:0,EU:0,BR:0,HO:0},soldEver={US:0,EU:0,BR:0},regCash={US:0,EU:0,BR:0},ctrl={US:0,EU:0,BR:0},reA={US:0,EU:0,BR:0},taxR={US:0,EU:0,BR:0},taxPrev={US:0,EU:0,BR:0,HO:0};
  let hoCash=G.capital,cash=G.capital,taxDue=0,loan=0,bond=0,depHeld=0;
  const L=A.loan,lr=L.rate/100,term=Math.max(1,Math.round(L.term)),pmt=L.type==='amort'&&L.amt>0?L.amt*lr/(1-Math.pow(1+lr,-term)):0;
  const CT=(A.contracts||[]).map((c,i)=>({...c,i,u:+c.u||0,p:+c.p||0,from:+c.from,to:+c.to})).filter(c=>c.st==='closed'||(c.st==='plan'&&+A.useAll));
@@ -281,6 +281,7 @@ function run0(G,A,SEC){
  let stlOut=0;
  const rows=[],miS={X:{US:0,EU:0,BR:0},Y:{US:0,EU:0,BR:0}};
  for(let t=1;t<=Q;t++){
+  const ctrl0={...ctrl};
   const fx=fxAt(G,A,t),ev=[],wr=[],g={},PX={X:{rev:0,cogs:0,fr:0,car:0,fix:0,dep:0,mi:0,sell:0,ads:0},Y:{rev:0,cogs:0,cogsChip:0,fr:0,car:0,fix:0,dep:0,mi:0,sell:0,ads:0}};R.forEach(r=>g[r]={rev:0,cogs:0,sell:0,ads:0,fix:0,dep:0,fr:0,car:0,inc:0});
   const rdX=+at(A.rdX,t)||0,rdY=+at(A.rdY,t)||0,mrl=mrList(G,A,t,Q),mr=mrl.reduce((s,x)=>s+x.c,0),h={rd:rdX+rdY,mr,int:0,inc:0};
   const F={newPlants:[],prodX:{},prodY:{},ship:[],loan:null,bond:0,dep:0,tr:{},w1:null,office:null,price:null,ads:0};
@@ -311,10 +312,11 @@ function run0(G,A,SEC){
    R.forEach(r=>{const ls=P.filter(p=>p.p===pr&&p.r===r&&p.on<=t),age=ls.length?ls.reduce((s,p)=>s+(t-p.on),0)/ls.length:0;red[pr][r]=G.miMax[pr][r]*(1-Math.exp(-miS[pr][r]/G.miK[pr]));mult[pr][r]=(1+G.obs[pr][r]*age/100)*(1-red[pr][r]/100)})});
   // PC production
   const gxs=at(A.gX,Math.max(1,t-1)),gy=at(A.gY,t),gys=at(A.gY,Math.max(1,t-1)),dualOn=!!(A.dual&&+A.dual.on&&t>=+A.dual.from),gyS=Math.max(0,gy-1),cpD=CONV[gxs]?.[gy]||0,cpS=CONV[gxs]?.[gyS]||0,cp=dualOn&&cpS&&cpD?(cpS+cpD)/2:cpD;
+  F.avgX={};R.forEach(r=>F.avgX[r]=ci[r]>0?Math.ceil(cv[r]/ci[r]*1000/fx[r]*100)/100:0);
   const made={US:0,EU:0,BR:0},pcChip={US:0,EU:0,BR:0};let toPC=0,shipPC=0;
   R.forEach(d=>{const n=on.Y[d];if(!n)return;const fx0=A.pcFix&&A.pcFix[t]&&d==='BR',plan=fx0?+A.pcFix[t]:Math.round(n*G.cap.Y[d]*A.util/100);if(dualOn&&n>=2&&!(cpS&&cpD))wr.push(`צ'יפ X${gxs} לא מתאים לשני הדגמים Y${gyS} ו־Y${gy}`);if(!cp){wr.push(`צ'יפ X${gxs} לא מתאים למחשב Y${gy}: אין ייצור מחשבים`);return}
    let need=fx0&&A.pcChip&&A.pcChip[t]?+A.pcChip[t]:plan*cp,got=0;const use=(o,u)=>{if(u<=0)return;const v=u*avg(o);ci[o]-=u;cv[o]-=v;got+=u;pcChip[d]+=v;toPC+=u;
-    if(o!==d){const sea=A.pcShip&&A.pcShip.m==='surf'&&t>=+A.pcShip.from,sU=sea?Math.min(u,seaBR):0,aU=u-sU;seaBR-=sU;[['surf',sU],['air',aU]].forEach(([pm,uu])=>{if(uu<=0)return;const vv=v*uu/u,f=uu*(pm==='surf'?surfU(G,o,d,uu):airU(G,o,d,uu))*fx[o]/1000;g[o].fr+=f;PX.Y.fr+=f;shipPC+=uu;F.ship.push({o,d,u:uu,g:gxs,mode:pm,tp:(vv+f)*1000/uu/fx[o],fr:f});ev.push(['ship',`${pm==='surf'?'מגיעים בים (נשלחו ברבעון הקודם)':'שולחים באוויר'} ${nu(uu)} צ'יפים מ${RN[o]} למפעל המחשבים ב${RN[d]}: ${k$(f)}`])})}};
+    if(o!==d){const sea=A.pcShip&&A.pcShip.m==='surf'&&t>=+A.pcShip.from,sU=sea?Math.min(u,seaBR):0,aU=u-sU;seaBR-=sU;[['surf',sU],['air',aU]].forEach(([pm,uu])=>{if(uu<=0)return;const vv=v*uu/u,f=uu*(pm==='surf'?surfU(G,o,d,uu):airU(G,o,d,uu))*fx[o]/1000;g[o].fr+=f;PX.Y.fr+=f;shipPC+=uu;F.ship.push({o,d,u:uu,g:gxs,mode:pm,tp:Math.ceil(vv*1000/uu/fx[o]*100)/100,fr:f,frU:f*1000/uu/fx[o]});ev.push(['ship',`${pm==='surf'?'מגיעים בים (נשלחו ברבעון הקודם)':'שולחים באוויר'} ${nu(uu)} צ'יפים מ${RN[o]} למפעל המחשבים ב${RN[d]}: ${k$(f)}`])})}};
    use(d,Math.min(ci[d],need));R.filter(o=>o!==d).sort((a,b)=>G.air[a][d]*fx[a]-G.air[b][d]*fx[b]).forEach(o=>use(o,Math.min(ci[o],need-got)));
    made[d]=fx0?plan:Math.min(plan,Math.floor(got/cp));if(made[d]<plan&&!fx0)wr.push(made[d]?`חסרים צ'יפים ב${RN[d]}: מייצרים ${nu(made[d])} מחשבים מתוך ${nu(plan)}`:`מפעל המחשבים ב${RN[d]} עומד: אין צ'יפים`)});
   // PC sales from opening stock
@@ -364,12 +366,18 @@ function run0(G,A,SEC){
   // profit and tax
   ['X','Y'].forEach(pr=>R.forEach(r=>{PX[pr].fix+=fixR[pr][r];PX[pr].dep+=depR[pr][r]}));
   const prof={};R.forEach(r=>{const x=g[r];prof[r]=x.rev+x.inc-x.cogs-x.sell-x.ads-x.fix-x.dep-x.fr-x.car-(x.mi||0)});prof.HO=h.inc-h.rd-h.mr-h.int;
-  let tax=0;const taxK={};[...R,'HO'].forEach(k=>{const rate=k==='HO'?G.taxHO:G.tax[k],tb=prof[k]-carryL[k];carryL[k]=tb<0?-tb:0;taxK[k]=tb>0?tb*rate/100:0;tax+=taxK[k]});
-  R.forEach(r=>{const x=g[r];const out=payR[r][t]+capR[r]+(r==='BR'?depOut:0)+x.sell+x.ads+x.fix+x.fr+x.car+(x.mi||0)+taxPrev[r],inn=recvR[r][t]+(r==='BR'?depBack:0)+x.inc;
+  // W1: one area per quarter, up to w1Pct% of that area's HO Control at the end of last quarter. pick the area that saves the most tax; never more than its profit
+  {const hoTb=prof.HO-carryL.HO,lc=G.lossCarry||{};
+   // saving = tax on the area profit it removes now + tax the carried-forward loss saves next quarter (if any) − extra tax at HO (HO usually has a loss from R&D, so often 0)
+   const val=(r,amt)=>{const tb=Math.max(0,prof[r]-carryL[r]),inP=Math.min(amt,tb),ex=amt-inP;return inP*G.tax[r]/100+ex*((lc[r]??100)/100)*G.tax[r]/100-(Math.max(0,hoTb+amt)-Math.max(0,hoTb))*G.taxHO/100};
+   const opt=R.map(r=>{const cap=Math.max(0,ctrl0[r]*G.w1Pct/100),tb=Math.max(0,prof[r]-carryL[r]),c=[cap,Math.min(cap,tb)].map(a=>({r,amt:a,save:val(r,a)})).sort((a,b)=>b.save-a.save)[0];return c}).filter(o=>o.amt>=50&&o.save>0).sort((a,b)=>b.save-a.save)[0];
+   if(opt&&+A.w1on!==0){const lcA=Math.floor(opt.amt/fx[opt.r]);opt.amt=lcA*fx[opt.r];opt.save=val(opt.r,opt.amt);prof[opt.r]-=opt.amt;prof.HO+=opt.amt;g[opt.r].w1=opt.amt;h.w1=opt.amt;F.w1={r:opt.r,amt:lcA,save:opt.save,cap:Math.floor(ctrl0[opt.r]*G.w1Pct/100/fx[opt.r])};ev.push(['fin',`W1: ${l$(lcA*1000,opt.r)} מ${RN[opt.r]} למשרד הראשי (התקרה ${l$(F.w1.cap*1000,opt.r)}), חוסך כ־${k$(opt.save)} מס`])}}
+  let tax=0;const taxK={};[...R,'HO'].forEach(k=>{const rate=k==='HO'?G.taxHO:G.tax[k],tb=prof[k]-carryL[k];carryL[k]=prof[k]<0?-prof[k]*((G.lossCarry||{})[k]??100)/100:0;taxK[k]=tb>0?tb*rate/100:0;tax+=taxK[k]});
+  R.forEach(r=>reA[r]+=prof[r]-taxK[r]);
+  R.forEach(r=>{const x=g[r];const out=payR[r][t]+capR[r]+(r==='BR'?depOut:0)+x.sell+x.ads+x.fix+x.fr+x.car+(x.mi||0)+taxPrev[r]+(x.w1||0),inn=recvR[r][t]+(r==='BR'?depBack:0)+x.inc;
    const nd=out-inn-regCash[r];let f=0;if(nd>0){f=Math.ceil(nd*1.1/50)*50;ctrl[r]+=f}regCash[r]+=inn-out+f;
-   let back=0;if(!f&&t>=3&&t<Q&&regCash[r]-out*1.2>500){back=Math.floor((regCash[r]-out*1.2)/100)*100;regCash[r]-=back;ctrl[r]-=back}
-   F.tr[r]={f:f/fx[r],back:back/fx[r]}});
-  {const cand=R.filter(r=>prof[r]>0&&ctrl[r]>0).sort((a,b)=>G.tax[b]-G.tax[a])[0];if(cand&&G.tax[cand]>G.taxHO){const sf=Math.min(ctrl[cand]*0.1,prof[cand]);if(sf>=50)F.w1={r:cand,amt:Math.floor(sf/fx[cand]),save:sf*(G.tax[cand]-G.taxHO)/100}}}
+   let back=0,bR=0;if(!f&&t>=3&&t<Q&&regCash[r]-out*1.2>500){back=Math.floor((regCash[r]-out*1.2)/100)*100;regCash[r]-=back;bR=Math.min(back,Math.max(0,Math.floor(reA[r]/fx[r])*fx[r]));reA[r]-=bR;ctrl[r]-=back-bR}
+   F.tr[r]={f:f/fx[r],back:back/fx[r],bR:bR/fx[r],bT:(back-bR)/fx[r]}});
   const sum=f=>R.reduce((s,r)=>s+g[r][f],0),net=R.reduce((s,r)=>s+prof[r],0)+prof.HO-tax;
   const recv=R.reduce((s,r)=>s+recvR[r][t],0),pay=R.reduce((s,r)=>s+payR[r][t],0);
   const opCash=sum('sell')+sum('ads')+sum('fix')+sum('fr')+sum('car')+miCost+h.rd+h.mr+h.int;
@@ -383,6 +391,7 @@ function run0(G,A,SEC){
    if(b.tax){[...R,'HO'].forEach(k=>taxPrev[k]=+b.tax[k]||0);taxDue=[...R,'HO'].reduce((s,k)=>s+taxPrev[k],0)}
    if(b.inv){R.forEach(r=>{const x=(b.inv.X||{})[r]||[0,0],y=(b.inv.Y||{})[r]||[0,0,0];ci[r]=+x[0]||0;cv[r]=+x[1]||0;pi[r]=+y[0]||0;pv[r]=+y[1]||0;pvc[r]=+y[2]||0});seaBR=0}
    if(b.reg){R.forEach(r=>regCash[r]=+b.reg[r]||0);F.reg={...regCash}}
+   if(b.ctrl)R.forEach(r=>ctrl[r]=+b.ctrl[r]||0);if(b.re)R.forEach(r=>reA[r]=+b.re[r]||0);
    hoCash=cash-R.reduce((s,r)=>s+regCash[r],0);F.hoEnd=hoCash}
   if(cash<0)wr.push(`המזומן יורד ל־${k$(cash)}: אשראי ספקים ב־${G.scRate}% לרבעון`);
   ev.push(['note',`מו"פ צ'יפים ${k$(rdX)}, מו"פ מחשבים ${k$(rdY)}, מחקרי שוק ${k$(mr)}${miCost?`, שיפור שיטות ${k$(miCost)}`:''}`]);
@@ -445,6 +454,7 @@ function migrate(){let ch=false;if(!S.A.m5){S.A.contracts=[JSON.parse(JSON.strin
    bal:{ar:{US:[586.9,0],EU:[0,0],BR:[960,1280]},ap:{US:[323.8,0],EU:[0,0],BR:[789.6,648]},tax:{US:155.5,EU:0,BR:544.1,HO:0},
     inv:{X:{US:[50000,539.7],EU:[0,0],BR:[8350,89]},Y:{BR:[18000,1827.3,207.3]}},reg:{US:151.4,EU:15.1,BR:152.2}}});
   S.A.mrSel={...(S.A.mrSel||{}),4:[2,81,41]};S.A.now=5;S.A.m19=1;ch=true}
+ if(!S.A.m20){const a=S.A.act&&S.A.act[4];if(a&&a.bal){a.bal.ctrl={US:5700,EU:1515,BR:2600};a.bal.re={US:243.6,EU:0.1,BR:1237.8}}S.A.w1on=1;S.A.m20=1;ch=true}
  return ch}
 migrate();norm(S.G,S.A);
 let res=null,pq=Math.max(3,+S.A.now||1);
@@ -692,7 +702,7 @@ function sheetHTML(t){const r=res.rows[t-1],F=r.F,G=S.G;let h='',ho='';
  ho+=frm('H2','השקעה בניירות ערך ממשלתיים','2% לרבעון במקום 0.5% על מזומן. הסכום = המזומן במשרד הראשי בתחילת הרבעון, פחות ההעברות לאזורים, המו"פ, מחקרי השוק, הריבית, החזרי הלוואה ומס של המשרד הראשי ברבעון הזה, פחות כרית של SF 300K. מחדשים כל רבעון בסכום החדש, אחרת הכסף חוזר למזומן.',[['Currency','פרנק (4)'],['Amount (000s)',k0(F.sec||0)]]);
  if(F.bond)ho+=frm('H2','אג"ח','בפרנקים, 10 רבעונים.',[['Currency','פרנק (4)'],['Amount (000s)',k0(F.bond)],['Interest %',G.bondRate.toFixed(2)]]);
  const w3=R.filter(k=>F.tr[k]&&F.tr[k].f>0);if(w3.length)ho+=frm('W3','המרת מטבע במשרד הראשי','קונים במשרד הראשי את המטבע של האזור לפני ההעברה (עמלה 0.4%).',[['Area','H'],...w3.map(k=>[`B · ${CNAME[CN[k]]} (${CN[k]})`,k0(F.tr[k].f)])]);
- if(F.w1)ho+=frm('W1','תשלום שירות למשרד הראשי','מעביר רווח מאזור במס גבוה למס של 15%. עד 10% מחשבון הבקרה.',[['Area receiving','H'],['Area paying',`${RN[F.w1.r]} (${AN[F.w1.r]})`],['Currency',`${CNAME[CN[F.w1.r]]} (${CN[F.w1.r]})`],['Amount (000s)',k0(F.w1.amt)],['חיסכון משוער במס',k$(F.w1.save)]],'אופציונלי');
+ if(F.w1)ho+=frm('W1','תשלום שירות למשרד הראשי',`מעביר רווח מאזור במס גבוה למשרד הראשי. אזור אחד ברבעון, עד ${S.G.w1Pct}% מחשבון ה־HO Control של האזור בסוף הרבעון הקודם (${F.w1.cap} אלף). המודל בוחר את האזור שחוסך הכי הרבה מס.`,[['Area receiving','H'],['Area paying',`${RN[F.w1.r]} (${AN[F.w1.r]})`],['Currency',`${CNAME[CN[F.w1.r]]} (${CN[F.w1.r]})`],['Amount (000s)',k0(F.w1.amt)],['חיסכון משוער במס',k$(F.w1.save)]],'מומלץ');
  h+=`<section class="sarea"><h3>משרד ראשי</h3>${ho}</section>`;
  R.forEach(k=>{let a='';const cur=CN[k],a1=[];
   if(k==='BR'&&F.office!=null)a1.push(['Regional Sales Offices',`O · ${F.office}`]);if(k==='BR'&&F.price)a1.push([`Price Standard Model, Y (Y${F.price2!=null?F.dualS:r.gys})`,`${k0(F.price)} ריאל`]);if(k==='BR'&&F.price2)a1.push([`Price Deluxe Model, Y (Y${r.gys})`,`${k0(F.price2)} ריאל`]);if(k==='BR'&&F.ads)a1.push(['Advertising Y (000s)',k0(F.ads)]);
@@ -701,13 +711,13 @@ function sheetHTML(t){const r=res.rows[t-1],F=r.F,G=S.G;let h='',ho='';
   (F.prodX[k]||[]).forEach((u,i)=>a2.push([`Production X, Plant ${i+1} · grade ${r.gX}`,u+' (000s)']));(F.prodY[k]||[]).forEach((u,i)=>{const gg=F.gradeY&&F.gradeY[k]?F.gradeY[k][i]:r.gY,dl=F.gradeY&&F.gradeY[k]&&new Set(F.gradeY[k]).size>1;a2.push([`Production Y, Plant ${i+1} · ${dl?(gg<Math.max(...F.gradeY[k])?'STD':'DEL'):'STD'} grade ${gg}`,u+' (000s)'])});if(k==='BR'&&F.bought&&F.bought.some(b=>b.r===k))a2.push(['מפעל שנקנה במכרז','לא מזינים כאן מפעל חדש. מפעל 2 כבר שלנו ומייצר ברבעון הזה']);
   ['X','Y'].forEach(pp=>{const v=F.mi&&F.mi[pp+k];if(v)a2.push([`Methods Improvement, ${pp} (000s ${CNAME[cur]})`,k0(v)])});
   a+=frm('A2','ייצור','באלפים. דרג אחד למפעל.',a2);
-  const a3=[],tr=F.tr[k]||{};if(tr.f>0)a3.push(['F · Currency · Amount (000s)',`F · ${cur} · ${k0(tr.f)}`],['Conversion in Area?','N']);if(tr.back>0)a3.push(['R · Currency · Amount (000s)',`R · ${cur} · ${k0(tr.back)}`],['Conversion in Area?','Y']);
+  const a3=[],tr=F.tr[k]||{};if(tr.f>0)a3.push(['F · Currency · Amount (000s)',`F · ${cur} · ${k0(tr.f)}`],['Conversion in Area?','N']);if(tr.bR>0)a3.push(['R · Currency · Amount (000s)',`R · ${cur} · ${k0(tr.bR)}`],['Conversion in Area?','Y']);if(tr.bT>0)a3.push(['T · Currency · Amount (000s)',`T · ${cur} · ${k0(tr.bT)}`],['Conversion in Area?','Y']);
   if(k==='BR'&&F.dep>0)a3.push(['I · Investing (000s)',`I · ${k0(F.dep)}`]);
-  a+=frm('A3','כספים',[tr.f>0?'מעבירים מהמשרד הראשי מה שהאזור צריך, עם מרווח 10%.':'',tr.back>0?'מחזירים עודף מזומן למשרד הראשי.':'',k==='BR'&&F.dep>0?`הפיקדון של ברזיל מושקע ומחודש כל רבעון עד רבעון ${G.brDepLastQ}.`:''].filter(Boolean).join(' '),a3);
+  a+=frm('A3','כספים',[tr.f>0?'מעבירים מהמשרד הראשי מה שהאזור צריך, עם מרווח 10%.':'',tr.back>0?`מחזירים עודף מזומן למשרד הראשי. קודם R (מהרווחים של האזור), ורק את השאר T, כי T מקטין את חשבון ה־HO Control ואיתו את התקרה של W1.`:'',k==='BR'&&F.dep>0?`הפיקדון של ברזיל מושקע ומחודש כל רבעון עד רבעון ${G.brDepLastQ}.`:''].filter(Boolean).join(' '),a3);
   if(a)h+=`<section class="sarea"><h3>${RN[k]} (אזור ${AN[k]})</h3>${a}</section>`});
  let h6='';const me=S.A.myNo||3,nx=res.rows[t],cv=c=>c==='US'?'N':'Y';
- const ships=[...F.ship.filter(x=>x.mode!=='surf').map(x=>({...x,md:'A',arr:t})),...(nx?nx.F.ship.filter(x=>x.mode==='surf').map(x=>({...x,md:'S',arr:t+1})):[])];
- ships.forEach(x=>{h6+=frm('H6',`העברה פנימית ${RN[x.o]} ← ${RN[x.d]}${x.md==='S'?` · ימי, מגיע ברבעון ${x.arr}`:''}`,"צ'יפים למפעל המחשבים שלנו. מחיר ההעברה = העלות הישירה + השילוח, המינימום שמותר.",[['Seller company',`${me} (אנחנו)`],['Area from',`${AN[x.o]} (${RN[x.o]})`],['Buyer company',`${me} (אנחנו)`],['Area to',`${AN[x.d]} (${RN[x.d]})`],['Product · Grade',`X · ${r.gxs}`],['Units transferred (000s)',u0(x.u)],['Currency',`${CNAME[CN[x.o]]} (${CN[x.o]})`],['Unit price',x.tp.toFixed(2)],['Payment Cash / A/P1 / A/P2','100 / 0 / 0'],['Conversion of cash part','N'],['Mode of transport',x.md==='S'?'S (ימי)':'A (אווירי)'],['Quarter of execution',String(t)]])});
+ const ships=[...F.ship.filter(x=>x.mode!=='surf').map(x=>({...x,md:'A',arr:t})),...(nx?nx.F.ship.filter(x=>x.mode==='surf').map(x=>({...x,tp:(F.avgX&&F.avgX[x.o])||x.tp,md:'S',arr:t+1})):[])];
+ ships.forEach(x=>{h6+=frm('H6',`העברה פנימית ${RN[x.o]} ← ${RN[x.d]}${x.md==='S'?` · ימי, מגיע ברבעון ${x.arr}`:''}`,`צ'יפים למפעל המחשבים שלנו. מחיר ההעברה = ערך המלאי הממוצע (ברירת המחדל של המשחק), בלי להוסיף את השילוח: השילוח נשאר הוצאה בארה"ב (מס 50%) ולא עובר לברזיל (מס 30%).`,[['Seller company',`${me} (אנחנו)`],['Area from',`${AN[x.o]} (${RN[x.o]})`],['Buyer company',`${me} (אנחנו)`],['Area to',`${AN[x.d]} (${RN[x.d]})`],['Product · Grade',`X · ${r.gxs}`],['Units transferred (000s)',u0(x.u)],['Currency',`${CNAME[CN[x.o]]} (${CN[x.o]})`],['Unit price',x.tp.toFixed(2)],['Payment Cash / A/P1 / A/P2','100 / 0 / 0'],['Conversion of cash part','N'],['Mode of transport',x.md==='S'?'S (ימי)':'A (אווירי)'],['Quarter of execution',String(t)]])});
  const lines=[];[...r.sales.filter(x=>x.air).map(x=>({...x,uu:x.air,md:'A',arr:t})),...r.sales.filter(x=>x.surf).map(x=>({...x,uu:x.surf,md:'S',arr:t+1,p:x.st==='rest'?x.p:(x.pS??x.p)}))].forEach(x=>{
   const cur=x.cur||'US',gr=r.gxs;lines.push({x,cur,gr});
   h6+=frm('H6',`מכירת צ'יפים ל${esc(x.co)}${x.md==='S'?` · ימי, מגיע ברבעון ${x.arr}`:''}`,x.st==='closed'?'אנחנו ממלאים ומגישים, והקונה חותם על אותו טופס.':x.st==='rest'?'הנחת התוכנית: מחלקים בין הקונים שייסגרו.':'עוד לא סגור: ערכים מהתוכנית.',
@@ -727,8 +737,8 @@ function decHTML(t){const r=res.rows[t-1],F=r.F,G=S.G,A=S.A,nx=res.rows[t],rows=
  sl.forEach(x=>add('מחירים',`צ'יפים ל${esc(x.co)}`,'H6',`<b>${nu(x.uu)}</b> צ'יפים X${r.gxs} ב־<b>${CUR[x.cur||'US']}${(+x.p).toFixed(2)}</b>, ${x.md==='S'?`בים, מגיע ברבעון ${x.arr}`:'באוויר, מגיע ברבעון הזה'}, תשלום ${x.pay?x.pay[0]+'/'+x.pay[1]:'100/0'}`));
  const rs=r.sales.filter(x=>x.st==='rest'&&x.u).map(x=>({...x,uu:x.u,arr:x.mode==='surf'?t+1:t}));
  rs.forEach(x=>add('מחירים','צ\'יפים לקונים נוספים (עוד לא נסגר)','H6',`יעד: ${nu(x.uu)} צ'יפים ב־$${(+x.p).toFixed(0)}. לא מזינים בלי חוזה חתום`));
- const sh=[...F.ship.filter(x=>x.mode!=='surf').map(x=>({...x,arr:t})),...(nx?nx.F.ship.filter(x=>x.mode==='surf').map(x=>({...x,arr:t+1})):[])];
- sh.forEach(x=>add('מחירים','צ\'יפים למפעל שלנו בברזיל','H6',`<b>${nu(x.u)}</b> צ'יפים X${r.gxs} ב־<b>$${x.tp.toFixed(2)}</b> (המינימום: עלות + שילוח), ${x.arr>t?`בים, מגיע ברבעון ${x.arr}`:'באוויר'}`));
+ const sh=[...F.ship.filter(x=>x.mode!=='surf').map(x=>({...x,arr:t})),...(nx?nx.F.ship.filter(x=>x.mode==='surf').map(x=>({...x,tp:(F.avgX&&F.avgX[x.o])||x.tp,arr:t+1})):[])];
+ sh.forEach(x=>add('מחירים','צ\'יפים למפעל שלנו בברזיל','H6',`<b>${nu(x.u)}</b> צ'יפים X${r.gxs} ב־<b>$${x.tp.toFixed(2)}</b> (ערך המלאי, בלי השילוח), ${x.arr>t?`בים, מגיע ברבעון ${x.arr}`:'באוויר'}`));
  // production
  F.newPlants.forEach(p=>add('ייצור','בונים מפעל','A2 · '+RN[p.r],`מפעל ${PN[p.p]} חדש: <b>1</b>`));
  R.forEach(k=>{(F.prodX[k]||[]).forEach((u,i)=>add('ייצור',`ייצור צ'יפים, מפעל ${i+1}`,'A2 · '+RN[k],`<b>${u}</b> אלף, דרג X${r.gX}`));(F.prodY[k]||[]).forEach((u,i)=>add('ייצור',`ייצור מחשבים, מפעל ${i+1}`,'A2 · '+RN[k],`<b>${u}</b> אלף, דרג Y${F.gradeY&&F.gradeY[k]?F.gradeY[k][i]:r.gY}`))});(F.bought||[]).forEach(b=>add('ייצור','מפעל מחשבים שנקנה במכרז','–',`<b>לא מזינים ב־A2.</b> ${l$(b.cost*1000,b.r)} יוצאים מהקופה בברזיל, והמפעל מייצר כבר ברבעון ${t}`));
@@ -744,9 +754,9 @@ function decHTML(t){const r=res.rows[t-1],F=r.F,G=S.G,A=S.A,nx=res.rows[t],rows=
   (F.stlA||[]).forEach(l=>{const ho=l.r==='HO',amt=`<b>${l.amt}</b> אלף ${ho?'SF':CUR[l.r]}`;if(ho){if(l.kind==='new')add('משרד ראשי',l.src||'הלוואה בין חברות','L1',`${amt}, ${l.rate}% לרבעון, חוזרת ברבעון ${l.back}. החוזה נרשם אצל המנחה, והמלווה מגיש את הטפסים`);else if(l.kind==='repay')add('משרד ראשי','החזר '+(l.src||'הלוואה בין חברות'),'L2',`${amt}`);return}
    const f='A3 · '+RN[l.r];if(l.kind==='repay')add('כסף','הלוואה בנקאית קצרה: לא מחדשים',f,`${amt} חוזרים לבנק`);else add('כסף',l.kind==='new'?'הלוואה בנקאית קצרה':'חידוש הלוואה בנקאית קצרה',f,`B ${amt}, ${l.rate}% לרבעון. הבנק חותך אוטומטית אם זה מעל המסגרת לפי ההון החוזר`)});
  add('משרד ראשי','ניירות ערך ממשלתיים','H2',F.sec>0?`<b>${F.sec}</b> אלף SF, מטבע 4 (פרנק)`:'0, אין עודף במשרד הראשי ברבעון הזה');
- R.forEach(k=>{const tr=F.tr[k]||{};if(tr.f>0)add('כסף','העברה מהמשרד הראשי','W3 + A3 · '+RN[k],`<b>${Math.round(tr.f)}</b> אלף ${CNAME[CN[k]]} (קונים במשרד הראשי ב־W3 ושולחים ב־A3, F)`);if(tr.back>0)add('כסף','החזרה למשרד הראשי','A3 · '+RN[k],`<b>${Math.round(tr.back)}</b> אלף ${CNAME[CN[k]]} (R)`)});
+ R.forEach(k=>{const tr=F.tr[k]||{};if(tr.f>0)add('כסף','העברה מהמשרד הראשי','W3 + A3 · '+RN[k],`<b>${Math.round(tr.f)}</b> אלף ${CNAME[CN[k]]} (קונים במשרד הראשי ב־W3 ושולחים ב־A3, F)`);if(tr.back>0)add('כסף','החזרה למשרד הראשי','A3 · '+RN[k],`<b>${Math.round(tr.back)}</b> אלף ${CNAME[CN[k]]} (${tr.bR>0?'R '+Math.round(tr.bR):''}${tr.bR>0&&tr.bT>0?' + ':''}${tr.bT>0?'T '+Math.round(tr.bT):''})`)});
  if(F.dep>0)add('כסף','פיקדון בברזיל','A3 · ברזיל',`<b>${Math.round(F.dep)}</b> אלף ריאל (I), חובה עד רבעון ${G.brDepLastQ}`);
- if(F.w1)add('כסף','תשלום שירות למשרד הראשי','W1',`<b>${F.w1.amt}</b> אלף ${CNAME[CN[F.w1.r]]} מ${RN[F.w1.r]}`);
+ if(F.w1)add('כסף','תשלום שירות למשרד הראשי','W1',`<b>${F.w1.amt}</b> אלף ${CNAME[CN[F.w1.r]]} מ${RN[F.w1.r]} (התקרה ${F.w1.cap}). חוסך כ־${k$(F.w1.save)} מס. להמיר לפרנק ב־W3 אם יש אשראי ספקים`);
  let h='',g0='';rows.forEach(x=>{if(x.g!==g0){h+=`<tr class="sec"><td colspan="3">${x.g}</td></tr>`;g0=x.g}h+=`<tr><td>${x.what}</td><td class="n" style="color:var(--mut)">${x.form}</td><td style="white-space:normal">${x.val}</td></tr>`});
  return `<table class="dec">${h}</table>`}
 function openSheet(t){sheetQ=Math.max(1,Math.min(res.Q,t||sheetQ));$('#sheetT').textContent=`מה מזינים ברבעון ${sheetQ}`;
@@ -1150,6 +1160,19 @@ function insOut(){const el=$('#insb');if(!el)return;const I=INS,C=I.co,A=S.A,G=S
   ${card('פרסום','לפי המדריך הגמישות 0.1–0.5, והתשואה פוחתת. כדאי לעדכן את המודל ל־0.4–0.5 ואז לראות אם R$200K ברבעון עוד משתלם.')}
   ${card('צ\'יפים','לפני שמגדילים ייצור או חוזים, לברר מה חברה 4 עושה עם 100,000 צ\'יפים לרבעון ולחשוב על יותר מזומן מראש. מחקר 80 יראה מי עוד מוכר צ\'יפים ובכמה.')}
   ${card('מזומן','אנחנו האחרונים בנזילות. כל החלטה שמוציאה מזומן ברבעון 5 (משרדים, פרסום, מו"פ) באה על חשבון סגירת אשראי ספקים בכ־8% לרבעון.')}</div>`;
+ // ---- tax
+ const N=+A.now||5,rn=res&&res.rows[N-1],w=rn&&rn.F.w1,sh=rn?rn.F.ship:[],sh1=sh[0];
+ const taxS=`<p class="lead">שלושה כלים שקובעים כמה מס אנחנו משלמים: איפה נשאר הרווח בהעברות פנימיות, W1, ואיך מחזירים כסף למשרד הראשי. המתכנן מחשב את כולם לבד ומציג אותם ב״מה מזינים במערכת״.</p>
+  <div class="scroll"><table class="rt"><tr><th></th><th>ארה"ב</th><th>אירופה</th><th>ברזיל</th><th>משרד ראשי</th><th></th></tr>
+   <tr><td>מס חברות</td><td>50%</td><td>40%</td><td>30%</td><td>15%</td><td class="nt">במשרד הראשי רק על רווח מפעילות מקומית. ברוב הרבעונים יש שם הפסד (מו"פ, מחקרים, ריבית), אז בפועל 0</td></tr>
+   <tr><td>הפסד שעובר לרבעון הבא</td><td>60%</td><td>30%</td><td>0%</td><td>100%</td><td class="nt">רק לרבעון אחד. המודל עודכן לזה</td></tr>
+   <tr class="hi"><td>תקרת W1 ברבעון ${N}</td><td>${f(5700*G.w1Pct/100)} אלף $</td><td>${f(1010*G.w1Pct/100)} אלף €</td><td>${f(5200*G.w1Pct/100)} אלף R$</td><td></td><td class="nt">${G.w1Pct}% מחשבון ה־HO Control בסוף רבעון 4. רק אזור אחד ברבעון</td></tr></table></div>
+  <div class="cards">
+  ${card('W1 ברבעון '+N,w?`המודל בוחר ${f(w.amt)} אלף ${CUR[w.r]==='$'?'דולר':CUR[w.r]} מ${RN[w.r]} (התקרה ${f(w.cap)}), חיסכון של כ־${k$(w.save)} מס. גם אם הרווח בארה"ב קטן מהסכום, 60% מההפסד עובר לרבעון הבא. הכסף מגיע למשרד הראשי, אז כדאי להמיר אותו לפרנק (W3) ולהקטין את אשראי הספקים.`:'אין W1 משתלם ברבעון הזה.','המדריך: W1 ו־12A')}
+  ${card('מחיר העברה של צ\'יפים לברזיל',`ארה"ב במס 50% וברזיל ב־30%, אז כל דולר רווח שנשאר בארה"ב עולה יותר. לכן המחיר הפנימי = ערך המלאי הממוצע${sh1?` (ברבעון ${N}: $${sh1.tp.toFixed(2)} לצ'יפ)`:''}, בלי להוסיף את השילוח. השילוח נרשם כהוצאה בארה"ב ומוריד מס של 50% במקום 30%. ברבעון 4 הוספנו את השילוח למחיר (‎$12.98 באוויר, $10.66 בים), וזה העביר כ־$63K הוצאה מארה"ב לברזיל, כ־$13K מס מיותר.`,'המדריך: Component procurement and transfer pricing')}
+  ${card('למה לא נמוך מזה','המדריך אומר שרשויות המס יכולות לקבוע מחיר מינימום להעברות פנימיות, אבל לא אומר כמה. ערך המלאי הוא ברירת המחדל של המשחק עצמו, אז הוא בטוח. מתחת לעלות יש סיכון שהמחיר ייפסל, והחיסכון הנוסף קטן: 20% מכל דולר שמורידים.','המדריך: Intra-company Sales')}
+  ${card('להחזיר כסף כ־R ולא כ־T','החזרת רווחים (A3, R) מקטינה את הרווחים של האזור. העברה רגילה (A3, T) מקטינה את חשבון ה־HO Control, ואיתו את התקרה של W1 ברבעונים הבאים. לכן המתכנן מחזיר קודם R עד גובה הרווחים של האזור, ורק את השאר T. בסוף רבעון 4: ארה"ב $244K רווחים, ברזיל R$2.48M.','המדריך: Repatriation of capital')}
+  ${card('למכור צ\'יפים לאירופה דרך חברת הבת באירופה?','המס באירופה 40% מול 50% בארה"ב, אז על צ\'יפ שמרוויח כ־$21 נחסוך כ־$2.1. אבל צריך לשלוח לאירופה בים רבעון מראש ואז שוב בתוך אירופה ללקוח (באוויר €2.4 לצ\'יפ, בהנחה מעל 10,000), ועוד עלות אחסון של רבעון. זה אוכל כמעט את כל החיסכון ומוסיף סיכון לחוזים. לא כדאי, חוץ מהצ\'יפים שמיוצרים ממילא במפעל באירופה.','הדאטה לוג: עלויות שילוח ואחסון')}</div>`;
  const keep=[...el.querySelectorAll('details.acc[open]')].map(d=>d.id);
  el.innerHTML=top+head+
   sec('mk','השווקים','כמה נמכר, מי מכר, באיזה מחיר ונתח',mkS,1)+
@@ -1158,6 +1181,7 @@ function insOut(){const el=$('#insb');if(!el)return;const I=INS,C=I.co,A=S.A,G=S
   sec('cmp','המתחרים במספרים','כל 8 החברות, עם הדירוג שלנו',cmpT)+
   sec('chip','שוק הצ\'יפים בין חברות','מי צריך, כמה, ומי עוד מוכר',chS)+
   sec('off','משרדי מכירות','מחקר 81 לכל האזורים, ומה המתחרים מוציאים',offS)+
+  sec('tax','מס: מחירי העברה, W1 והחזרת כסף','איך נשאר כמה שיותר רווח במקום שהמס בו נמוך',taxS)+
   sec('fr','כמה המחקרים עדכניים','מה מעודכן, מה ישן, ומה להזמין ברבעון 5',frS)+
   sec('dec','מה זה אומר להחלטות של רבעון 5','המסקנות, בקצרה',dec,1);
  keep.forEach(id=>{const d=document.getElementById(id);if(d)d.open=true})}
