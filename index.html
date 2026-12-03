@@ -365,7 +365,7 @@ function run0(G,A,SEC){
    if(c.m==='cso'&&t===c.q-1)F.office=c.o;if(c.m==='cso'&&t===c.q-1)ev.push(['ch',`מחליטים על משרד מכירות בברזיל: מרכזי ועוד ${c.o} אזוריים, ${l$((G.csoC[r]+G.csoR[r]*c.o)*1000,r)} לרבעון, פעיל מרבעון ${c.q}`])}
   // profit and tax
   ['X','Y'].forEach(pr=>R.forEach(r=>{PX[pr].fix+=fixR[pr][r];PX[pr].dep+=depR[pr][r]}));
-  const prof={};R.forEach(r=>{const x=g[r];prof[r]=x.rev+x.inc-x.cogs-x.sell-x.ads-x.fix-x.dep-x.fr-x.car-(x.mi||0)});prof.HO=h.inc-h.rd-h.mr-h.int;
+  const prof={};R.forEach(r=>{const x=g[r];prof[r]=x.rev+x.inc-x.cogs-x.sell-x.ads-x.fix-x.dep-x.fr-x.car-(x.mi||0)});h.lic=(A.lic||[]).filter(x=>+x.q===t).reduce((a,x)=>a+(+x.amt||0),0);(A.lic||[]).filter(x=>+x.q===t&&+x.amt>0).forEach(x=>ev.push(['fin',`${x.what}: ${k$(+x.amt)} מהמשרד הראשי`]));prof.HO=h.inc-h.rd-h.mr-h.int-h.lic;
   // W1: one area per quarter, up to w1Pct% of that area's HO Control at the end of last quarter. pick the area that saves the most tax; never more than its profit
   {const hoTb=prof.HO-carryL.HO,lc=G.lossCarry||{};
    // saving = tax on the area profit it removes now + tax the carried-forward loss saves next quarter (if any) − extra tax at HO (HO usually has a loss from R&D, so often 0)
@@ -380,7 +380,7 @@ function run0(G,A,SEC){
    F.tr[r]={f:f/fx[r],back:back/fx[r],bR:bR/fx[r],bT:(back-bR)/fx[r]}});
   const sum=f=>R.reduce((s,r)=>s+g[r][f],0),net=R.reduce((s,r)=>s+prof[r],0)+prof.HO-tax;
   const recv=R.reduce((s,r)=>s+recvR[r][t],0),pay=R.reduce((s,r)=>s+payR[r][t],0);
-  const opCash=sum('sell')+sum('ads')+sum('fix')+sum('fr')+sum('car')+miCost+h.rd+h.mr+h.int;
+  const opCash=sum('sell')+sum('ads')+sum('fix')+sum('fr')+sum('car')+miCost+h.rd+h.mr+h.int+(h.lic||0);
   {const fOut=R.reduce((s,r)=>s+F.tr[r].f*fx[r],0);F.sec=Math.max(0,Math.floor((hoCash+fin-fOut-h.rd-h.mr-h.int-prin-taxPrev.HO-(+A.keepHO||0))/50)*50)}
   cash=cash+fin+recv-pay-capex-depOut+depBack-opCash+sum('inc')+h.inc-taxDue-prin;taxDue=tax;Object.assign(taxPrev,taxK);hoCash=cash-R.reduce((s,r)=>s+regCash[r],0);F.hoEnd=hoCash;F.reg={...regCash};
   const ac=A.act[t]||{};const planCash=cash,planNet=net;if(ac.cash!==undefined&&ac.cash!==''&&!isNaN(+ac.cash)){hoCash+=+ac.cash-cash;cash=+ac.cash}
@@ -454,6 +454,7 @@ function migrate(){let ch=false;if(!S.A.m5){S.A.contracts=[JSON.parse(JSON.strin
    bal:{ar:{US:[586.9,0],EU:[0,0],BR:[960,1280]},ap:{US:[323.8,0],EU:[0,0],BR:[789.6,648]},tax:{US:155.5,EU:0,BR:544.1,HO:0},
     inv:{X:{US:[50000,539.7],EU:[0,0],BR:[8350,89]},Y:{BR:[18000,1827.3,207.3]}},reg:{US:151.4,EU:15.1,BR:152.2}}});
   S.A.mrSel={...(S.A.mrSel||{}),4:[2,81,41]};S.A.now=5;S.A.m19=1;ch=true}
+ if(!S.A.m21){S.A.lic=[{q:5,amt:1037,what:'מכרז פטנט X2 (ייצור X2 כבר ברבעון 5, חובה לחוזה של חברה 4)'}];S.A.stl=(S.A.stl||[]).filter(l=>!(l.r==='BR'&&+l.q===5));S.A.stl.push({r:'BR',q:5,back:7,amt:1150,rate:6});S.A.m21=1;ch=true}
  if(!S.A.m20){const a=S.A.act&&S.A.act[4];if(a&&a.bal){a.bal.ctrl={US:5700,EU:1515,BR:2600};a.bal.re={US:243.6,EU:0.1,BR:1237.8}}S.A.w1on=1;S.A.m20=1;ch=true}
  return ch}
 migrate();norm(S.G,S.A);
