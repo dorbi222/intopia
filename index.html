@@ -232,9 +232,9 @@ const DA={
   {co:'יצרן מחשבים בארה"ב 1',d:'US',from:3,to:8,u:15000,p:40,st:'plan',mode:'surf'},
   {co:'יצרן מחשבים בארה"ב 2',d:'US',from:6,to:8,u:20000,p:40,st:'plan',mode:'surf'}],
  useAll:1,
- gX:[0,0,1,1,2,3,3,4],gY:[0,0,0,0,1,1,2,2],
+ gX:[0,0,1,1,2,3,3,3],gY:[0,0,0,0,0,1,1,1],
  varX:{US:8.53,EU:8,BR:30},varY:{US:45,EU:35,BR:180},
- util:100,sell:100,ads:80,adsQ:[0,0,0,150,200,200,200,160],ch:{m:'cso',q:4,o:2},chO:{5:4},dual:{on:1,from:5},
+ util:100,sell:100,ads:80,adsQ:[0,0,0,150,200,200,200,160],ch:{m:'cso',q:4,o:2},chO:{5:4,6:8},dual:{on:0,from:6},
  pBR:[800,800,800,800,800,800,800,800],pBR2:[0,0,0,0,0,860,860,860],pcChip:{3:7650},
  rdX:[150,150,150,150,150,150,150,150],rdY:[70,70,70,250,250,250,250,250],mrSel:{},
  mk:{d0:9000,pe:2.2,ae:0.8,thr:80,cso:5,lift:4,decay:75,m2:70},msim:{p:800,n:4,ads:200,two:1},
@@ -253,7 +253,7 @@ const cPSF=(G,A,c,t)=>cP(c,t)*fxAt(G,A,t)[c.cur||'US'];
 function fixedFor(G,pr,r,n){if(!n)return 0;const a=G.fixed[pr][r];return n<=3?a[n-1]:a[2]+(n-3)*(a[2]-a[1])}
 const MRN={2:'מכירות לצרכנים לפי חברה, מוצר ואזור',3:'סה"כ מכירות לשוק לפי אזור ומוצר',4:'כמה חברות פרסמו בכל שוק',5:'סה"כ פרסום בתעשייה',6:'פרסום לפי חברה ומוצר',11:'כמה חברות מוכרות לצרכנים בכל שוק',12:'כמה חברות משקיעות במו"פ',13:'סה"כ מו"פ לפי מוצר',14:'השקעה ממוצעת במו"פ לחברה',19:'מלאי סופי בתעשייה לפי אזור',23:'מלאי סופי לפי חברה, אזור ודגם',24:'היקף ייצור אופטימלי לפי אזור',25:'משרדי מכירות לכל חברה',27:'יחסים פיננסיים שלנו',29:'דרגים במלאי לפי חברה',30:'איזה דרג כל חברה מייצרת ברבעון הבא',40:'מספר מפעלים לכל חברה ואזור',76:'יצוא לפי אזור ומוצר',77:'יבוא לפי אזור ומוצר',79:'נתח שוק ורמה טכנולוגית לכל חברה',80:'מכירות בין חברות',81:'אופטימיזציה של משרדי מכירות'};
 for(let g=1;g<=9;g++){MRN[30+g]=`בדיקת שוק לצ'יפ X${g}`;MRN[40+g]=`בדיקת שוק למחשב Y${g}`;MRN[50+g]=`עלות ייצור צ'יפ X${g}`;MRN[60+g]=`עלות ייצור מחשב Y${g}`}
-const MRC={2:60,3:10,4:2,5:10,6:24,11:1,12:1,13:1,14:10,19:5,23:40,24:24,25:2,27:10,29:2,30:5,40:1,76:2,77:2,79:40,80:40,81:60};for(let g=1;g<=9;g++){MRC[30+g]=24;MRC[40+g]=24;MRC[50+g]=10;MRC[60+g]=10}
+const MRC={2:60,3:10,4:2,5:10,6:24,11:1,12:1,13:1,14:10,19:5,23:40,24:24,25:2,27:10,29:2,30:5,40:1,76:2,77:2,79:40,80:40,81:60,61:10};for(let g=1;g<=9;g++){MRC[30+g]=24;MRC[40+g]=24;MRC[50+g]=10;MRC[60+g]=10}
 function mrAuto(G,A,t,Q){const L=[],gX=k=>at(A.gX,k),gY=k=>at(A.gY,k);
  if(t<=2||t===4)L.push([40,'מי בונה מפעל מחשבים בברזיל (כשלושה רבעונים לפני שהוא מוכר), ומי יצרן מחשבים בלי מפעל צ\'יפים']);
  if(t===1)L.push([24,'גודל השוק לכל חברה, לפני שיש מכירות'],[30,'איזה דרג מחשב כל חברה מתכננת: קובע איזה צ\'יפ היא צריכה']);
@@ -355,7 +355,7 @@ function run0(G,A,SEC){
   const ownN=R.reduce((s,r)=>s+Math.round(onAt('Y',r,tn)*G.cap.Y[r]*A.util/100)*cpN,0);
   const conN=(t<Q?active(tn):active(t)).reduce((s,c)=>s+cU(c,t<Q?tn:t),0);
   const capR2={};R.forEach(r=>capR2[r]=on.X[r]*G.cap.X[r]);const capT=R.reduce((s,r)=>s+capR2[r],0);
-  let tgt=+RS.on?Infinity:Math.max(0,ownN+conN-chipLeft);const xPlan={US:0,EU:0,BR:0};
+  let tgt=+RS.on&&tn>=+RS.from?Infinity:Math.max(0,ownN+conN-chipLeft);const xPlan={US:0,EU:0,BR:0};
   if(capT>0){if(tgt>capT&&tgt!==Infinity)wr.push(`לרבעון ${tn} צריך ${nu(ownN+conN)} צ'יפים (${nu(ownN)} למחשבים שלנו, ${nu(conN)} לחוזים) והמפעלים מייצרים עד ${nu(capT)}`);
    tgt=Math.min(tgt,capT);R.forEach(r=>{xPlan[r]=capR2[r]?Math.min(capR2[r],Math.ceil(tgt*capR2[r]/capT/1000)*1000):0})}
   let chipMade=0;R.forEach(r=>{const u=xPlan[r];if(!u)return;const vc=u*A.varX[r]*mult.X[r]*(1+G.gcX*at(A.gX,t)/100)*fx[r]/1000;ci[r]+=u;cv[r]+=vc;sched(payR,t,vc,r);chipMade+=u;F.prodX[r]=Array(on.X[r]).fill(Math.round(u/on.X[r]/1000*10)/10);
@@ -432,7 +432,7 @@ const KEY='intopia-v2',clone=o=>JSON.parse(JSON.stringify(o)),$=s=>document.quer
 const deep=(d,v)=>{if(v===undefined)return d;if(d&&typeof d==='object'&&!Array.isArray(d)&&v&&typeof v==='object'&&!Array.isArray(v)){const o={...d};Object.keys(v).forEach(k=>o[k]=deep(d[k],v[k]));return o}return v};
 let S={G:clone(DG),A:clone(DA)};
 try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.G&&j.A){S.G=deep(clone(DG),j.G);S.A=deep(clone(DA),j.A)}}catch(e){}
-const AIR5={3:30000,4:31300,5:36000,6:36000,7:36000};const DEAL5={co:'חברה 5 (ברק ניב)',coNo:5,d:'EU',from:3,to:7,u:36000,p:25,cur:'EU',pay:[50,50,0],mode:'mix',st:'closed',sched:{3:{u:30000,p:25,air:30000},4:{u:36000,p:25,air:31300},5:{u:36000,p:25,air:36000},6:{u:36000,p:28,air:36000},7:{u:36000,p:28,air:36000}}};
+const AIR5={3:30000,4:31300,5:36000,6:36000,7:36000};const DEAL5={co:'חברה 5 (ברק ניב)',coNo:5,d:'EU',from:3,to:8,u:36000,p:25,cur:'EU',pay:[50,50,0],mode:'mix',st:'closed',sched:{3:{u:30000,p:25,air:30000},4:{u:36000,p:25,air:31300},5:{u:36000,p:25,air:36000},6:{u:36000,p:28,air:36000},7:{u:36000,p:28,air:36000},8:{u:36000,p:28,air:36000}}};
 const DEAL4={co:'חברה 4 (תום בק)',coNo:4,d:'EU',from:6,to:8,u:100000,p:23,cur:'EU',pay:[50,50,0],mode:'air',st:'closed',sched:{6:{u:100000,p:23,air:100000},7:{u:100000,p:26,air:100000},8:{u:100000,p:26,air:100000}}};
 function migrate(){let ch=false;if(!S.A.m5){S.A.contracts=[JSON.parse(JSON.stringify(DEAL5)),JSON.parse(JSON.stringify(DEAL4))];S.A.m5=1;ch=true}
  if(!S.A.m6){(S.A.contracts||[]).forEach(c=>{if(String(c.co).startsWith('חברה 5')&&c.sched){c.coNo=5;c.mode='mix';Object.keys(AIR5).forEach(q=>{if(c.sched[q])c.sched[q].air=AIR5[q]})}});S.A.pcShip={m:'surf',from:4};S.A.rdX=Array(8).fill(150);S.A.rdY=Array(8).fill(70);S.A.m6=1;ch=true}
@@ -458,6 +458,7 @@ function migrate(){let ch=false;if(!S.A.m5){S.A.contracts=[JSON.parse(JSON.strin
  if(!S.A.m22){const n=+S.A.now||5;['rdX','rdY'].forEach(k=>{S.A[k]=(S.A[k]||[]).map((v,i)=>i+1>=n?Math.max(200,+v||0):v)});S.A.m22=1;ch=true}
  if(!S.A.m21){S.A.lic=[{q:5,amt:1037,what:'מכרז פטנט X2 (ייצור X2 כבר ברבעון 5, חובה לחוזה של חברה 4)'}];S.A.stl=(S.A.stl||[]).filter(l=>!(l.r==='BR'&&+l.q===5));S.A.stl.push({r:'BR',q:5,back:7,amt:1150,rate:6});S.A.m21=1;ch=true}
  if(!S.A.m20){const a=S.A.act&&S.A.act[4];if(a&&a.bal){a.bal.ctrl={US:5700,EU:1515,BR:2600};a.bal.re={US:243.6,EU:0.1,BR:1237.8}}S.A.w1on=1;S.A.m20=1;ch=true}
+ if(!S.A.m23){const A=S.A;A.gY=[0,0,0,0,0,1,1,1];A.dual={on:0,from:6};A.util=100;A.gX=[0,0,1,1,2,3,3,3];A.adsQ=A.adsQ||[];for(let i=4;i<8;i++)A.adsQ[i]=300;A.chO={5:4,6:8};A.ch={...(A.ch||{}),m:'cso'};A.rdX=A.rdX||[];A.rdY=A.rdY||[];A.rdX[4]=350;A.rdY[4]=300;A.lic=(A.lic||[]).map(l=>+l.q===5?{...l,amt:600}:l);A.stl=(A.stl||[]).filter(l=>!(l.r==='US'&&+l.q===5)).map(l=>l.r==='US'&&+l.q===4?{...l,back:5}:l);A.stl.push({r:'US',q:5,back:7,amt:300,rate:4});(A.contracts||[]).forEach(c=>{if(+c.coNo===5){c.to=8;c.sched=c.sched||{};c.sched[8]={u:36000,p:28,air:36000}}});A.rest={...(A.rest||{}),from:7};A.mrSel={...(A.mrSel||{}),5:[2,6,25,26,61]};A.pBR=A.pBR||[];A.pBR[4]=800;A.pBR[5]=800;A.pBR[6]=860;A.pBR[7]=860;A.m23=1;ch=true}
  return ch}
 migrate();norm(S.G,S.A);
 let res=null,pq=Math.max(3,+S.A.now||1);
