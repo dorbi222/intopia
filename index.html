@@ -318,7 +318,7 @@ function run0(G,A,SEC){
   R.forEach(d=>{const n=on.Y[d];if(!n)return;const fx0=A.pcFix&&A.pcFix[t]&&d==='BR',plan=fx0?+A.pcFix[t]:Math.round(n*G.cap.Y[d]*A.util/100);if(dualOn&&n>=2&&!(cpS&&cpD))wr.push(`צ'יפ X${gxs} לא מתאים לשני הדגמים Y${gyS} ו־Y${gy}`);if(!cp){wr.push(`צ'יפ X${gxs} לא מתאים למחשב Y${gy}: אין ייצור מחשבים`);return}
    let need=fx0&&A.pcChip&&A.pcChip[t]?+A.pcChip[t]:plan*cp,got=0;const use=(o,u)=>{if(u<=0)return;const v=u*avg(o);ci[o]-=u;cv[o]-=v;got+=u;pcChip[d]+=v;toPC+=u;
     if(o!==d){const sea=A.pcShip&&A.pcShip.m==='surf'&&t>=+A.pcShip.from,sU=sea?Math.min(u,seaBR):0,aU=u-sU;seaBR-=sU;[['surf',sU],['air',aU]].forEach(([pm,uu])=>{if(uu<=0)return;const vv=v*uu/u,f=uu*(pm==='surf'?surfU(G,o,d,uu):airU(G,o,d,uu))*fx[o]/1000;g[o].fr+=f;PX.Y.fr+=f;shipPC+=uu;F.ship.push({o,d,u:uu,g:gxs,mode:pm,tp:Math.ceil(vv*1000/uu/fx[o]*100)/100,fr:f,frU:f*1000/uu/fx[o]});ev.push(['ship',`${pm==='surf'?'מגיעים בים (נשלחו ברבעון הקודם)':'שולחים באוויר'} ${nu(uu)} צ'יפים מ${RN[o]} למפעל המחשבים ב${RN[d]}: ${k$(f)}`])})}};
-   use(d,Math.min(ci[d],need));R.filter(o=>o!==d).sort((a,b)=>G.air[a][d]*fx[a]-G.air[b][d]*fx[b]).forEach(o=>use(o,Math.min(ci[o],need-got)));
+   use(d,Math.min(ci[d],need));R.filter(o=>o!==d).sort((a,b)=>(A.pcSrc===a?-1:A.pcSrc===b?1:0)||G.air[a][d]*fx[a]-G.air[b][d]*fx[b]).forEach(o=>use(o,Math.min(ci[o],need-got)));
    made[d]=fx0?plan:Math.min(plan,Math.floor(got/cp));if(made[d]<plan&&!fx0)wr.push(made[d]?`חסרים צ'יפים ב${RN[d]}: מייצרים ${nu(made[d])} מחשבים מתוך ${nu(plan)}`:`מפעל המחשבים ב${RN[d]} עומד: אין צ'יפים`)});
   // PC sales from opening stock
   const pcSold={US:0,EU:0,BR:0},pcPrice={};
@@ -358,8 +358,9 @@ function run0(G,A,SEC){
   let tgt=+RS.on&&tn>=+RS.from?Infinity:Math.max(0,ownN+conN-chipLeft);const xPlan={US:0,EU:0,BR:0};
   if(capT>0){if(tgt>capT&&tgt!==Infinity)wr.push(`לרבעון ${tn} צריך ${nu(ownN+conN)} צ'יפים (${nu(ownN)} למחשבים שלנו, ${nu(conN)} לחוזים) והמפעלים מייצרים עד ${nu(capT)}`);
    tgt=Math.min(tgt,capT);R.forEach(r=>{xPlan[r]=capR2[r]?Math.min(capR2[r],Math.ceil(tgt*capR2[r]/capT/1000)*1000):0})}
-  let chipMade=0;R.forEach(r=>{const u=xPlan[r];if(!u)return;const vc=u*A.varX[r]*mult.X[r]*(1+G.gcX*at(A.gX,t)/100)*fx[r]/1000;ci[r]+=u;cv[r]+=vc;sched(payR,t,vc,r);chipMade+=u;F.prodX[r]=Array(on.X[r]).fill(Math.round(u/on.X[r]/1000*10)/10);
-   ev.push(['prod',`מייצרים ${nu(u)} צ'יפי X${at(A.gX,t)} ב${RN[r]} (${Math.round(u/capR2[r]*100)}% מהקיבולת), למכירה ולמחשבים ברבעון ${tn}`])});
+  let chipMade=0;const gxR=r=>{const o=A.gXr&&A.gXr[r];return o&&o[t]!=null&&o[t]!==''?+o[t]:at(A.gX,t)};F.gradeX={};R.forEach(r=>{const u=xPlan[r];if(!u)return;F.gradeX[r]=gxR(r);const vc=u*A.varX[r]*mult.X[r]*(1+G.gcX*gxR(r)/100)*fx[r]/1000;ci[r]+=u;cv[r]+=vc;sched(payR,t,vc,r);chipMade+=u;F.prodX[r]=Array(on.X[r]).fill(Math.round(u/on.X[r]/1000*10)/10);
+   ev.push(['prod',`מייצרים ${nu(u)} צ'יפי X${gxR(r)} ב${RN[r]}${gxR(r)!==at(A.gX,t)?' (בשביל ברזיל)':''} (${Math.round(u/capR2[r]*100)}% מהקיבולת), למכירה ולמחשבים ברבעון ${tn}`])});
+  if(A.gXr&&A.gXr.EU&&t===6)ev.push(['note',`אופציה עד רבעון 6: הצ'יפים מאירופה שלא נשלחים באוויר לברזיל (כ־16K) אפשר למכור באירופה במקום לשלוח בים. אז ברבעון 7 ברזיל מקבלת באוויר (כ־$40K יותר). כדאי מעל כ־€23 לצ'יפ`]);
   // BR channel
   {const c=A.ch,r='BR',oAt=q=>{let o=+c.o||0;Object.keys(A.chO||{}).map(Number).sort((a,b)=>a-b).forEach(k=>{if(q>=k)o=+A.chO[k]});return o},oN=oAt(t),cso=c.m==='cso'&&t>=c.q,fix=(G.csoC[r]+G.csoR[r]*oN)*fx[r],opn=c.m==='cso'&&t>=c.q?Math.max(0,oAt(t+1)-oN):0;if(opn){const oc=opn*(G.csoOpen?.[r]||10)*fx[r];g[r].sell+=oc;PX.Y.sell+=oc;F.office=opn;ev.push(['ch',`פותחים עוד ${opn} משרדי מכירות אזוריים בברזיל (סה"כ מרכזי + ${oN+opn}), פעילים מרבעון ${t+1}. עלות פתיחה ${l$(opn*(G.csoOpen?.[r]||10)*1000,r)}`])}
    const sc=cso?fix+pcSold[r]*G.csoVar[r]*fx[r]/1000:pcSold[r]*G.agent.Y[r]*fx[r]/1000;g[r].sell+=sc;PX.Y.sell+=sc;
@@ -460,6 +461,7 @@ function migrate(){let ch=false;if(!S.A.m5){S.A.contracts=[JSON.parse(JSON.strin
  if(!S.A.m20){const a=S.A.act&&S.A.act[4];if(a&&a.bal){a.bal.ctrl={US:5700,EU:1515,BR:2600};a.bal.re={US:243.6,EU:0.1,BR:1237.8}}S.A.w1on=1;S.A.m20=1;ch=true}
  if(!S.A.m23){const A=S.A;A.gY=[0,0,0,0,0,1,1,1];A.dual={on:0,from:6};A.util=100;A.gX=[0,0,1,1,2,3,3,3];A.adsQ=A.adsQ||[];for(let i=4;i<8;i++)A.adsQ[i]=300;A.chO={5:4,6:8};A.ch={...(A.ch||{}),m:'cso'};A.rdX=A.rdX||[];A.rdY=A.rdY||[];A.rdX[4]=350;A.rdY[4]=300;A.lic=(A.lic||[]).map(l=>+l.q===5?{...l,amt:600}:l);A.stl=(A.stl||[]).filter(l=>!(l.r==='US'&&+l.q===5)).map(l=>l.r==='US'&&+l.q===4?{...l,back:5}:l);A.stl.push({r:'US',q:5,back:7,amt:300,rate:4});(A.contracts||[]).forEach(c=>{if(+c.coNo===5){c.to=8;c.sched=c.sched||{};c.sched[8]={u:36000,p:28,air:36000}}});A.rest={...(A.rest||{}),from:7};A.mrSel={...(A.mrSel||{}),5:[2,6,25,26,61]};A.pBR=A.pBR||[];A.pBR[4]=800;A.pBR[5]=800;A.pBR[6]=860;A.pBR[7]=860;A.m23=1;ch=true}
  if(!S.A.m24){S.A.rest={...(S.A.rest||{}),on:1,from:6};S.A.mrSel={...(S.A.mrSel||{}),5:[2,6,24,25,26,61]};S.A.m24=1;ch=true}
+ if(!S.A.m25){S.A.gXr={EU:{5:1,6:1,7:1,8:1}};S.A.pcSrc='EU';S.A.m25=1;ch=true}
  return ch}
 migrate();norm(S.G,S.A);
 let res=null,pq=Math.max(3,+S.A.now||1);
@@ -713,7 +715,7 @@ function sheetHTML(t){const r=res.rows[t-1],F=r.F,G=S.G;let h='',ho='';
   if(k==='BR'&&F.office!=null)a1.push(['Regional Sales Offices',`O · ${F.office}`]);if(k==='BR'&&F.price)a1.push([`Price Standard Model, Y (Y${F.price2!=null?F.dualS:r.gys})`,`${k0(F.price)} ריאל`]);if(k==='BR'&&F.price2)a1.push([`Price Deluxe Model, Y (Y${r.gys})`,`${k0(F.price2)} ריאל`]);if(k==='BR'&&F.ads)a1.push(['Advertising Y (000s)',k0(F.ads)]);
   a+=frm('A1','שיווק',F.price2?`מוכרים שני דגמים: סטנדרט Y${F.dualS} ודלוקס Y${r.gys}.`:F.price?`מוכרים מחשב Y${r.gys}. דגם סטנדרט בלבד.`:'',a1);
   const a2=[];['X','Y'].forEach(pp=>{const n=F.newPlants.filter(x=>x.r===k&&x.p===pp).length;if(n)a2.push([`Number of new plants, ${pp}`,String(n)])});
-  (F.prodX[k]||[]).forEach((u,i)=>a2.push([`Production X, Plant ${i+1} · grade ${r.gX}`,u+' (000s)']));(F.prodY[k]||[]).forEach((u,i)=>{const gg=F.gradeY&&F.gradeY[k]?F.gradeY[k][i]:r.gY,dl=F.gradeY&&F.gradeY[k]&&new Set(F.gradeY[k]).size>1;a2.push([`Production Y, Plant ${i+1} · ${dl?(gg<Math.max(...F.gradeY[k])?'STD':'DEL'):'STD'} grade ${gg}`,u+' (000s)'])});if(k==='BR'&&F.bought&&F.bought.some(b=>b.r===k))a2.push(['מפעל שנקנה במכרז','לא מזינים כאן מפעל חדש. מפעל 2 כבר שלנו ומייצר ברבעון הזה']);
+  (F.prodX[k]||[]).forEach((u,i)=>a2.push([`Production X, Plant ${i+1} · grade ${F.gradeX&&F.gradeX[k]!=null?F.gradeX[k]:r.gX}`,u+' (000s)']));(F.prodY[k]||[]).forEach((u,i)=>{const gg=F.gradeY&&F.gradeY[k]?F.gradeY[k][i]:r.gY,dl=F.gradeY&&F.gradeY[k]&&new Set(F.gradeY[k]).size>1;a2.push([`Production Y, Plant ${i+1} · ${dl?(gg<Math.max(...F.gradeY[k])?'STD':'DEL'):'STD'} grade ${gg}`,u+' (000s)'])});if(k==='BR'&&F.bought&&F.bought.some(b=>b.r===k))a2.push(['מפעל שנקנה במכרז','לא מזינים כאן מפעל חדש. מפעל 2 כבר שלנו ומייצר ברבעון הזה']);
   ['X','Y'].forEach(pp=>{const v=F.mi&&F.mi[pp+k];if(v)a2.push([`Methods Improvement, ${pp} (000s ${CNAME[cur]})`,k0(v)])});
   a+=frm('A2','ייצור','באלפים. דרג אחד למפעל.',a2);
   const a3=[],tr=F.tr[k]||{};if(tr.f>0)a3.push(['F · Currency · Amount (000s)',`F · ${cur} · ${k0(tr.f)}`],['Conversion in Area?','N']);if(tr.bR>0)a3.push(['R · Currency · Amount (000s)',`R · ${cur} · ${k0(tr.bR)}`],['Conversion in Area?','Y']);if(tr.bT>0)a3.push(['T · Currency · Amount (000s)',`T · ${cur} · ${k0(tr.bT)}`],['Conversion in Area?','Y']);
@@ -746,7 +748,7 @@ function decHTML(t){const r=res.rows[t-1],F=r.F,G=S.G,A=S.A,nx=res.rows[t],rows=
  sh.forEach(x=>add('מחירים','צ\'יפים למפעל שלנו בברזיל','H6',`<b>${nu(x.u)}</b> צ'יפים X${r.gxs} ב־<b>$${x.tp.toFixed(2)}</b> (ערך המלאי, בלי השילוח), ${x.arr>t?`בים, מגיע ברבעון ${x.arr}`:'באוויר'}`));
  // production
  F.newPlants.forEach(p=>add('ייצור','בונים מפעל','A2 · '+RN[p.r],`מפעל ${PN[p.p]} חדש: <b>1</b>`));
- R.forEach(k=>{(F.prodX[k]||[]).forEach((u,i)=>add('ייצור',`ייצור צ'יפים, מפעל ${i+1}`,'A2 · '+RN[k],`<b>${u}</b> אלף, דרג X${r.gX}`));(F.prodY[k]||[]).forEach((u,i)=>add('ייצור',`ייצור מחשבים, מפעל ${i+1}`,'A2 · '+RN[k],`<b>${u}</b> אלף, דרג Y${F.gradeY&&F.gradeY[k]?F.gradeY[k][i]:r.gY}`))});(F.bought||[]).forEach(b=>add('ייצור','מפעל מחשבים שנקנה במכרז','–',`<b>לא מזינים ב־A2.</b> ${l$(b.cost*1000,b.r)} יוצאים מהקופה בברזיל, והמפעל מייצר כבר ברבעון ${t}`));
+ R.forEach(k=>{(F.prodX[k]||[]).forEach((u,i)=>add('ייצור',`ייצור צ'יפים, מפעל ${i+1}`,'A2 · '+RN[k],`<b>${u}</b> אלף, דרג X${F.gradeX&&F.gradeX[k]!=null?F.gradeX[k]:r.gX}`));(F.prodY[k]||[]).forEach((u,i)=>add('ייצור',`ייצור מחשבים, מפעל ${i+1}`,'A2 · '+RN[k],`<b>${u}</b> אלף, דרג Y${F.gradeY&&F.gradeY[k]?F.gradeY[k][i]:r.gY}`))});(F.bought||[]).forEach(b=>add('ייצור','מפעל מחשבים שנקנה במכרז','–',`<b>לא מזינים ב־A2.</b> ${l$(b.cost*1000,b.r)} יוצאים מהקופה בברזיל, והמפעל מייצר כבר ברבעון ${t}`));
  Object.entries(F.mi||{}).forEach(([k,v])=>{if(v)add('ייצור',`שיפור שיטות ${k[0]==='X'?'צ\'יפים':'מחשבים'}`,'A2 · '+RN[k.slice(1)],`<b>${Math.round(v)}</b> אלף ${CNAME[CN[k.slice(1)]]}`)});
  // marketing
  if(F.office!=null)add('שיווק','משרדי מכירות בברזיל','A1 · ברזיל',`פותחים <b>O · ${F.office}</b> משרדים אזוריים, פעילים מרבעון ${t+1}`);if(F.price2)add('מחירים','מחיר דלוקס בברזיל','A1 · ברזיל',`<b>R$${F.price2}</b> לדגם דלוקס`);
