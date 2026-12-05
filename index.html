@@ -459,6 +459,7 @@ function migrate(){let ch=false;if(!S.A.m5){S.A.contracts=[JSON.parse(JSON.strin
  if(!S.A.m21){S.A.lic=[{q:5,amt:1037,what:'מכרז פטנט X2 (ייצור X2 כבר ברבעון 5, חובה לחוזה של חברה 4)'}];S.A.stl=(S.A.stl||[]).filter(l=>!(l.r==='BR'&&+l.q===5));S.A.stl.push({r:'BR',q:5,back:7,amt:1150,rate:6});S.A.m21=1;ch=true}
  if(!S.A.m20){const a=S.A.act&&S.A.act[4];if(a&&a.bal){a.bal.ctrl={US:5700,EU:1515,BR:2600};a.bal.re={US:243.6,EU:0.1,BR:1237.8}}S.A.w1on=1;S.A.m20=1;ch=true}
  if(!S.A.m23){const A=S.A;A.gY=[0,0,0,0,0,1,1,1];A.dual={on:0,from:6};A.util=100;A.gX=[0,0,1,1,2,3,3,3];A.adsQ=A.adsQ||[];for(let i=4;i<8;i++)A.adsQ[i]=300;A.chO={5:4,6:8};A.ch={...(A.ch||{}),m:'cso'};A.rdX=A.rdX||[];A.rdY=A.rdY||[];A.rdX[4]=350;A.rdY[4]=300;A.lic=(A.lic||[]).map(l=>+l.q===5?{...l,amt:600}:l);A.stl=(A.stl||[]).filter(l=>!(l.r==='US'&&+l.q===5)).map(l=>l.r==='US'&&+l.q===4?{...l,back:5}:l);A.stl.push({r:'US',q:5,back:7,amt:300,rate:4});(A.contracts||[]).forEach(c=>{if(+c.coNo===5){c.to=8;c.sched=c.sched||{};c.sched[8]={u:36000,p:28,air:36000}}});A.rest={...(A.rest||{}),from:7};A.mrSel={...(A.mrSel||{}),5:[2,6,25,26,61]};A.pBR=A.pBR||[];A.pBR[4]=800;A.pBR[5]=800;A.pBR[6]=860;A.pBR[7]=860;A.m23=1;ch=true}
+ if(!S.A.m24){S.A.rest={...(S.A.rest||{}),on:1,from:6};S.A.mrSel={...(S.A.mrSel||{}),5:[2,6,24,25,26,61]};S.A.m24=1;ch=true}
  return ch}
 migrate();norm(S.G,S.A);
 let res=null,pq=Math.max(3,+S.A.now||1);
