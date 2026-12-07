@@ -278,7 +278,7 @@ function run0(G,A,SEC){
  const CT=(A.contracts||[]).map((c,i)=>({...c,i,u:+c.u||0,p:+c.p||0,from:+c.from,to:+c.to})).filter(c=>c.st==='closed'||(c.st==='plan'&&+A.useAll));
  const active=t=>CT.filter(c=>t>=c.from&&t<=c.to&&cU(c,t)>0);
  const onAt=(pr,r,t)=>P.filter(p=>p.p===pr&&p.r===r&&p.on<=t).length;
- let stlOut=0;
+ let stlOut=0,seaPipe=null;const gxRt=(r,tt)=>{const o=A.gXr&&A.gXr[r];return o&&o[tt]!=null&&o[tt]!==''?+o[tt]:at(A.gX,tt)};
  const rows=[],miS={X:{US:0,EU:0,BR:0},Y:{US:0,EU:0,BR:0}};
  for(let t=1;t<=Q;t++){
   const ctrl0={...ctrl};
@@ -314,10 +314,11 @@ function run0(G,A,SEC){
   // PC production
   const gxs=at(A.gX,Math.max(1,t-1)),gy=at(A.gY,t),gys=at(A.gY,Math.max(1,t-1)),dualOn=!!(A.dual&&+A.dual.on&&t>=+A.dual.from),gyS=Math.max(0,gy-1),cpD=CONV[gxs]?.[gy]||0,cpS=CONV[gxs]?.[gyS]||0,cp=dualOn&&cpS&&cpD?(cpS+cpD)/2:cpD;
   F.avgX={};R.forEach(r=>F.avgX[r]=ci[r]>0?Math.ceil(cv[r]/ci[r]*1000/fx[r]*100)/100:0);
+  if(seaPipe){ci.BR+=seaPipe.u;cv.BR+=seaPipe.v;ev.push(['ship',`מגיעים לברזיל בים ${nu(seaPipe.u)} צ'יפים שנשלחו ברבעון ${t-1}`]);seaPipe=null}
   const made={US:0,EU:0,BR:0},pcChip={US:0,EU:0,BR:0};let toPC=0,shipPC=0;
   R.forEach(d=>{const n=on.Y[d];if(!n)return;const fx0=A.pcFix&&A.pcFix[t]&&d==='BR',plan=fx0?+A.pcFix[t]:Math.round(n*G.cap.Y[d]*A.util/100);if(dualOn&&n>=2&&!(cpS&&cpD))wr.push(`צ'יפ X${gxs} לא מתאים לשני הדגמים Y${gyS} ו־Y${gy}`);if(!cp){wr.push(`צ'יפ X${gxs} לא מתאים למחשב Y${gy}: אין ייצור מחשבים`);return}
    let need=fx0&&A.pcChip&&A.pcChip[t]?+A.pcChip[t]:plan*cp,got=0;const use=(o,u)=>{if(u<=0)return;const v=u*avg(o);ci[o]-=u;cv[o]-=v;got+=u;pcChip[d]+=v;toPC+=u;
-    if(o!==d){const sea=A.pcShip&&A.pcShip.m==='surf'&&t>=+A.pcShip.from,sU=sea?Math.min(u,seaBR):0,aU=u-sU;seaBR-=sU;[['surf',sU],['air',aU]].forEach(([pm,uu])=>{if(uu<=0)return;const vv=v*uu/u,f=uu*(pm==='surf'?surfU(G,o,d,uu):airU(G,o,d,uu))*fx[o]/1000;g[o].fr+=f;PX.Y.fr+=f;shipPC+=uu;F.ship.push({o,d,u:uu,g:gxs,mode:pm,tp:Math.ceil(vv*1000/uu/fx[o]*100)/100,fr:f,frU:f*1000/uu/fx[o]});ev.push(['ship',`${pm==='surf'?'מגיעים בים (נשלחו ברבעון הקודם)':'שולחים באוויר'} ${nu(uu)} צ'יפים מ${RN[o]} למפעל המחשבים ב${RN[d]}: ${k$(f)}`])})}};
+    if(o!==d){const sea=false,sU=sea?Math.min(u,seaBR):0,aU=u-sU;seaBR-=sU;[['surf',sU],['air',aU]].forEach(([pm,uu])=>{if(uu<=0)return;const vv=v*uu/u,f=uu*(pm==='surf'?surfU(G,o,d,uu):airU(G,o,d,uu))*fx[o]/1000;g[o].fr+=f;PX.Y.fr+=f;shipPC+=uu;F.ship.push({o,d,u:uu,g:gxRt(o,Math.max(1,t-1)),mode:pm,tp:Math.ceil((vv+f)*1000/uu/fx[o]*100)/100,fr:f,frU:f*1000/uu/fx[o]});ev.push(['ship',`${pm==='surf'?'מגיעים בים (נשלחו ברבעון הקודם)':'שולחים באוויר'} ${nu(uu)} צ'יפים מ${RN[o]} למפעל המחשבים ב${RN[d]}: ${k$(f)}`])})}};
    use(d,Math.min(ci[d],need));R.filter(o=>o!==d).sort((a,b)=>(A.pcSrc===a?-1:A.pcSrc===b?1:0)||G.air[a][d]*fx[a]-G.air[b][d]*fx[b]).forEach(o=>use(o,Math.min(ci[o],need-got)));
    made[d]=fx0?plan:Math.min(plan,Math.floor(got/cp));if(made[d]<plan&&!fx0)wr.push(made[d]?`חסרים צ'יפים ב${RN[d]}: מייצרים ${nu(made[d])} מחשבים מתוך ${nu(plan)}`:`מפעל המחשבים ב${RN[d]} עומד: אין צ'יפים`)});
   // PC sales from opening stock
@@ -349,7 +350,7 @@ function run0(G,A,SEC){
    b2bU+=restU;b2bRev+=restRev;sales.push({i:-1,co:'קונים נוספים (מעבר לחוזים)',d:RS.d,u:restU,p:+RS.p,st:'rest',rv:restRev,fr,mode:sm,air:sm==='air'?restU:0,surf:sm==='surf'?restU:0});
    ev.push(['sell',`מוכרים עוד ${nu(restU)} צ'יפים מעבר לחוזים, ל${RN[RS.d]} ב־${l$(+RS.p,'US')}: ${k$(restRev)}`])}}
   R.forEach(r=>{const cx=ci[r]*G.carry.X[r]*fx[r]/1000;g[r].car+=cx;PX.X.car+=cx});
-  const chipLeft=R.reduce((s,r)=>s+ci[r],0);seaBR=Math.min(chipLeft,resv);F.seaBR=seaBR;
+  const chipLeft=R.reduce((s,r)=>s+(r==='BR'?0:ci[r]),0);let sb=Math.min(chipLeft,resv);F.seaBR=sb;seaBR=0;if(sb>0){let pu=0,pv=0;R.filter(o=>o!=='BR'&&ci[o]>0).sort((a,b)=>(A.pcSrc===a&&ci[a]>0?-1:A.pcSrc===b&&ci[b]>0?1:0)||ci[b]-ci[a]).forEach(o=>{const u=Math.min(ci[o],sb);if(u<=0)return;sb-=u;const v=u*avg(o);ci[o]-=u;cv[o]-=v;const f=u*surfU(G,o,'BR',u)*fx[o]/1000;g[o].fr+=f;PX.Y.fr+=f;pu+=u;pv+=v;const gg=gxRt(o,Math.max(1,t-1));F.ship.push({o,d:'BR',u,g:gg,mode:'surf',tp:Math.ceil((v+f)*1000/u/fx[o]*100)/100,fr:f,frU:f*1000/u/fx[o]});ev.push(['ship',`שולחים בים ${nu(u)} צ'יפי X${gg} מ${RN[o]} לברזיל, לייצור ברבעון ${tN}: ${k$(f)}`])});if(pu)seaPipe={u:pu,v:pv}}
   // chip production for next quarter
   const tn=t+1,gyN=at(A.gY,Math.min(tn,Q)),cpN=CONV[at(A.gX,t)]?.[gyN]||0;
   const ownN=R.reduce((s,r)=>s+Math.round(onAt('Y',r,tn)*G.cap.Y[r]*A.util/100)*cpN,0);
@@ -358,7 +359,7 @@ function run0(G,A,SEC){
   let tgt=+RS.on&&tn>=+RS.from?Infinity:Math.max(0,ownN+conN-chipLeft);const xPlan={US:0,EU:0,BR:0};
   if(capT>0){if(tgt>capT&&tgt!==Infinity)wr.push(`לרבעון ${tn} צריך ${nu(ownN+conN)} צ'יפים (${nu(ownN)} למחשבים שלנו, ${nu(conN)} לחוזים) והמפעלים מייצרים עד ${nu(capT)}`);
    tgt=Math.min(tgt,capT);R.forEach(r=>{xPlan[r]=capR2[r]?Math.min(capR2[r],Math.ceil(tgt*capR2[r]/capT/1000)*1000):0})}
-  let chipMade=0;const gxR=r=>{const o=A.gXr&&A.gXr[r];return o&&o[t]!=null&&o[t]!==''?+o[t]:at(A.gX,t)};F.gradeX={};R.forEach(r=>{const u=xPlan[r];if(!u)return;F.gradeX[r]=gxR(r);const vc=u*A.varX[r]*mult.X[r]*(1+G.gcX*gxR(r)/100)*fx[r]/1000;ci[r]+=u;cv[r]+=vc;sched(payR,t,vc,r);chipMade+=u;F.prodX[r]=Array(on.X[r]).fill(Math.round(u/on.X[r]/1000*10)/10);
+  let chipMade=0;const gxR=r=>gxRt(r,t);F.gradeX={};R.forEach(r=>{const u=xPlan[r];if(!u)return;F.gradeX[r]=gxR(r);const vc=u*A.varX[r]*mult.X[r]*(1+G.gcX*gxR(r)/100)*fx[r]/1000;ci[r]+=u;cv[r]+=vc;sched(payR,t,vc,r);chipMade+=u;F.prodX[r]=Array(on.X[r]).fill(Math.round(u/on.X[r]/1000*10)/10);
    ev.push(['prod',`מייצרים ${nu(u)} צ'יפי X${gxR(r)} ב${RN[r]}${gxR(r)!==at(A.gX,t)?' (בשביל ברזיל)':''} (${Math.round(u/capR2[r]*100)}% מהקיבולת), למכירה ולמחשבים ברבעון ${tn}`])});
   if(A.gXr&&A.gXr.EU&&t===6)ev.push(['note',`אופציה עד רבעון 6: הצ'יפים מאירופה שלא נשלחים באוויר לברזיל (כ־16K) אפשר למכור באירופה במקום לשלוח בים. אז ברבעון 7 ברזיל מקבלת באוויר (כ־$40K יותר). כדאי מעל כ־€23 לצ'יפ`]);
   // BR channel
@@ -391,7 +392,7 @@ function run0(G,A,SEC){
    if(b.ar)R.forEach(r=>{for(let k=1;k<=2;k++)recvR[r][t+k]=+((b.ar[r]||[])[k-1])||0});
    if(b.ap)R.forEach(r=>{for(let k=1;k<=2;k++)payR[r][t+k]=+((b.ap[r]||[])[k-1])||0});
    if(b.tax){[...R,'HO'].forEach(k=>taxPrev[k]=+b.tax[k]||0);taxDue=[...R,'HO'].reduce((s,k)=>s+taxPrev[k],0)}
-   if(b.inv){R.forEach(r=>{const x=(b.inv.X||{})[r]||[0,0],y=(b.inv.Y||{})[r]||[0,0,0];ci[r]=+x[0]||0;cv[r]=+x[1]||0;pi[r]=+y[0]||0;pv[r]=+y[1]||0;pvc[r]=+y[2]||0});seaBR=0}
+   if(b.inv){R.forEach(r=>{const x=(b.inv.X||{})[r]||[0,0],y=(b.inv.Y||{})[r]||[0,0,0];ci[r]=+x[0]||0;cv[r]=+x[1]||0;pi[r]=+y[0]||0;pv[r]=+y[1]||0;pvc[r]=+y[2]||0});seaBR=0;seaPipe=null}
    if(b.reg){R.forEach(r=>regCash[r]=+b.reg[r]||0);F.reg={...regCash}}
    if(b.ctrl)R.forEach(r=>ctrl[r]=+b.ctrl[r]||0);if(b.re)R.forEach(r=>reA[r]=+b.re[r]||0);
    hoCash=cash-R.reduce((s,r)=>s+regCash[r],0);F.hoEnd=hoCash}
