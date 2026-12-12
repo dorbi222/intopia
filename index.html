@@ -495,6 +495,7 @@ function migrate(){let ch=false;if(!S.A.m5){S.A.contracts=[JSON.parse(JSON.strin
  if(!S.A.m32){S.A.adsQ=S.A.adsQ||[];S.A.adsQ[5]=750;S.A.m32=1;ch=true}
  // all chip plants at full capacity (180K a quarter: US 3x50K + EU 30K); surplus sold beyond the contracts
  if(!S.A.m33){S.A.rest={...(S.A.rest||{}),on:1,from:7};S.A.m33=1;ch=true}
+ if(!S.A.m34){S.A.rdY=S.A.rdY||[];S.A.rdY[5]=350;S.A.m34=1;ch=true}
  return ch}
 migrate();norm(S.G,S.A);
 let res=null,pq=Math.max(3,+S.A.now||1);
@@ -843,7 +844,7 @@ const FINAL={6:{when:'סוכם בצוות 12.12',groups:[
   ['המרות במשרד הראשי','W3 · H',L2(['מוכרים דולר (S, מטבע 1)','625 אלף'])],
   ['פיצוי מחברה 1','W1, הם מגישים',L2(['אל H שלנו','75 אלף SF'],['מי מוודאת','דניאל, מול הצוות של עומרי חממה'])]]],
  ['משרד ראשי',[
-  ['מו"פ','H1',L2(["צ'יפים",'0'],['מחשבים','600 אלף SF'])],
+  ['מו"פ','H1',L2(["צ'יפים",'0'],['מחשבים','350 אלף SF'])],
   ['מחקרי שוק','H1',L2(['מספרים','2, 30, 42'],['עלות','89 אלף SF'])]]],
  ['גידור',HEDGE.pos.map(p=>[p.name,'מרצים',L2(['סכום',`$${(p.usd/1000).toFixed(0)}M`],['מימוש',p.strike.toFixed(2)],['פרמיה',`${p.cost} אלף SF`])])]
 ]}};
