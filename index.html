@@ -189,6 +189,9 @@ details.acc{margin-top:10px;padding:0;border-radius:10px}details.acc>summary{pad
  <h2>שערי מטבע</h2>
  <p class="lead">כמה SF שווה כל מטבע. ברבעונים שעברו מכניסים את השער בפועל, ובשאר את מה שאנחנו צופים. המודל ממיר לפי השער של כל רבעון.</p>
  <div class="scroll"><table class="pq" id="fxt"></table></div><p class="tip" id="fximp"></p>
+ <h2>גידור דולר</h2>
+ <p class="lead">הגידור שהצוות קנה לקראת הזעזוע בארה"ב, וכמה הוא מחזיר בכל שער.</p>
+ <div id="hedge"></div>
 </section>
 <section id="as" hidden>
  <h2>מפעלים</h2><p class="lead">מפעל שנבנה ברבעון מסוים מייצר מהרבעון שאחריו ומוכר ברבעון שאחרי זה.</p>
@@ -483,6 +486,11 @@ function migrate(){let ch=false;if(!S.A.m5){S.A.contracts=[JSON.parse(JSON.strin
   A.rest={...(A.rest||{}),on:0};
   A.mrSel={...(A.mrSel||{}),6:[2,30,40]};
   A.now=6;A.m29=1;ch=true}
+ if(!S.A.m30){const A=S.A;
+  // final Q6 decisions (team, 12.12): Brazil R$620, ads 450, max production 18K, chip R&D 0, PC R&D 600, MR 2/30/42
+  A.pBR=A.pBR||[];A.pBR[5]=620;A.adsQ=A.adsQ||[];A.adsQ[5]=450;A.rdX=A.rdX||[];A.rdX[5]=0;A.rdY=A.rdY||[];A.rdY[5]=600;
+  A.pcFix={...(A.pcFix||{}),6:18000};A.brU=A.brU||[];A.brU[5]=14000;A.mrSel={...(A.mrSel||{}),6:[2,30,42]};
+  A.m30=1;ch=true}
  return ch}
 migrate();norm(S.G,S.A);
 let res=null,pq=Math.max(3,+S.A.now||1);
@@ -793,9 +801,54 @@ function decHTML(t,onlyVals){const r=res.rows[t-1],F=r.F,G=S.G,A=S.A,nx=res.rows
  const gone=seen?Object.keys(seen).filter(k=>!(k in vals)):[];if(gone.length){h+=`<tr class="sec"><td colspan="3">ירד מהרשימה</td></tr>`+gone.map(k=>{const [g1,w1,f1]=k.split('#')[0].split('|');return `<tr class="chg"><td>${esc(w1)} <span class="chgb">הוסר</span></td><td class="n" style="color:var(--mut)">${esc(f1)}</td><td style="white-space:normal"><div class="chgo">היה: ${esc(seen[k])}</div></td></tr>`}).join('')}
  const top=seen?(nCh||gone.length?`<p class="chgnote"><span class="chgm">מסומן בצהוב</span> ${nCh+gone.length} שורות שהשתנו מאז הפעם האחרונה שסימנתם שראיתם. <button type="button" class="btn" data-ack="${t}">ראינו, נקו סימונים</button></p>`:`<p class="chgnote">אין שינויים מאז הפעם האחרונה שסימנתם שראיתם.</p>`):`<p class="chgnote"><button type="button" class="btn" data-ack="${t}">שמרו את הרשימה הזו כנקודת השוואה</button> כדי שכל שינוי מכאן יסומן בצהוב</p>`;
  return top+`<table class="dec">${h}</table>`}
+// ---------- final decisions agreed by the team (override the model list for that quarter) ----------
+const HEDGE={q:6,note:'הפרמיה משולמת ב־SF מהמשרד הראשי, ברבעון 6. מגישים לפי הנוהל של המרצים.',pos:[
+ {k:'put',name:'נגד ירידת הדולר',usd:5000,strike:1.00,cost:320},
+ {k:'call',name:'נגד עליית הדולר',usd:2000,strike:1.10,cost:46.7}]};
+const hedgePay=sp=>HEDGE.pos.reduce((a,p)=>a+(p.k==='put'?Math.max(0,p.strike-sp):Math.max(0,sp-p.strike))*p.usd,0);
+function hedgeHTML(){const cost=HEDGE.pos.reduce((a,p)=>a+p.cost,0),sc=[0.80,0.85,0.90,0.95,1.00,1.05,1.10,1.15,1.20];
+ const f=v=>`<span class="n" dir="ltr">${v>0?'+':''}${v<0?'−':''}${Math.abs(Math.round(v)).toLocaleString('en-US')}</span>`;
+ return `<div class="frm"><h4><span>גידור דולר · רבעון ${HEDGE.q}</span><em>CFO</em></h4><p class="why">${HEDGE.note} החשיפה העיקרית היא ההון של ארה"ב (בערך $6.1M). ההכנסות מחברות 4 ו־5 מתומחרות ביורו ולא צריכות גידור.</p>
+ <table><tr><td>פוזיציה</td><td><b>סכום</b></td><td><b>מימוש ($/SF)</b></td><td><b>פרמיה (K SF)</b></td></tr>${HEDGE.pos.map(p=>`<tr><td>${p.name}</td><td>$${(p.usd/1000).toFixed(0)}M</td><td>${p.strike.toFixed(2)}</td><td>${p.cost}</td></tr>`).join('')}<tr><td><b>סה"כ</b></td><td></td><td></td><td><b>${cost.toFixed(1)}</b></td></tr></table>
+ <div class="scroll"><table class="pq" style="margin-top:8px"><tr><td>שער $/SF</td>${sc.map(x=>`<th>${x.toFixed(2)}</th>`).join('')}</tr><tr><td>תשלום מהגידור</td>${sc.map(x=>`<td>${f(hedgePay(x))}</td>`).join('')}</tr><tr><td>נטו אחרי פרמיה</td>${sc.map(x=>`<td>${f(hedgePay(x)-cost)}</td>`).join('')}</tr></table></div>
+ <p class="snote">אלפי SF. לפי ההערכה של הצוות, אם יהיה זעזוע הוא יהיה ירידה של 15%–20%, ואז הגידור מחזיר נטו ${f(hedgePay(0.85)-cost)} עד ${f(hedgePay(0.80)-cost)}. אם השער לא זז, ההפסד הוא הפרמיה.</p></div>`}
+const L2=(...xs)=>xs.map(([k,v])=>`<div>${k}: <b>${v}</b></div>`).join('');
+const FINAL={6:{when:'סוכם בצוות 12.12',groups:[
+ ['מחירים ושיווק',[
+  ["צ'יפים לצרכנים",'A1 · ארה"ב',L2(['מחיר סטנדרט (X2)','$65'],["פרסום צ'יפים",'20 אלף $'])],
+  ["צ'יפים לצרכנים",'A1 · אירופה',L2(['מחיר סטנדרט (X1)','€47'],["פרסום צ'יפים",'15 אלף €'])],
+  ['מחשבים','A1 · ברזיל',L2(['מחיר סטנדרט (Y0)','R$620'],['מחיר דלוקס Y2 (1,000 יחידות מהמכרז)','R$900'],['פרסום מחשבים','450 אלף ריאל'])],
+  ['משרדי מכירות','A1 · ברזיל',L2(['פתיחה','O, משרד 1'],['סה"כ','9 (המקסימום)'])]]],
+ ['ייצור',[
+  ['מחשבים','A2 · ברזיל',L2(['מפעל 1, Y0','9 אלף'],['מפעל 2, Y0','9 אלף'])],
+  ["צ'יפים",'A2 · ארה"ב',L2(['מפעל 1, X2 (סטנדרט)','50 אלף'],['מפעל 2, X2 (סטנדרט)','50 אלף'],['מפעל 3, X3 (דלוקס)','50 אלף'])],
+  ["צ'יפים",'A2 · אירופה',L2(['מפעל 1, X1','30 אלף'])],
+  ['שיפור שיטות','A2',L2(["ארה\"ב, צ'יפים",'30 אלף $'],["אירופה, צ'יפים",'10 אלף €'],['ברזיל, מחשבים','20 אלף ריאל'])]]],
+ ['מכירות והעברות (H6)',[
+  ['חברה 4, לארה"ב','H6',L2(['מאזור 1 לאזור 1','80 אלף X2'],['מטבע','1 (דולר)'],['מחיר','$34.50 (€23 בשער 1.5)'],['תשלום','50/50/0'],['הובלה','A (אוויר)'])],
+  ['חברה 4, לאירופה','H6',L2(['מאזור 1 לאזור 2','20 אלף X2'],['מטבע','2 (יורו)'],['מחיר','€23.00'],['תשלום','50/50/0'],['הובלה','A (אוויר)'])],
+  ['חברה 5, לאירופה','H6',L2(['מאזור 1 לאזור 2','36 אלף X2'],['מטבע','2 (יורו)'],['מחיר','€28.00'],['תשלום','50/50/0'],['הובלה','A (אוויר)'])],
+  ["צ'יפים למפעל בברזיל",'H6 תוך-חברתי',L2(['X1 מאזור 2 לאזור 3, באוויר','13,650 יחידות'],['X1 מאזור 2 לאזור 3, בים (מגיע ברבעון 7)','8,000 יחידות'],['מטבע','2 (יורו)'],['מחיר','€14.00'],['תשלום','50/50/0'])],
+  ['Y2 מהמכרז','–','<div><b>לא מזינים H6.</b> החוזה מול מנהל המשחק: 1,000 Y2 לברזיל ב־$240</div>']]],
+ ['כסף',[
+  ['ארה"ב','A3',L2(['הלוואה בנקאית (B)','700 אלף $, 4%'],['ההלוואה הישנה ($297K)','לא מחדשים'],['המרה אוטומטית','Y'])],
+  ['אירופה','A3',L2(['הלוואה בנקאית (B)','120 אלף €, 3.5%'])],
+  ['ברזיל','A3',L2(['הלוואה בנקאית (B)','2,000 אלף ריאל, 6% (חידוש)'],['העברה מה־HQ (F)','מטבע 3, 700 אלף ריאל, המרה N'])],
+  ['תשלום שירות','W1',L2(['מאזור 1 אל H','625 אלף $, מטבע 1'],['חיסכון במס','בערך $312K'])],
+  ['המרות במשרד הראשי','W3 · H',L2(['מוכרים דולר (S, מטבע 1)','625 אלף'],['קונים ריאל לברזיל (B, מטבע 3)','700 אלף'])],
+  ['פיצוי מחברה 1','W1, הם מגישים',L2(['אל H שלנו','75 אלף SF'],['מי מוודאת','דניאל, מול הצוות של עומרי חממה'])]]],
+ ['משרד ראשי',[
+  ['מו"פ','H1',L2(["צ'יפים",'0'],['מחשבים','600 אלף SF'])],
+  ['מחקרי שוק','H1',L2(['מספרים','2, 30, 42'],['עלות','89 אלף SF'])],
+  ['אג"ח','H2',L2(['הנפקה, מטבע 4 (פרנק)','3,000 אלף'],['ריבית','5.8% לרבעון'])]]],
+ ['גידור',HEDGE.pos.map(p=>[p.name,'מרצים',L2(['סכום',`$${(p.usd/1000).toFixed(0)}M`],['מימוש',p.strike.toFixed(2)],['פרמיה',`${p.cost} אלף SF`])])]
+]}};
+function finalHTML(t){const F0=FINAL[t];if(!F0)return '';let h='';F0.groups.forEach(([g,rows])=>{h+=`<tr class="sec"><td colspan="2">${g}</td></tr>`+rows.map(([w,f,v])=>`<tr><td style="white-space:normal;width:34%">${w}<div style="color:var(--mut);font-size:13px">${f}</div></td><td style="white-space:normal;font-size:14px">${v}</td></tr>`).join('')});
+ return `<p class="chgnote">ההחלטות הסופיות (${F0.when}). את זה מזינים. הסכומים באלפים, כמו בטפסים.</p><table class="dec fin" style="table-layout:fixed;width:100%">${h}</table>${t===HEDGE.q?hedgeHTML():''}`}
+try{const he=document.getElementById('hedge');if(he)he.innerHTML=hedgeHTML()}catch(e){}
 function openSheet(t){sheetQ=Math.max(1,Math.min(res.Q,t||sheetQ));$('#sheetT').textContent=`מה מזינים ברבעון ${sheetQ}`;
  $('#sq').innerHTML=res.rows.map(r=>`<button type="button" data-sq="${r.t}" aria-pressed="${r.t===sheetQ}">${r.t}</button>`).join('');
- $('#sheetBody').innerHTML=`<h3 style="margin:8px 0">ההחלטות של רבעון ${sheetQ}</h3>`+decHTML(sheetQ)+`<details style="margin-top:16px"><summary>הטפסים המלאים, שדה אחרי שדה</summary><p class="snote">מזין במערכת: COO. מפקח: CEO. ליד כל טופס כתוב מי אחראי על התוכן.</p>${sheetHTML(sheetQ)}</details>`;const was=$('#sheet').hidden;$('#sheet').hidden=false;if(was)$('#closeSheet').focus()}
+ $('#sheetBody').innerHTML=FINAL[sheetQ]?`<h3 style="margin:8px 0">ההחלטות של רבעון ${sheetQ}</h3>`+finalHTML(sheetQ)+`<details style="margin-top:16px"><summary>חישוב המודל (להשוואה בלבד, לא כולל את כל ההחלטות)</summary>`+decHTML(sheetQ)+`</details><details style="margin-top:16px"><summary>הטפסים המלאים לפי המודל, שדה אחרי שדה</summary>`:`<h3 style="margin:8px 0">ההחלטות של רבעון ${sheetQ}</h3>`+decHTML(sheetQ)+`<details style="margin-top:16px"><summary>הטפסים המלאים, שדה אחרי שדה</summary><p class="snote">מזין במערכת: COO. מפקח: CEO. ליד כל טופס כתוב מי אחראי על התוכן.</p>${sheetHTML(sheetQ)}</details>`;const was=$('#sheet').hidden;$('#sheet').hidden=false;if(was)$('#closeSheet').focus()}
 
 // ---------- tracking: actuals and FX ----------
 function trkForm(){const N=+S.A.now,q=QO(),a=t=>S.A.act[t]||{},v=(t,f)=>a(t)[f]??'';
