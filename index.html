@@ -16,6 +16,7 @@ header{padding-top:24px;padding-bottom:12px}
 h1{font-size:clamp(28px,4.4vw,42px);line-height:1.05;margin:0;font-weight:800}
 #finding{font-size:17px;margin:8px 0 0;max-width:70ch}
 .n{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.chg,table.dec td.chg{background:#fff3b0!important;color:#111!important}.chg *{color:#111!important}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ink)}
 nav .band{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-block:8px}
 .tabs{display:flex;flex-wrap:wrap;gap:4px}
@@ -847,8 +848,8 @@ const FINAL={6:{when:'סוכם בצוות 12.12',groups:[
   ['מחקרי שוק','H1',L2(['מספרים','2, 30, 42'],['עלות','89 אלף SF'])]]],
  ['גידור',[...HEDGE.pos.map(p=>[p.name,'מרצים',L2(['סכום',`$${(p.usd/1000).toFixed(0)}M`],['מימוש',p.strike.toFixed(2)],['פרמיה',`${p.cost} אלף SF`])]),['נגד עליית הדולר','מרצים','<div><b>בוטל.</b> <s>$2M במימוש 1.10, פרמיה 46.7 אלף SF</s></div>',1]]]
 ]}};
-function finalHTML(t){const F0=FINAL[t];if(!F0)return '';let h='';F0.groups.forEach(([g,rows])=>{h+=`<tr class="sec"><td colspan="2">${g}</td></tr>`+rows.map(([w,f,v,c])=>{const y=c?'background:#fff3b0;':'';return `<tr><td style="${y}white-space:normal;width:34%">${w}<div style="color:var(--mut);font-size:13px">${f}</div></td><td style="${y}white-space:normal;font-size:14px">${v}</td></tr>`}).join('')});
- return `<p class="chgnote">ההחלטות הסופיות (${F0.when}). את זה מזינים. הסכומים באלפים, כמו בטפסים.</p><p class="chgnote" style="background:#fff3b0;padding:6px 8px;border-radius:6px">מסומן בצהוב: מה השתנה מאז ההודעה לצוות (14.12): חידוש ההלוואה של 2M ריאל בברזיל, וביטול הגידור נגד עליית הדולר.</p><table class="dec fin" style="table-layout:fixed;width:100%">${h}</table>${t===HEDGE.q?hedgeHTML():''}`}
+function finalHTML(t){const F0=FINAL[t];if(!F0)return '';let h='';F0.groups.forEach(([g,rows])=>{h+=`<tr class="sec"><td colspan="2">${g}</td></tr>`+rows.map(([w,f,v,c])=>{const k=c?' class="chg"':'';return `<tr><td${k} style="white-space:normal;width:34%">${w}<div style="color:var(--mut);font-size:13px">${f}</div></td><td${k} style="white-space:normal;font-size:14px">${v}</td></tr>`}).join('')});
+ return `<p class="chgnote">ההחלטות הסופיות (${F0.when}). את זה מזינים. הסכומים באלפים, כמו בטפסים.</p><p class="chg" style="padding:6px 8px;border-radius:6px;margin:6px 0">מסומן בצהוב: מה השתנה מאז ההודעה לצוות (14.12): חידוש ההלוואה של 2M ריאל בברזיל, וביטול הגידור נגד עליית הדולר.</p><table class="dec fin" style="table-layout:fixed;width:100%">${h}</table>${t===HEDGE.q?hedgeHTML():''}`}
 try{const he=document.getElementById('hedge');if(he)he.innerHTML=hedgeHTML()}catch(e){}
 function openSheet(t){sheetQ=Math.max(1,Math.min(res.Q,t||sheetQ));$('#sheetT').textContent=`מה מזינים ברבעון ${sheetQ}`;
  $('#sq').innerHTML=res.rows.map(r=>`<button type="button" data-sq="${r.t}" aria-pressed="${r.t===sheetQ}">${r.t}</button>`).join('');
