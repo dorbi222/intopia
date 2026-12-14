@@ -838,7 +838,7 @@ const FINAL={6:{when:'סוכם בצוות 12.12',groups:[
  ['כסף',[
   ['ארה"ב','A3',L2(['הלוואה בנקאית (B)','700 אלף $, 4%'],['ההלוואה הישנה ($297K)','לא מחדשים'],['המרה אוטומטית','Y'])],
   ['אירופה','A3',L2(['הלוואה בנקאית (B)','120 אלף €, 3.5%'])],
-  ['ברזיל','A3',L2(['הלוואה בנקאית (B)','3,000 אלף ריאל, 6% (חידוש ה־2,000 ועוד 1,000)'],['החזרה ל־HQ','לא ברבעון הזה. הכסף נשאר בברזיל כרשת ביטחון']),1],
+  ['ברזיל','A3',L2(['הלוואה בנקאית (B)','2,000 אלף ריאל, 6% (חידוש)'],['החזרה ל־HQ','לא ברבעון הזה. הכסף נשאר בברזיל כרשת ביטחון']),1],
   ['תשלום שירות','W1',L2(['מאזור 1 אל H','625 אלף $, מטבע 1'],['חיסכון במס','בערך $312K'])],
   ['המרות במשרד הראשי','W3 · H',L2(['מוכרים דולר (S, מטבע 1)','625 אלף'])],
   ['פיצוי מחברה 1','W1, הם מגישים',L2(['אל H שלנו','75 אלף SF'],['מי מוודאת','דניאל, מול הצוות של עומרי חממה'])]]],
@@ -848,7 +848,7 @@ const FINAL={6:{when:'סוכם בצוות 12.12',groups:[
  ['גידור',[...HEDGE.pos.map(p=>[p.name,'מרצים',L2(['סכום',`$${(p.usd/1000).toFixed(0)}M`],['מימוש',p.strike.toFixed(2)],['פרמיה',`${p.cost} אלף SF`])]),['נגד עליית הדולר','מרצים','<div><b>בוטל.</b> <s>$2M במימוש 1.10, פרמיה 46.7 אלף SF</s></div>',1]]]
 ]}};
 function finalHTML(t){const F0=FINAL[t];if(!F0)return '';let h='';F0.groups.forEach(([g,rows])=>{h+=`<tr class="sec"><td colspan="2">${g}</td></tr>`+rows.map(([w,f,v,c])=>{const y=c?'background:#fff3b0;':'';return `<tr><td style="${y}white-space:normal;width:34%">${w}<div style="color:var(--mut);font-size:13px">${f}</div></td><td style="${y}white-space:normal;font-size:14px">${v}</td></tr>`}).join('')});
- return `<p class="chgnote">ההחלטות הסופיות (${F0.when}). את זה מזינים. הסכומים באלפים, כמו בטפסים.</p><p class="chgnote" style="background:#fff3b0;padding:6px 8px;border-radius:6px">מסומן בצהוב: מה השתנה מאז ההודעה לצוות (14.12): הלוואה של 3M ריאל בברזיל, וביטול הגידור נגד עליית הדולר.</p><table class="dec fin" style="table-layout:fixed;width:100%">${h}</table>${t===HEDGE.q?hedgeHTML():''}`}
+ return `<p class="chgnote">ההחלטות הסופיות (${F0.when}). את זה מזינים. הסכומים באלפים, כמו בטפסים.</p><p class="chgnote" style="background:#fff3b0;padding:6px 8px;border-radius:6px">מסומן בצהוב: מה השתנה מאז ההודעה לצוות (14.12): חידוש ההלוואה של 2M ריאל בברזיל, וביטול הגידור נגד עליית הדולר.</p><table class="dec fin" style="table-layout:fixed;width:100%">${h}</table>${t===HEDGE.q?hedgeHTML():''}`}
 try{const he=document.getElementById('hedge');if(he)he.innerHTML=hedgeHTML()}catch(e){}
 function openSheet(t){sheetQ=Math.max(1,Math.min(res.Q,t||sheetQ));$('#sheetT').textContent=`מה מזינים ברבעון ${sheetQ}`;
  $('#sq').innerHTML=res.rows.map(r=>`<button type="button" data-sq="${r.t}" aria-pressed="${r.t===sheetQ}">${r.t}</button>`).join('');
