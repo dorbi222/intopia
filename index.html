@@ -155,12 +155,13 @@ details.acc{margin-top:10px;padding:0;border-radius:10px}details.acc>summary{pad
  <div class="cap" id="cap"></div>
  <label class="f" style="max-width:340px"><span>חוזים מתוכננים נכנסים למודל</span><select data-k="A.useAll"><option value="1">כן, תוכנית מלאה</option><option value="0">לא, רק חוזים סגורים</option></select></label>
  <div class="pbc" style="border-top-color:var(--acc);margin:12px 0"><h3>כל מה שמייצרים נמכר</h3><p class="sub">ההנחה: מה שלא הולך למחשבים שלנו בברזיל ולא לחוזים שלמטה, נמכר לקונים נוספים. כבוי = מייצרים רק לפי החוזים.</p><div class="grid" id="restin"></div></div>
- <div style="display:grid;gap:10px;margin-top:12px" id="clist"></div>
+ <div class="pbc" style="border-top-color:var(--ok);margin:12px 0"><h3>צ'יפים לצרכנים</h3><p class="sub">מכירה דרך סוכנים, מהמלאי שנשאר אחרי החוזים. בפועל ברבעון 7: 5,100 בארה"ב ב־$65 ו־7,116 באירופה ב־€44.</p><div class="grid" id="conin"></div></div>
+  <div style="display:grid;gap:10px;margin-top:12px" id="clist"></div>
  <p><button class="btn" id="addC" type="button">+ חוזה חדש</button></p>
 </section>
 <section id="mk" hidden>
  <h2>סימולטור שיווק בברזיל</h2>
- <p class="lead">אנחנו היחידים שמוכרים מחשבים בברזיל, אז השאלה היא כמה לגבות. הסימולטור מעריך ביקוש לפי מחיר, פרסום ומשרדי מכירות. הביקוש הבסיסי והגמישויות הם הערכה: לעדכן אחרי שמגיעים מחקרים 3 ו־2.</p>
+ <p class="lead">שש חברות מוכרות מחשבים בברזיל. הסימולטור כויל לפי מה שמכרנו ברבעון 5 (6,644 ב־R$800) וברבעון 7 (24,714 ב־R$620). הסימולטור מעריך ביקוש לפי מחיר, פרסום ומשרדי מכירות. הביקוש הבסיסי והגמישויות הם הערכה: לעדכן אחרי שמגיעים מחקרים 3 ו־2.</p>
  <div class="grid" id="mkin"></div>
  <div class="kpis" id="mkout" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr));margin-top:14px"></div>
  <p><button class="btn" id="mkApply" type="button">החלה על התוכנית מרבעון 4</button> <span id="mkMsg" class="lead"></span></p>
@@ -178,10 +179,10 @@ details.acc{margin-top:10px;padding:0;border-radius:10px}details.acc>summary{pad
  <div class="scroll"><table id="mrq"></table></div>
 </section>
 <section id="res" hidden>
- <h2>תוצאות בפועל</h2><p class="lead">מתוך דוחות ה־MIS של רבעונים 1–5. למעלה התמונה הכללית, ומתחת כל נושא נפתח בלחיצה.</p><div id="resb"></div>
+ <h2>תוצאות בפועל</h2><p class="lead">מתוך הדוחות של רבעונים 1–7 (רבעון 6 אחרי התיקונים). למעלה התמונה הכללית, ומתחת כל נושא נפתח בלחיצה.</p><div id="resb"></div>
 </section>
 <section id="ins" hidden>
- <h2>תובנות ממחקרי השוק ומול המתחרים</h2><p class="lead">כל מה שאנחנו יודעים על השוק ועל המתחרים, במקום אחד. הנתונים כאן מהדוח של רבעון 4, כי ברבעון 5 לא הזמנו את מחקר 2 (מכירות לפי חברה). התוצאות של רבעון 5, כולל מחקרים 3, 19, 41 ו־74, נמצאות בלשונית תוצאות, מחקרי שוק, ומה שהמדריך של המשחק אומר על גמישויות ועל השוק. ליד כל נתון כתוב מאיפה הוא ומאיזה רבעון.</p><div id="insb"></div>
+ <h2>תובנות ממחקרי השוק ומול המתחרים</h2><p class="lead">כל מה שאנחנו יודעים על השוק ועל המתחרים, במקום אחד. למעלה המצב של רבעונים 6 ו־7, ומתחתיו הניתוח המלא של רבעון 4. התוצאות של כל הרבעונים נמצאות בלשונית תוצאות, מחקרי שוק, ומה שהמדריך של המשחק אומר על גמישויות ועל השוק. ליד כל נתון כתוב מאיפה הוא ומאיזה רבעון.</p><div id="insb"></div>
 </section>
 <section id="trk" hidden>
  <h2>מה קרה בפועל</h2>
@@ -207,6 +208,7 @@ details.acc{margin-top:10px;padding:0;border-radius:10px}details.acc>summary{pad
  <div class="qsel" id="sq" style="padding:0 18px"></div><div class="mbody" id="sheetBody"></div></div></div>
 <script>
 const R=['US','EU','BR'];
+const vXat=(A,r,t)=>A.varXt&&t>=+A.varXt.from&&+A.varXt[r]?+A.varXt[r]:A.varX[r];
 const RN={US:'ארה"ב',EU:'אירופה',BR:'ברזיל'};
 const CUR={US:'$',EU:'€',BR:'R$'};
 const PN={X:"צ'יפים",Y:'מחשבים'};
@@ -246,8 +248,8 @@ const DA={
  pol:{open:30},pcFix:{3:8000},keepHO:300,pcShip:{m:'surf',from:4},rest:{on:1,from:3,p:35,d:'EU',m:'surf'},calc:{d:'EU',u:15000,p:40,n:6,m:'surf'},pbm:'surf',conv:{v:26,c:'EU'},mi:{X:[0,20,20,20,20,20,20,20],Y:[0,0,0,0,0,0,0,0]},now:1,act:{},fxq:{EU:[],BR:[]}};
 function mktY(G,A,r,t){const gy=at(A.gY,Math.max(1,t-1));return Math.round(G.base.Y[r]*(1+G.gpY[r]*gy/100)/G.step.Y[r])*G.step.Y[r]}
 function norm(G,A){const Q=Math.max(1,Math.round(G.quarters)),pad=a=>{while(a.length<Q)a.push(a.length?a[a.length-1]:0);return a};
- ['gX','gY','rdX','rdY'].forEach(k=>pad(A[k]));if(!Array.isArray(A.brU))A.brU=[];pad(A.brU);if(!Array.isArray(A.pBR2))A.pBR2=[];pad(A.pBR2);if(!Array.isArray(A.adsQ)||!A.adsQ.length)A.adsQ=Array(Q).fill(+A.ads||0);pad(A.adsQ);if(!A.mi)A.mi={X:[],Y:[]};['X','Y'].forEach(k=>{if(!A.mi[k])A.mi[k]=[];pad(A.mi[k])});if(!A.pBR||!A.pBR.length){A.pBR=[];for(let t=1;t<=Q;t++)A.pBR.push(mktY(G,A,'BR',t))}pad(A.pBR);if(!A.fxq)A.fxq={EU:[],BR:[]};['EU','BR'].forEach(k=>{if(!A.fxq[k]||!A.fxq[k].length)A.fxq[k]=Array(Q).fill(G.fx[k]);pad(A.fxq[k])});if(!A.act)A.act={}}
-const fxAt=(G,A,t)=>({US:1,EU:+at(A.fxq.EU,t)||G.fx.EU,BR:+at(A.fxq.BR,t)||G.fx.BR});
+ ['gX','gY','rdX','rdY'].forEach(k=>pad(A[k]));if(!Array.isArray(A.brU))A.brU=[];pad(A.brU);if(!Array.isArray(A.pBR2))A.pBR2=[];pad(A.pBR2);if(!Array.isArray(A.adsQ)||!A.adsQ.length)A.adsQ=Array(Q).fill(+A.ads||0);pad(A.adsQ);if(!A.mi)A.mi={X:[],Y:[]};['X','Y'].forEach(k=>{if(!A.mi[k])A.mi[k]=[];pad(A.mi[k])});if(!A.pBR||!A.pBR.length){A.pBR=[];for(let t=1;t<=Q;t++)A.pBR.push(mktY(G,A,'BR',t))}pad(A.pBR);if(!A.fxq)A.fxq={US:[],EU:[],BR:[]};['US','EU','BR'].forEach(k=>{if(!A.fxq[k]||!A.fxq[k].length)A.fxq[k]=Array(Q).fill(G.fx[k]||1);pad(A.fxq[k])});if(!A.act)A.act={}}
+const fxAt=(G,A,t)=>({US:+at(A.fxq.US||[],t)||1,EU:+at(A.fxq.EU,t)||G.fx.EU,BR:+at(A.fxq.BR,t)||G.fx.BR});
 function airU(G,o,d,u){const c=G.air[o][d],bp=G.airBp[o][d];u=Math.max(1,u);if(o===d)return c;return (Math.min(u,bp)*c+Math.max(0,u-bp)*c*2/3)/u}
 function surfU(G,o,d,u){const c=G.surf[o][d],bp=G.surfBp[o][d];u=Math.max(1,u);if(o===d)return c;return (Math.min(u,bp)*c+Math.max(0,u-bp)*c/2)/u}
 const shipU=(G,o,d,u,m)=>m==='surf'?surfU(G,o,d,u)+G.carry.X[o]:airU(G,o,d,u);
@@ -272,7 +274,7 @@ const AN={US:1,EU:2,BR:3},CN={US:1,EU:2,BR:3};
 function run(G,A){let s=null,r;for(let i=0;i<3;i++){r=run0(G,A,s);s=r.rows.map(x=>x.F.sec)}return r}
 function run0(G,A,SEC){
  norm(G,A);const Q=Math.max(1,Math.min(16,Math.round(G.quarters)));
- const P=A.plants.map(p=>({...p,q:+p.q,on:+p.q+(p.buy?0:1),cost:G.plantCost[p.p][p.r]*(+p.m||1)*fxAt(G,A,+p.q)[p.r]}));let seaBR=0,dualPrev=false;
+ const P=A.plants.map(p=>({...p,q:+p.q,on:+p.q+(p.buy?0:1),loc:G.plantCost[p.p][p.r]*(+p.m||1),cost:G.plantCost[p.p][p.r]*(+p.m||1)*fxAt(G,A,+p.q)[p.r]}));let seaBR=0,dualPrev=false;
  const recvR={},payR={};R.forEach(r=>{recvR[r]=Array(Q+5).fill(0);payR[r]=Array(Q+5).fill(0)});
  const sched=(arr,t,v,r)=>{const pt=G.cashPat[r];for(let k=0;k<3;k++)arr[r][t+k]+=v*pt[k]/100};
  const ci={US:0,EU:0,BR:0},cv={US:0,EU:0,BR:0},pi={US:0,EU:0,BR:0},pv={US:0,EU:0,BR:0},pvc={US:0,EU:0,BR:0},avg=r=>ci[r]>0?cv[r]/ci[r]:0;
@@ -287,7 +289,9 @@ function run0(G,A,SEC){
  for(let t=1;t<=Q;t++){
   const ctrl0={...ctrl};
   const fx=fxAt(G,A,t),ev=[],wr=[],g={},PX={X:{rev:0,cogs:0,fr:0,car:0,fix:0,dep:0,mi:0,sell:0,ads:0},Y:{rev:0,cogs:0,cogsChip:0,fr:0,car:0,fix:0,dep:0,mi:0,sell:0,ads:0}};R.forEach(r=>g[r]={rev:0,cogs:0,sell:0,ads:0,fix:0,dep:0,fr:0,car:0,inc:0});
-  const rdX=+at(A.rdX,t)||0,rdY=+at(A.rdY,t)||0,mrl=mrList(G,A,t,Q),mr=mrl.reduce((s,x)=>s+x.c,0),h={rd:rdX+rdY,mr,int:0,inc:0};
+  // balances kept in SF are translated again when an area's currency moves (goes to equity, not to net income)
+   if(t>1){const fp=fxAt(G,A,t-1);R.forEach(r=>{const k=fx[r]/fp[r];if(Math.abs(k-1)<1e-9)return;cash+=regCash[r]*(k-1);regCash[r]*=k;for(let j=t;j<recvR[r].length;j++){recvR[r][j]*=k;payR[r][j]*=k}cv[r]*=k;pv[r]*=k;pvc[r]*=k;ctrl[r]*=k;ctrl0[r]*=k;reA[r]*=k;taxDue+=taxPrev[r]*(k-1);taxPrev[r]*=k})}
+   const rdX=+at(A.rdX,t)||0,rdY=+at(A.rdY,t)||0,mrl=mrList(G,A,t,Q),mr=mrl.reduce((s,x)=>s+x.c,0),h={rd:rdX+rdY,mr,int:0,inc:0};
   const F={newPlants:[],prodX:{},prodY:{},ship:[],loan:null,bond:0,dep:0,tr:{},w1:null,office:null,price:null,ads:0};
   if(t>=+A.now&&rdX<(G.rdFloor||0))wr.push(`מו"פ צ'יפים ${k$(rdX)}: מתחת לכלל של הצוות (לפחות ${k$(G.rdFloor)} לכל מוצר)`);if(t>=+A.now&&rdY<(G.rdFloor||0))wr.push(`מו"פ מחשבים ${k$(rdY)}: מתחת לכלל של הצוות (לפחות ${k$(G.rdFloor)} לכל מוצר)`);
   if(rdX>0&&rdX<G.rdMinX)wr.push(`מו"פ צ'יפים מתחת למינימום של ${G.rdMinX}K SF: אין סיכוי לפטנט`);
@@ -300,7 +304,8 @@ function run0(G,A,SEC){
    if(t===q){fin+=v;stlOut+=v;ev.push(['fin',`${who}: ${amtS}, ${l.rate}% לרבעון, חוזרת ברבעון ${b}${l.r!=='HO'&&b-q>1?' (מחדשים כל רבעון בטופס A3)':''}`])}
    if(t>=q&&t<b){const i=v*(+l.rate||0)/100;if(l.r==='HO')h.int+=i;else g[l.r].inc-=i}
    if(t===b){prin+=v;stlOut-=v;ev.push(['fin',`מחזירים ${who}: ${amtS}`])}});
-  if(t===1){if(L.amt>0){loan=L.amt;fin+=L.amt;F.loan={...L,term};h.int+=L.amt*lr;ev.push(['fin',`הלוואה ארוכת טווח: ${k$(L.amt)}, ${L.rate}% לרבעון, ${L.type==='balloon'?'בלון, הקרן חוזרת ברבעון '+(1+term):'תשלומים שווים ל־'+term+' רבעונים'} (אפשר רק ברבעון 1)`])}}
+  stlOut=(A.stl||[]).filter(l=>+l.amt>0&&+l.back>+l.q&&t>=+l.q&&t<+l.back).reduce((a,l)=>a+(+l.amt)*(l.r==='HO'?1:fx[l.r]),0);
+   if(t===1){if(L.amt>0){loan=L.amt;fin+=L.amt;F.loan={...L,term};h.int+=L.amt*lr;ev.push(['fin',`הלוואה ארוכת טווח: ${k$(L.amt)}, ${L.rate}% לרבעון, ${L.type==='balloon'?'בלון, הקרן חוזרת ברבעון '+(1+term):'תשלומים שווים ל־'+term+' רבעונים'} (אפשר רק ברבעון 1)`])}}
   else if(loan>0){const i=loan*lr;h.int+=i;if(L.type==='amort'){const pr=Math.min(loan,pmt-i);prin+=pr;loan-=pr;if(loan<0.01)loan=0}else if(t===1+term){prin+=loan;ev.push(['fin',`פירעון קרן ההלוואה ${k$(loan)}`]);loan=0}}
   if(bond>0)h.int+=bond*G.bondRate/100;
   [2,3].forEach(bq=>{const amt=Math.min(+A.bond['q'+bq]||0,G.bondMax);if(amt<=0)return;if(t===bq){bond+=amt;fin+=amt;F.bond+=amt;ev.push(['fin',`אג"ח ${k$(amt)}, ${G.bondRate}% לרבעון ל־${G.bondTerm} רבעונים`])}if(t===bq+G.bondTerm){prin+=amt;bond-=amt}});
@@ -310,7 +315,7 @@ function run0(G,A,SEC){
   if(t===G.brDepLastQ+1&&depHeld>0){depBack=depHeld;ev.push(['fin',`פיקדון ברזיל חוזר: ${k$(depHeld)}`]);depHeld=0}
   const on={X:{},Y:{}},fixR={X:{},Y:{}},depR={X:{},Y:{}};
   R.forEach(r=>['X','Y'].forEach(pr=>{const ls=P.filter(p=>p.p===pr&&p.r===r&&p.on<=t),n=ls.length;on[pr][r]=n;
-   const f=fixedFor(G,pr,r,n)*fx[r];let d=0;ls.forEach(p=>{if((t-p.on)*G.dep[pr]<100)d+=p.cost*G.dep[pr]/100});g[r].fix+=f;g[r].dep+=d;fixR[pr][r]=f;depR[pr][r]=d;if(n>3)wr.push(`יותר מ־3 מפעלי ${PN[pr]} ב${RN[r]}: אסור`)}));
+   const f=fixedFor(G,pr,r,n)*fx[r];let d=0;ls.forEach(p=>{if((t-p.on)*G.dep[pr]<100)d+=p.loc*fx[r]*G.dep[pr]/100});g[r].fix+=f;g[r].dep+=d;fixR[pr][r]=f;depR[pr][r]=d;if(n>3)wr.push(`יותר מ־3 מפעלי ${PN[pr]} ב${RN[r]}: אסור`)}));
   // methods improvement and obsolescence
   const mult={X:{},Y:{}},red={X:{},Y:{}};let miCost=0;F.mi={};
   ['X','Y'].forEach(pr=>{const amt=+at(A.mi[pr],t)||0,regs=R.filter(r=>on[pr][r]);regs.forEach(r=>{const a=amt/regs.length;miS[pr][r]=a+miS[pr][r]*G.miKeep/100;g[r].mi=(g[r].mi||0)+a;PX[pr].mi+=a;miCost+=a;F.mi[pr+r]=a/fx[r]});
@@ -345,14 +350,16 @@ function run0(G,A,SEC){
     g[o].rev+=x;g[o].cogs+=v;g[o].fr+=ff;PX.X.rev+=x;PX.X.cogs+=v;PX.X.fr+=ff;fr+=ff;ci[o]-=u;cv[o]-=v;tot+=u;rv+=x;aT+=aU;sT+=sU;if(Array.isArray(c.pay)){for(let k=0;k<3;k++)recvR[o][t+k]+=x*(+c.pay[k]||0)/100}else sched(recvR,t,x,o)});
    b2bU+=tot;b2bRev+=rv;sales.push({i:c.i,co:c.co,d:c.d,u:tot,p:cP(c,t),pS:cP(c,t+1),cur:c.cur||'US',pay:c.pay,st:c.st,rv,fr,mode:sT&&aT?'mix':sT?'surf':'air',air:aT,surf:sT,coNo:c.coNo})});
   if(b2bU){const nCl=sales.filter(x=>x.st==='closed'&&x.u).length,nPl=sales.filter(x=>x.st!=='closed'&&x.u).length;
-   ev.push(['sell',`מוכרים ${nu(b2bU)} צ'יפי X${gxs} ל־${nCl+nPl} חברות (${nCl} סגורים, ${nPl} מתוכננים), ממוצע ${l$(b2bRev*1000/b2bU,'US')} לצ'יפ: ${k$(b2bRev)}`])}
+   ev.push(['sell',`מוכרים ${nu(b2bU)} צ'יפי X${gxs} ל־${nCl+nPl} חברות (${nCl} סגורים, ${nPl} מתוכננים), ממוצע ${l$(b2bRev*1000/b2bU/fx.US,'US')} לצ'יפ: ${k$(b2bRev)}`])}
   let restU=0,restRev=0;const RS=A.rest||{};
   const tN=t+1,qN=Math.min(tN,Q),cpR=CONV[at(A.gX,t)]?.[at(A.gY,qN)]||1;let resv=0;
   if(A.pcShip&&A.pcShip.m==='surf'&&tN>=+A.pcShip.from)resv+=R.reduce((s,r)=>s+Math.round(onAt('Y',r,tN)*G.cap.Y[r]*A.util/100)*cpR,0);
   if(+RS.on&&t>=+RS.from){const tot0=R.reduce((s,r)=>s+ci[r],0),tot=Math.max(0,tot0-resv);if(tot>0){let need=tot;const sm=RS.m==='surf'&&t>+RS.from?'surf':'air';let fr=0;
-   R.forEach(o=>{const u=Math.min(ci[o],need);if(u<=0)return;need-=u;const v=u*avg(o),x=u*(+RS.p||0)/1000,f=u*(sm==='surf'?surfU(G,o,RS.d,tot):airU(G,o,RS.d,tot))*fx[o]/1000;g[o].rev+=x;g[o].cogs+=v;g[o].fr+=f;PX.X.rev+=x;PX.X.cogs+=v;PX.X.fr+=f;fr+=f;ci[o]-=u;cv[o]-=v;restU+=u;restRev+=x;sched(recvR,t,x,o)});
+   R.forEach(o=>{const u=Math.min(ci[o],need);if(u<=0)return;need-=u;const v=u*avg(o),x=u*(+RS.p||0)*fx.US/1000,f=u*(sm==='surf'?surfU(G,o,RS.d,tot):airU(G,o,RS.d,tot))*fx[o]/1000;g[o].rev+=x;g[o].cogs+=v;g[o].fr+=f;PX.X.rev+=x;PX.X.cogs+=v;PX.X.fr+=f;fr+=f;ci[o]-=u;cv[o]-=v;restU+=u;restRev+=x;sched(recvR,t,x,o)});
    b2bU+=restU;b2bRev+=restRev;sales.push({i:-1,co:'קונים נוספים (מעבר לחוזים)',d:RS.d,u:restU,p:+RS.p,st:'rest',rv:restRev,fr,mode:sm,air:sm==='air'?restU:0,surf:sm==='surf'?restU:0});
    ev.push(['sell',`מוכרים עוד ${nu(restU)} צ'יפים מעבר לחוזים, ל${RN[RS.d]} ב־${l$(+RS.p,'US')}: ${k$(restRev)}`])}}
+  // chips sold to consumers through agents: A.conX[quarter][area]={u,p,ads}
+  let conU=0,conRev=0;const CX=A.conX&&A.conX[t];if(CX)R.forEach(r=>{const c=CX[r],u=c?Math.min(ci[r],+c.u||0):0;if(!(u>0))return;const v=u*avg(r),x=u*(+c.p||0)*fx[r]/1000,sl=u*G.agent.X[r]*fx[r]/1000,ad=(+c.ads||0)*fx[r];g[r].rev+=x;g[r].cogs+=v;g[r].sell+=sl;g[r].ads+=ad;PX.X.rev+=x;PX.X.cogs+=v;PX.X.sell+=sl;PX.X.ads+=ad;ci[r]-=u;cv[r]-=v;conU+=u;conRev+=x;sched(recvR,t,x,r);ev.push(['sell',`מוכרים ${nu(u)} צ'יפים לצרכנים ב${RN[r]} ב־${l$(+c.p,r)}: ${k$(x)}`])});
   R.forEach(r=>{const cx=ci[r]*G.carry.X[r]*fx[r]/1000;g[r].car+=cx;PX.X.car+=cx});
   const chipLeft=R.reduce((s,r)=>s+(r==='BR'?0:ci[r]),0);let sb=Math.min(chipLeft,resv);F.seaBR=sb;seaBR=0;if(sb>0){let pu=0,pv=0;R.filter(o=>o!=='BR'&&ci[o]>0).sort((a,b)=>(A.pcSrc===a&&ci[a]>0?-1:A.pcSrc===b&&ci[b]>0?1:0)||ci[b]-ci[a]).forEach(o=>{const u=Math.min(ci[o],sb);if(u<=0)return;sb-=u;const v=u*avg(o);ci[o]-=u;cv[o]-=v;const f=u*surfU(G,o,'BR',u)*fx[o]/1000;g[o].fr+=f;PX.Y.fr+=f;pu+=u;pv+=v;const gg=gxRt(o,Math.max(1,t-1));F.ship.push({o,d:'BR',u,g:gg,mode:'surf',tp:Math.ceil((v+f)*1000/u/fx[o]*100)/100,fr:f,frU:f*1000/u/fx[o]});ev.push(['ship',`שולחים בים ${nu(u)} צ'יפי X${gg} מ${RN[o]} לברזיל, לייצור ברבעון ${tN}: ${k$(f)}`])});if(pu)seaPipe={u:pu,v:pv}}
   // chip production for next quarter
@@ -363,7 +370,7 @@ function run0(G,A,SEC){
   let tgt=+RS.on&&tn>=+RS.from?Infinity:Math.max(0,ownN+conN-chipLeft);const xPlan={US:0,EU:0,BR:0};
   if(capT>0){if(tgt>capT&&tgt!==Infinity)wr.push(`לרבעון ${tn} צריך ${nu(ownN+conN)} צ'יפים (${nu(ownN)} למחשבים שלנו, ${nu(conN)} לחוזים) והמפעלים מייצרים עד ${nu(capT)}`);
    tgt=Math.min(tgt,capT);R.forEach(r=>{xPlan[r]=capR2[r]?Math.min(capR2[r],Math.ceil(tgt*capR2[r]/capT/1000)*1000):0})}
-  let chipMade=0;const gxR=r=>gxRt(r,t);F.gradeX={};R.forEach(r=>{const u=xPlan[r];if(!u)return;F.gradeX[r]=gxR(r);const vc=u*A.varX[r]*mult.X[r]*(1+G.gcX*gxR(r)/100)*fx[r]/1000;ci[r]+=u;cv[r]+=vc;sched(payR,t,vc,r);chipMade+=u;F.prodX[r]=Array(on.X[r]).fill(Math.round(u/on.X[r]/1000*10)/10);
+  let chipMade=0;const gxR=r=>gxRt(r,t);F.gradeX={};R.forEach(r=>{const u=xPlan[r];if(!u)return;F.gradeX[r]=gxR(r);const vc=u*vXat(A,r,t)*mult.X[r]*(1+G.gcX*gxR(r)/100)*fx[r]/1000;ci[r]+=u;cv[r]+=vc;sched(payR,t,vc,r);chipMade+=u;F.prodX[r]=Array(on.X[r]).fill(Math.round(u/on.X[r]/1000*10)/10);
    ev.push(['prod',`מייצרים ${nu(u)} צ'יפי X${gxR(r)} ב${RN[r]}${gxR(r)!==at(A.gX,t)?' (בשביל ברזיל)':''} (${Math.round(u/capR2[r]*100)}% מהקיבולת), למכירה ולמחשבים ברבעון ${tn}`])});
   if(A.gXr&&A.gXr.EU&&t===6)ev.push(['note',`אופציה עד רבעון 6: הצ'יפים מאירופה שלא נשלחים באוויר לברזיל (כ־16K) אפשר למכור באירופה במקום לשלוח בים. אז ברבעון 7 ברזיל מקבלת באוויר (כ־$40K יותר). כדאי מעל כ־€23 לצ'יפ`]);
   // BR channel
@@ -390,7 +397,7 @@ function run0(G,A,SEC){
   const opCash=sum('sell')+sum('ads')+sum('fix')+sum('fr')+sum('car')+miCost+h.rd+h.mr+h.int+(h.lic||0);
   {const fOut=R.reduce((s,r)=>s+F.tr[r].f*fx[r],0);F.sec=Math.max(0,Math.floor((hoCash+fin-fOut-h.rd-h.mr-h.int-prin-taxPrev.HO-(+A.keepHO||0))/50)*50)}
   cash=cash+fin+recv-pay-capex-depOut+depBack-opCash+sum('inc')+h.inc-taxDue-prin;taxDue=tax;Object.assign(taxPrev,taxK);hoCash=cash-R.reduce((s,r)=>s+regCash[r],0);F.hoEnd=hoCash;F.reg={...regCash};
-  const ac=A.act[t]||{};const planCash=cash,planNet=net;if(ac.cash!==undefined&&ac.cash!==''&&!isNaN(+ac.cash)){hoCash+=+ac.cash-cash;cash=+ac.cash}
+  const ac=A.act[t]||{};const planCash=ac.plan&&ac.plan.cash!==undefined?+ac.plan.cash:cash,planNet=ac.plan&&ac.plan.net!==undefined?+ac.plan.net:net;if(ac.cash!==undefined&&ac.cash!==''&&!isNaN(+ac.cash)){hoCash+=+ac.cash-cash;cash=+ac.cash}
   // actual balances from the report (K SF): what is still to be collected and paid, tax due next quarter, ending inventory and cash per area
   if(ac.bal){const b=ac.bal;
    if(b.ar)R.forEach(r=>{for(let k=1;k<=2;k++)recvR[r][t+k]=+((b.ar[r]||[])[k-1])||0});
@@ -398,26 +405,29 @@ function run0(G,A,SEC){
    if(b.tax){[...R,'HO'].forEach(k=>taxPrev[k]=+b.tax[k]||0);taxDue=[...R,'HO'].reduce((s,k)=>s+taxPrev[k],0)}
    if(b.inv){R.forEach(r=>{const x=(b.inv.X||{})[r]||[0,0],y=(b.inv.Y||{})[r]||[0,0,0];ci[r]=+x[0]||0;cv[r]=+x[1]||0;pi[r]=+y[0]||0;pv[r]=+y[1]||0;pvc[r]=+y[2]||0});seaBR=0;seaPipe=null}
    if(b.reg){R.forEach(r=>regCash[r]=+b.reg[r]||0);F.reg={...regCash}}
-   if(b.ctrl)R.forEach(r=>ctrl[r]=+b.ctrl[r]||0);if(b.re)R.forEach(r=>reA[r]=+b.re[r]||0);
+   if(b.ctrl)R.forEach(r=>ctrl[r]=+b.ctrl[r]||0);if(b.re)R.forEach(r=>reA[r]=+b.re[r]||0);if(b.carry)Object.assign(carryL,b.carry);
    hoCash=cash-R.reduce((s,r)=>s+regCash[r],0);F.hoEnd=hoCash}
   if(cash<0)wr.push(`המזומן יורד ל־${k$(cash)}: אשראי ספקים ב־${G.scRate}% לרבעון`);
   ev.push(['note',`מו"פ צ'יפים ${k$(rdX)}, מו"פ מחשבים ${k$(rdY)}, מחקרי שוק ${k$(mr)}${miCost?`, שיפור שיטות ${k$(miCost)}`:''}`]);
   const nX=R.reduce((s,r)=>s+on.X[r],0);
-  rows.push({resv,PX,inc:sum('inc')+h.inc,intE:h.int,mrC:mr,madeY:R.reduce((s,r)=>s+made[r],0),soldY:R.reduce((s,r)=>s+pcSold[r],0),restU,restRev,mult,red,miCost,miX:+at(A.mi.X,t)||0,t,ev,wr,net:(ac.net!==undefined&&ac.net!==''&&!isNaN(+ac.net))?+ac.net:net,planNet,planCash,act:ac,fx,cash,tax,rev:sum('rev'),capex,chipMade,capT,nX,toPC,shipPC,b2bU,b2bRev,dem,sales,chipLeft,made,pcSold,pcPrice,gX:at(A.gX,t),gY:gy,gxs,gys,cp,
+  if(A.warn&&A.warn[t])wr.push(...A.warn[t]);
+  rows.push({conU,conRev,resv,PX,inc:sum('inc')+h.inc,intE:h.int,mrC:mr,madeY:R.reduce((s,r)=>s+made[r],0),soldY:R.reduce((s,r)=>s+pcSold[r],0),restU,restRev,mult,red,miCost,miX:+at(A.mi.X,t)||0,t,ev,wr,net:(ac.net!==undefined&&ac.net!==''&&!isNaN(+ac.net))?+ac.net:net,planNet,planCash,act:ac,fx,cash,tax,rev:sum('rev'),capex,chipMade,capT,nX,toPC,shipPC,b2bU,b2bRev,dem,sales,chipLeft,made,pcSold,pcPrice,gX:at(A.gX,t),gY:gy,gxs,gys,cp,
    on,F,mrl,mr,rdY,fixX:R.reduce((s,r)=>s+fixR.X[r],0),depX:R.reduce((s,r)=>s+depR.X[r],0),rdX});
+  // quarters that already happened: show the report instead of the model
+  if(ac.ov)Object.assign(rows[rows.length-1],JSON.parse(JSON.stringify(ac.ov)));
  }
  const ar=R.reduce((s,r)=>s+recvR[r].slice(Q+1).reduce((a,b)=>a+b,0),0),ap=R.reduce((s,r)=>s+payR[r].slice(Q+1).reduce((a,b)=>a+b,0),0);
- const inv=R.reduce((s,r)=>s+cv[r]+pv[r],0),plantNet=P.filter(p=>p.q<=Q).reduce((s,p)=>s+p.cost*Math.max(0,1-Math.max(0,Q-p.on+1)*G.dep[p.p]/100),0);
+ const inv=R.reduce((s,r)=>s+cv[r]+pv[r],0),plantNet=P.filter(p=>p.q<=Q).reduce((s,p)=>s+p.loc*fxAt(G,A,Q)[p.r]*Math.max(0,1-Math.max(0,Q-p.on+1)*G.dep[p.p]/100),0);
  return {rows,Q,end:{cash,stl:stlOut,eq:cash+ar+inv+plantNet+depHeld-ap-taxDue-loan-bond-stlOut}};
 }
 // price book: chip sold in quarter t (made in t-1) to region d at volume u
 function price(G,A,res,t,d,u,m){
  const pr=res.rows[t-2];if(!pr||!pr.chipMade)return null;u=Math.max(1000,u||10000);const fx=fxAt(G,A,t),g=at(A.gX,t-1);
- const vr=A.varX.US*(pr.mult.X.US||1)*(1+G.gcX*g/100),mi=pr.miX*1000/pr.chipMade,fix=pr.fixX*1000/pr.chipMade,dep=pr.depX*1000/pr.chipMade,rd=pr.rdX*1000/pr.chipMade,car=G.carry.X.US,frA=airU(G,'US',d,u),frS=surfU(G,'US',d,u)+G.carry.X.US,fr=m==='surf'?frS:frA;
+ const fu=fx.US,vr=vXat(A,'US',t-1)*(pr.mult.X.US||1)*(1+G.gcX*g/100),mi=pr.miX*1000/pr.chipMade/fu,fix=pr.fixX*1000/pr.chipMade/fu,dep=pr.depX*1000/pr.chipMade/fu,rd=pr.rdX*1000/pr.chipMade/fu,car=G.carry.X.US,frA=airU(G,'US',d,u),frS=surfU(G,'US',d,u)+G.carry.X.US,fr=m==='surf'?frS:frA;
  const floor=vr+car+fr,full=vr+mi+fix+dep+rd+car+fr;
  const gy=at(A.gY,Math.min(t+1,res.Q)),cp=CONV[g]?.[gy]||1,pY=d==='BR'?at(A.pBR,t+1):mktY(G,A,d,t+1);
- const ceil=(pY-A.varY[d]*(1+G.gcY*gy/100)-G.agent.Y[d])*fx[d]/cp;
- const v=Math.min(u,G.cap.X[d]),mvar=A.varX[d]*(1+G.gcX*g/100)*fx[d],mfix=G.fixed.X[d][0]*fx[d]*1000/v,mdep=G.plantCost.X[d]*G.dep.X/100*fx[d]*1000/v,make=mvar+mfix+mdep;
+ const ceil=(pY-A.varY[d]*(1+G.gcY*gy/100)-G.agent.Y[d])*fx[d]/fu/cp;
+ const v=Math.min(u,G.cap.X[d]),mvar=vXat(A,d,t)*(1+G.gcX*g/100)*fx[d]/fu,mfix=G.fixed.X[d][0]*fx[d]*1000/v/fu,mdep=G.plantCost.X[d]*G.dep.X/100*fx[d]*1000/v/fu,make=mvar+mfix+mdep;
  const lead=Math.max(Math.ceil(full),Math.floor(make)),open=Math.min(Math.floor(ceil),Math.round(lead*(1+A.pol.open/100)));
  return {m:m||'air',frA,frS,t,d,u,g,vr,mi,mult:pr.mult.X.US||1,fix,dep,rd,car,fr,floor,full,ceil,cp,pY,gy,make,mvar,mfix,mdep,lead,open,mkPlant:G.plantCost.X[d]*fx[d]};
 }
@@ -428,12 +438,12 @@ const l$=(v,r)=>`<span class="n">${CUR[r]}${sh(v)}</span>`;
 const u$=v=>`<span class="n">${+v<0?'−':''}$${Math.abs(+v).toFixed(2)}</span>`;
 const nu=v=>`<span class="n">${Math.round(v).toLocaleString('en-US')}</span>`;
 const ENG={cU,cP,cPSF,surfU,shipU,fxAt,MRN,MRC,mrAuto,mrList,AN,CN,R,RN,CUR,PN,DG,DA,CONV,at,norm,run,price,mktY,airU,esc,k$,l$,u$,nu,sh};
-window.ENG=ENG;
+ENG.vXat=vXat;window.ENG=ENG;
 </script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 {
-const {PN,R,RN,CUR,DG,DA,at,norm,run,price,esc,k$,l$,u$,nu,MRN,MRC,mrAuto,mrList,AN,CN,airU,CONV,mktY,fxAt,surfU,shipU,cU,cP,cPSF}=window.ENG;
+const {PN,R,RN,CUR,DG,DA,at,norm,run,price,esc,k$,l$,u$,nu,MRN,MRC,mrAuto,mrList,AN,CN,airU,CONV,mktY,fxAt,surfU,shipU,cU,cP,cPSF,vXat}=window.ENG;
 const KEY='intopia-v2',clone=o=>JSON.parse(JSON.stringify(o)),$=s=>document.querySelector(s);
 const deep=(d,v)=>{if(v===undefined)return d;if(d&&typeof d==='object'&&!Array.isArray(d)&&v&&typeof v==='object'&&!Array.isArray(v)){const o={...d};Object.keys(v).forEach(k=>o[k]=deep(d[k],v[k]));return o}return v};
 let S={G:clone(DG),A:clone(DA)};
@@ -497,6 +507,25 @@ function migrate(){let ch=false;if(!S.A.m5){S.A.contracts=[JSON.parse(JSON.strin
  // all chip plants at full capacity (180K a quarter: US 3x50K + EU 30K); surplus sold beyond the contracts
  if(!S.A.m33){S.A.rest={...(S.A.rest||{}),on:1,from:7};S.A.m33=1;ch=true}
  if(!S.A.m34){S.A.rdY=S.A.rdY||[];S.A.rdY[5]=350;S.A.m34=1;ch=true}
+  if(!S.A.m35){const A=S.A,G=S.G,put=(k,q,v)=>{A[k]=A[k]||[];A[k][q-1]=v};A.act=A.act||{};
+   // Q6 (after the corrections) and Q7 reports. ov = what the plan tables show for a quarter that already happened
+   A.act[5]={...(A.act[5]||{}),plan:{net:1693,cash:-2253,chips:36000,pcs:18000},ov:{chipMade:180000,chipLeft:4350}};
+   A.act[6]={"net": 3239.9, "cash": -2237.5, "bal": {"ar": {"US": [2314.2, 0.0], "EU": [54.2, 81.3], "BR": [3109.0, 2046.0]}, "ap": {"US": [1208.5, 0.0], "EU": [237.8, 145.0], "BR": [1389.1, 648.0]}, "tax": {"US": 694.6, "EU": 0.0, "BR": 837.5, "HO": 0}, "inv": {"X": {"US": [150000, 2014.2], "EU": [56157, 893.4], "BR": [0, 0.0]}, "Y": {"BR": [26356, 2822.6, 353.7]}}, "reg": {"US": 262.8, "EU": -246.0, "BR": 423.3}, "ctrl": {"US": 5000.0, "EU": 1815.0, "BR": 2600.0}, "re": {"US": 776.0, "EU": -334.8, "BR": 3654.4}, "carry": {"US": 0, "EU": 43.349999999999994, "BR": 0, "HO": 0}}, "ov": {"PX": {"X": {"rev": 4699.1, "cogs": 1684.6, "sell": 60.7, "ads": 38.5, "fr": 309.3, "car": 51.9, "mi": 39.0, "fix": 156.0, "dep": 513.6}, "Y": {"rev": 6820.0, "cogs": 2256.0, "sell": 152.5, "ads": 375.0, "fr": 920.0, "car": 103.1, "mi": 10.0, "fix": 50.0, "dep": 104.0, "cogsChip": 301.4}}, "inc": 15.7, "intE": 361.9, "mrC": 89.0, "rdX": 0.0, "rdY": 350.0, "oth": 862.4, "tax": 1532.1, "rev": 11519.1, "miCost": 49.0, "restU": 0, "restRev": 0, "b2bU": 136000, "b2bRev": 4410.0, "conU": 4193, "conRev": 289.1, "chipMade": 180000, "chipLeft": 26157, "toPC": 18000, "soldY": 22000, "madeY": 18000, "pcSold": {"US": 0, "EU": 0, "BR": 22000}, "pcPrice": {"BR": 620}, "wr": [], "ev": [["sell", "נמכרו 136,000 צ'יפי X2: 80,000 לחברה 4 בארה\"ב ב־$34.50, 20,000 לחברה 4 באירופה ב־€23, 36,000 לחברה 5 ב־€28"], ["sell", "22,000 מחשבי Y0 בברזיל ב־R$620 (עסקת התיקון מול המנחה)"], ["sell", "4,193 צ'יפים לצרכנים: 350 בארה\"ב ב־$65 ו־3,843 באירופה ב־€47"], ["prod", "יוצרו 180,000 צ'יפים ו־18,000 מחשבי Y0"], ["ship", "13,650 צ'יפים מארה\"ב לברזיל באוויר"], ["fin", "הגידור על $5M החזיר 680K SF נטו. פיצוי של $75K מחברה 1"], ["fin", "W1 של $625K מארה\"ב למשרד הראשי"], ["note", "הדולר ירד מ־1.00 ל־0.80 SF"]]}, "chips": 136000, "pcs": 22000, "plan": {"net": 3558, "cash": -3070, "chips": 136000, "pcs": 29356}, "note": "אחרי התיקונים של שלומי: 22,000 מחשבים נמכרו למנחה ב־R$620, כי המחיר הוזן בטעות בעמודות של הצ'יפים. 136,000 צ'יפי X2 לחברות 4 ו־5. הגידור החזיר 680K נטו."};
+   A.act[7]={"net": 3186.3, "cash": 83.4, "bal": {"ar": {"US": [3020.7, 0.0], "EU": [175.2, 140.9], "BR": [3583.5, 2595.6]}, "ap": {"US": [1076.7, 0.0], "EU": [237.3, 138.4], "BR": [1010.2, 655.8]}, "tax": {"US": 1336.6, "EU": 0.0, "BR": 1017.0, "HO": 0}, "inv": {"X": {"US": [154900, 1886.6], "EU": [33041, 509.8], "BR": [18000, 345.6]}, "Y": {"BR": [18642, 2052.6, 367.2]}}, "reg": {"US": 261.2, "EU": 93.4, "BR": 182.8}, "ctrl": {"US": 3250.0, "EU": 1815.0, "BR": 2080.0}, "re": {"US": 2073.8, "EU": -307.5, "BR": 4496.4}, "carry": {"US": 0, "EU": 0, "BR": 0, "HO": 550.7}}, "ov": {"PX": {"X": {"rev": 6460.6, "cogs": 1960.9, "sell": 149.4, "ads": 37.7, "fr": 435.7, "car": 8.0, "mi": 45.4, "fix": 151.2, "dep": 493.9}, "Y": {"rev": 6489.1, "cogs": 2204.9, "sell": 326.2, "ads": 300.0, "fr": 0.0, "car": 6.8, "mi": 8.0, "fix": 40.0, "dep": 87.2, "cogsChip": 270.9}}, "inc": 13.7, "intE": 167.3, "mrC": 31.0, "rdX": 200.0, "rdY": 250.0, "oth": -519.9, "tax": 2353.6, "rev": 12949.7, "miCost": 53.4, "restU": 0, "restRev": 0, "b2bU": 150000, "b2bRev": 5739.0, "conU": 12216, "conRev": 721.6, "chipMade": 180000, "chipLeft": 25941, "toPC": 18000, "soldY": 25714, "madeY": 18000, "pcSold": {"US": 0, "EU": 0, "BR": 25714}, "pcPrice": {"BR": 620}, "wr": [], "ev": [["sell", "נמכרו 150,000 צ'יפים: 80,000 X3 לחברה 4 בארה\"ב ב־$48.75, 20,000 X3 ו־14,000 X2 לחברה 4 באירופה, 36,000 X2 לחברה 5 ב־€28"], ["sell", "25,714 מחשבים בברזיל: 24,714 Y0 ב־R$620 ו־1,000 Y2 ב־R$900"], ["sell", "12,216 צ'יפים לצרכנים: 5,100 בארה\"ב ב־$65 ו־7,116 באירופה ב־€44"], ["prod", "יוצרו 180,000 צ'יפים ו־18,000 מחשבי Y1, הראשונים שלנו"], ["ship", "46,000 צ'יפי X1 מאירופה: 36,000 לברזיל ו־10,000 לארה\"ב"], ["fin", "R$2M ו־€1M עברו למשרד הראשי, ואשראי הספקים ירד מ־2.94M ל־474K"], ["fin", "W1 של $625K מארה\"ב למשרד הראשי"], ["note", "הדולר ירד ל־0.76 SF והריאל מ־0.50 ל־0.40 SF"]]}, "chips": 150000, "pcs": 25714, "plan": {"net": 2943, "cash": -727, "chips": 174350, "pcs": 11000}, "note": "24,714 מחשבי Y0 ב־R$620 ו־1,000 Y2 ב־R$900. 150,000 צ'יפים לחברות 4 ו־5, 12,216 לצרכנים. הריאל ירד 20% והדולר 5%."};
+   A.fxq={US:[1,1,1,1,1,.8,.76,.76],EU:Array(8).fill(1.5),BR:[.5,.5,.5,.5,.5,.5,.4,.4]};
+   A.now=8;put('brU',6,22000);put('brU',7,25714);put('brU',8,18000);
+   put('pBR',6,620);put('pBR',7,620);put('pBR',8,780);put('adsQ',6,750);put('adsQ',7,750);put('adsQ',8,750);
+   put('rdX',6,0);put('rdX',7,200);put('rdY',6,350);put('rdY',7,250);
+   A.gY=[0,0,0,0,0,0,1,1];A.pcFix={...(A.pcFix||{}),6:18000,7:18000,8:18000};A.chO={5:4,6:8,7:9};
+   A.mi={X:[...(A.mi.X||[]).slice(0,5),39,45.4,45.4],Y:[...(A.mi.Y||[]).slice(0,5),10,8,8]};
+   A.mrSel={...(A.mrSel||{}),6:[2,30,42],7:[30,77,41]};
+   A.stl=[{r:'US',q:4,back:5,amt:375,rate:4},{r:'BR',q:4,back:5,amt:850,rate:6},{r:'US',q:5,back:6,amt:296.55,rate:4},{r:'BR',q:5,back:8,amt:2000,rate:6},{r:'US',q:6,back:8,amt:700,rate:4},{r:'EU',q:6,back:9,amt:117.42,rate:3.5}];
+   (A.contracts||[]).forEach(c=>{if(+c.coNo===4&&c.sched){c.sched[6]={u:100000,p:19.32,air:100000};c.sched[7]={u:114000,p:24.72,air:114000}}});
+   A.rest={...(A.rest||{}),on:1,from:9};A.conX={8:{US:{u:5000,p:65,ads:20},EU:{u:7000,p:44,ads:15}}};
+   A.varXt={from:5,US:14.28,EU:10};G.gcY=26.5;G.scRate=8;G.csoVar={...G.csoVar,BR:19};G.gpY={US:31,EU:25,BR:20};
+   A.mk={...(A.mk||{}),d0:3400,pe:3.6,ae:.4};A.msim={...(A.msim||{}),p:780,n:9,ads:750,two:0};
+   A.warn={8:['ה־Y1 נמכר ברבעון 8 כדלוקס, כי נשארו 642 Y0 במלאי. המחיר שלו הולך לעמודת PRICE DEL, לא לסטנדרט','50,000 צ\'יפי ה־X2 בארה"ב ירדו לדרג 1 (היו שם שלושה דרגים). לחברה 5 אפשר לספק X1 או X3, לא X2','החוזה החתום עם חברה 5 נגמר ברבעון 7. המכירה אליה כאן היא הנחה עד שיש נספח חתום']};
+   A.m35=1;ch=true}
  return ch}
 migrate();norm(S.G,S.A);
 let res=null,pq=Math.max(3,+S.A.now||1);
@@ -512,9 +541,9 @@ function kpis(){const rows=res.rows,cum=rows.reduce((s,r)=>s+r.net,0),mc=rows.re
  const chipRev=rows.reduce((s,r)=>s+r.b2bRev,0),rev=rows.reduce((s,r)=>s+r.rev,0),last=rows[rows.length-1];
  $('#m-net').innerHTML=k$(cum);$('#m-cash').innerHTML=k$(mc.cash);$('#m-cash').className=mc.cash<0?'bad':'';
  $('#kpis').innerHTML=[['רווח נקי מצטבר',k$(cum),`עד רבעון ${res.Q}`],['מזומן הכי נמוך',k$(mc.cash),`ברבעון ${mc.t}`],['הון עצמי בסוף',k$(res.end.eq),'נכסים פחות התחייבויות'],
-  ['צ\'יפים לחברות ברבעון האחרון',nu(last.b2bU),`${rev?Math.round(chipRev/rev*100):0}% מההכנסות במשחק`],['מחשבים בברזיל ברבעון האחרון',nu(last.pcSold.BR),'השוק בברזיל רק שלנו']]
+  ['צ\'יפים לחברות ברבעון האחרון',nu(last.b2bU),`${rev?Math.round(chipRev/rev*100):0}% מההכנסות במשחק`],['מחשבים בברזיל ברבעון האחרון',nu(last.pcSold.BR),`ב־R$${last.pcPrice.BR||''}`]]
   .map(([a,b,c])=>`<div class="k"><span>${a}</span><strong>${b}</strong><small>${c}</small></div>`).join('');
- const r6=res.rows.find(r=>r.t===Math.min(6,res.Q))||last,cn=r6.b2bU-(r6.restU||0);
+ const r6=res.rows.find(r=>r.t===Math.min(+S.A.now,res.Q))||last,cn=r6.b2bU-(r6.restU||0);
  $('#finding').innerHTML=`צ'יפים מארה"ב ומחשבים בברזיל. ברבעון ${r6.t}: ${nu(cn)} צ'יפים בחוזים, ${nu(r6.restU||0)} לקונים נוספים ו־${nu(r6.pcSold.BR)} מחשבים בברזיל. רווח מצטבר ${k$(cum)}, והמזומן לא יורד מתחת ל־${k$(mc.cash)}.`}
 function draw(){const s=$('#chart');if(!s||!res||$('#plan').hidden)return;const W=s.clientWidth||600,H=s.clientHeight||300,rows=res.rows;
  const vals=rows.flatMap(r=>[r.net,r.cash,0]),mx=Math.max(...vals),mn=Math.min(...vals),pad=(mx-mn)*.08||1,lo=mn-pad,hi=mx+pad;
@@ -528,22 +557,23 @@ const pl=(r,p)=>{const t=R.filter(k=>r.on[p][k]).map(k=>`${r.on[p][k]} ב${RN[k]
 function qTable(){const rows=res.rows,N=+S.A.now,nc=r=>r.t===N?' class="now"':'',h=`<tr><th>רבעון</th>${rows.map(r=>`<th${nc(r)}>${r.t}${r.t===N?' · עכשיו':''}</th>`).join('')}</tr>`;
  const line=(lab,f,cls='')=>`<tr class="${cls}"><td>${lab}</td>${rows.map(r=>`<td${nc(r)}>${f(r)}</td>`).join('')}</tr>`,sec=t=>`<tr class="sec"><td>${t}</td>${rows.map(()=>'<td></td>').join('')}</tr>`;
  $('#qt').innerHTML=h+sec("צ'יפים")+line('מפעלים פעילים',r=>pl(r,'X'))+line('דרג שנמכר',r=>r.b2bU||r.toPC?'X'+r.gxs:'–')+line('נמכרים לחברות',r=>r.b2bU?nu(r.b2bU):'–')+line('מזה מעבר לחוזים',r=>r.restU?nu(r.restU):'–')+line('נשלחים למחשבים שלנו',r=>r.toPC?nu(r.toPC):'–')
-  +line('מיוצרים לרבעון הבא',r=>r.chipMade?nu(r.chipMade):'–')+line('עלות משתנה לצ\'יפ',r=>r.chipMade?u$(S.A.varX.US*(r.mult.X.US||1)*(1+S.G.gcX*r.gX/100)):'–')+line('ניצולת',r=>r.capT?`<span class="n">${Math.round(r.chipMade/r.capT*100)}%</span>`:'–')+line('הכנסה מצ\'יפים',r=>r.b2bRev?k$(r.b2bRev):'–')
+  +line('מיוצרים לרבעון הבא',r=>r.chipMade?nu(r.chipMade):'–')+line('עלות משתנה לצ\'יפ',r=>r.chipMade?u$(vXat(S.A,'US',r.t)*(r.mult.X.US||1)*(1+S.G.gcX*r.gX/100)):'–')+line('ניצולת',r=>r.capT?`<span class="n">${Math.round(r.chipMade/r.capT*100)}%</span>`:'–')+line('נמכרים לצרכנים',r=>r.conU?nu(r.conU):'–')+line('הכנסה מצ\'יפים',r=>r.b2bRev?k$(r.b2bRev):'–')
   +sec('מחשבים')+line('מפעלים פעילים',r=>pl(r,'Y'))+line('דרג שמייצרים',r=>r.made.BR?'Y'+r.gY:'–')+line('מיוצרים',r=>r.made.BR?nu(r.made.BR):'–')+line('דרג שנמכר',r=>r.pcSold.BR?'<b>Y'+r.gys+'</b>':'–')+line('נמכרים',r=>r.pcSold.BR?nu(r.pcSold.BR):'–')+line('מחיר',r=>r.pcPrice.BR?l$(r.pcPrice.BR,'BR'):'–')
   +sec('כסף')+line('הכנסות',r=>k$(r.rev))+line('רווח נקי',r=>k$(r.net),'hi')+line('מזומן בסוף',r=>`<span class="${r.cash<0?'bad':''}">${k$(r.cash)}</span>`)}
 function plTable(){const rows=res.rows,N=+S.A.now,nc=r=>r.t===N?' class="now"':'';const h=`<tr><th>רבעון</th>${rows.map(r=>`<th${nc(r)}>${r.t}</th>`).join('')}</tr>`;
  const K=v=>Math.abs(v)<0.5?'–':`<span class="n">${v<0?'−':''}${Math.round(Math.abs(v)).toLocaleString('en-US')}</span>`,pc=(v,b)=>b>0?`<span class="dif">${v<0?'−':''}${Math.abs(v/b*100).toFixed(0)}%</span>`:'';
  const L=(lab,f,cls='',pct)=>`<tr class="${cls}"><td>${lab}</td>${rows.map(r=>{const v=f(r),rv=r.PX.X.rev+r.PX.Y.rev;return `<td${nc(r)}>${K(v)}${pct?pc(v,rv):''}</td>`}).join('')}</tr>`,sec=t=>`<tr class="sec"><td>${t}</td>${rows.map(()=>'<td></td>').join('')}</tr>`;
- const P=(r,p,k)=>r.PX[p][k],both=(r,k)=>r.PX.X[k]+r.PX.Y[k],rev=r=>both(r,'rev'),gm=r=>rev(r)-both(r,'cogs'),op=r=>gm(r)-['sell','ads','fr','car','fix','dep','mi'].reduce((s,k)=>s+both(r,k),0),pbt=r=>op(r)-r.rdX-r.rdY-r.mrC-r.intE+r.inc;
- $('#plt').innerHTML=h+sec('הכנסות')+L("מצ'יפים לחברות",r=>P(r,'X','rev'))+L('ממחשבים בברזיל',r=>P(r,'Y','rev'))+L('סה"כ הכנסות',rev,'hi')
+ const P=(r,p,k)=>r.PX[p][k],both=(r,k)=>r.PX.X[k]+r.PX.Y[k],rev=r=>both(r,'rev'),gm=r=>rev(r)-both(r,'cogs'),op=r=>gm(r)-['sell','ads','fr','car','fix','dep','mi'].reduce((s,k)=>s+both(r,k),0),pbt=r=>op(r)-r.rdX-r.rdY-r.mrC-r.intE+r.inc+(r.oth||0);
+ $('#plt').innerHTML=h+sec('הכנסות')+L("מצ'יפים לחברות ולצרכנים",r=>P(r,'X','rev'))+L('ממחשבים בברזיל',r=>P(r,'Y','rev'))+L('סה"כ הכנסות',rev,'hi')
   +sec('עלות המכר')+L("צ'יפים",r=>-P(r,'X','cogs'))+L('מחשבים (כולל הצ\'יפים שבתוכם)',r=>-P(r,'Y','cogs'))+L('רווח גולמי',gm,'hi',1)
   +sec('הוצאות תפעול')+L('משרדי מכירות וסוכנים',r=>-both(r,'sell'))+L('פרסום',r=>-both(r,'ads'))+L('שילוח',r=>-both(r,'fr'))+L('החזקת מלאי',r=>-both(r,'car'))+L('עלויות קבועות של מפעלים',r=>-both(r,'fix'))+L('פחת',r=>-both(r,'dep'))+L('שיפור שיטות',r=>-both(r,'mi'))+L('רווח תפעולי',op,'hi',1)
-  +sec('משרד ראשי ומימון')+L('מו"פ',r=>-(r.rdX+r.rdY))+L('מחקרי שוק',r=>-r.mrC)+L('ריבית ששילמנו',r=>-r.intE)+L('הכנסות ריבית',r=>r.inc)+L('רווח לפני מס',pbt,'hi',1)+L('מס',r=>-r.tax)+L('רווח נקי',r=>r.net,'hi',1)}
+  +sec('משרד ראשי ומימון')+L('מו"פ',r=>-(r.rdX+r.rdY))+L('מחקרי שוק',r=>-r.mrC)+L('ריבית ששילמנו',r=>-r.intE)+L('הכנסות ריבית',r=>r.inc)+L('גידור, פיצויים ושערי מטבע',r=>r.oth||0)+L('רווח לפני מס',pbt,'hi',1)+L('מס',r=>-r.tax)+L('רווח נקי',r=>r.net,'hi',1)}
 function ueTables(){const rows=res.rows,N=+S.A.now,G=S.G;const hd=`<tr><th>רבעון</th>${rows.map(r=>`<th${r.t===N?' class="now"':''}>${r.t}</th>`).join('')}</tr>`;
  const cell=v=>v==null||!isFinite(v)?'–':u$(v);const sec=t=>`<tr class="sec"><td>${t}</td>${rows.map(()=>'<td></td>').join('')}</tr>`;
  const mk=(lab,f,cls='',fmt=cell)=>`<tr class="${cls}"><td>${lab}</td>${rows.map(r=>`<td${r.t===N?' class="now"':''}>${fmt(f(r))}</td>`).join('')}</tr>`;
- const X=r=>{const u=r.b2bU,pr=res.rows[r.t-2];if(!u||!pr||!pr.chipMade)return null;const m=pr.chipMade,o={u,price:r.PX.X.rev*1000/u,vr:r.PX.X.cogs*1000/u,mi:pr.PX.X.mi*1000/m,fix:pr.PX.X.fix*1000/m,dep:pr.PX.X.dep*1000/m,rd:pr.rdX*1000/m,car:r.PX.X.car*1000/u,fr:r.PX.X.fr*1000/u};o.full=o.vr+o.mi+o.fix+o.dep+o.rd+o.car+o.fr;o.pr=o.price-o.full;o.pct=o.pr/o.price*100;o.at=o.pr*(1-G.tax.US/100);return o};
- const Y=r=>{const u=r.soldY,pr=res.rows[r.t-2];if(!u||!pr||!pr.madeY)return null;const m=pr.madeY,o={u,price:r.PX.Y.rev*1000/u,loc:r.pcPrice.BR,ch:r.PX.Y.cogsChip*1000/u,shp:pr.PX.Y.fr*1000/m,vr:(r.PX.Y.cogs-r.PX.Y.cogsChip)*1000/u,mi:pr.PX.Y.mi*1000/m,fix:pr.PX.Y.fix*1000/m,dep:pr.PX.Y.dep*1000/m,rd:pr.rdY*1000/m,sell:r.PX.Y.sell*1000/u,ads:r.PX.Y.ads*1000/u,car:r.PX.Y.car*1000/u};o.full=o.ch+o.shp+o.vr+o.mi+o.fix+o.dep+o.rd+o.sell+o.ads+o.car;o.pr=o.price-o.full;o.pct=o.pr/o.price*100;o.at=o.pr*(1-G.tax.BR/100);return o};
+ const inUS=(o,f)=>{['price','vr','mi','fix','dep','rd','car','fr','ch','shp','sell','ads'].forEach(k=>{if(o[k]!==undefined)o[k]/=f})};
+ const X=r=>{const u=r.b2bU+(r.conU||0),pr=res.rows[r.t-2];if(!u||!pr||!pr.chipMade)return null;const m=pr.chipMade,o={u,conU:0,price:r.PX.X.rev*1000/u,vr:r.PX.X.cogs*1000/u,mi:pr.PX.X.mi*1000/m,fix:pr.PX.X.fix*1000/m,dep:pr.PX.X.dep*1000/m,rd:pr.rdX*1000/m,car:r.PX.X.car*1000/u,fr:r.PX.X.fr*1000/u};inUS(o,r.fx.US);o.full=o.vr+o.mi+o.fix+o.dep+o.rd+o.car+o.fr;o.pr=o.price-o.full;o.pct=o.pr/o.price*100;o.at=o.pr*(1-G.tax.US/100);return o};
+ const Y=r=>{const u=r.soldY,pr=res.rows[r.t-2];if(!u||!pr||!pr.madeY)return null;const m=pr.madeY,o={u,price:r.PX.Y.rev*1000/u,loc:r.pcPrice.BR,ch:r.PX.Y.cogsChip*1000/u,shp:pr.PX.Y.fr*1000/m,vr:(r.PX.Y.cogs-r.PX.Y.cogsChip)*1000/u,mi:pr.PX.Y.mi*1000/m,fix:pr.PX.Y.fix*1000/m,dep:pr.PX.Y.dep*1000/m,rd:pr.rdY*1000/m,sell:r.PX.Y.sell*1000/u,ads:r.PX.Y.ads*1000/u,car:r.PX.Y.car*1000/u};inUS(o,r.fx.US);o.full=o.ch+o.shp+o.vr+o.mi+o.fix+o.dep+o.rd+o.sell+o.ads+o.car;o.pr=o.price-o.full;o.pct=o.pr/o.price*100;o.at=o.pr*(1-G.tax.BR/100);return o};
  const xs=rows.map(X),ys=rows.map(Y),gx=(f)=>r=>{const o=xs[r.t-1];return o?f(o):null},gy=(f)=>r=>{const o=ys[r.t-1];return o?f(o):null};
  const pct=v=>v==null?'–':`<span class="n">${v<0?'−':''}${Math.abs(v).toFixed(0)}%</span>`,num=v=>v==null?'–':nu(v);
  $('#uex').innerHTML=hd+mk("צ'יפים שנמכרו",gx(o=>o.u),'',num)+mk('מחיר ממוצע',gx(o=>o.price),'hi')+sec('עלות לצ\'יפ')+mk('עלות משתנה',gx(o=>o.vr))+mk('שיפור שיטות',gx(o=>o.mi))+mk('עלות קבועה של המפעלים',gx(o=>o.fix))+mk('פחת',gx(o=>o.dep))+mk('מו"פ צ\'יפים',gx(o=>o.rd))+mk('החזקת מלאי',gx(o=>o.car))+mk('שילוח ללקוח',gx(o=>o.fr))+mk('עלות מלאה',gx(o=>o.full),'hi')
@@ -554,7 +584,7 @@ function qCards(){const N=+S.A.now;$('#qcards').innerHTML=res.rows.map(r=>`<arti
 
 // ---------- price book ----------
 const volFor=(t,d)=>{const u=S.A.contracts.filter(c=>c.d===d&&c.st!=='lost'&&+c.from<=t&&t<=+c.to).reduce((s,c)=>s+cU(c,t),0);return u||10000};
-const priceFor=(t,d)=>{const L=S.A.contracts.filter(c=>c.d===d&&c.st!=='lost'&&+c.from<=t&&t<=+c.to&&cU(c,t)>0);if(!L.length)return null;return L.reduce((s,c)=>s+cPSF(S.G,S.A,c,t)*cU(c,t),0)/L.reduce((s,c)=>s+cU(c,t),0)};
+const priceFor=(t,d)=>{const L=S.A.contracts.filter(c=>c.d===d&&c.st!=='lost'&&+c.from<=t&&t<=+c.to&&cU(c,t)>0);if(!L.length)return null;return L.reduce((s,c)=>s+cPSF(S.G,S.A,c,t)*cU(c,t),0)/fxAt(S.G,S.A,t).US/L.reduce((s,c)=>s+cU(c,t),0)};
 const pQs=()=>QO().filter(t=>res.rows[t-2]&&res.rows[t-2].chipMade>0);
 function fxForm(){$('#fxin').innerHTML=[inp('A.conv.v','מחיר לצ\'יפ במטבע של הקונה',{step:.5}),sel('A.conv.c','מטבע',[['EU','יורו (€)'],['US','דולר ($)'],['BR','ריאל (R$)'],['SF','פרנק (SF)']])].join('')}
 function fxOut(){const c=S.A.conv,fx={...fxAt(S.G,S.A,pq),SF:1},v=+c.v||0,sf=v*fx[c.c],usd=sf/fx.US,sym={US:'$',EU:'€',BR:'R$',SF:'SF '};
@@ -568,43 +598,44 @@ function fxOut(){const c=S.A.conv,fx={...fxAt(S.G,S.A,pq),SF:1},v=+c.v||0,sf=v*f
 function calcForm(){$('#calcin').innerHTML=[sel('A.calc.d','איפה הקונה',R.map(r=>[r,RN[r]])),inp('A.calc.u','כמה צ\'יפים לרבעון',{step:500,min:1000}),inp('A.calc.n','לכמה רבעונים',{min:1}),sel('A.calc.m','שילוח',[['surf','ימי (חוזה לכמה רבעונים)'],['air','אווירי']])].join('');
  $('#calcp').innerHTML=inp('A.calc.p','המחיר שהקונה הציע ($ לצ\'יפ)',{step:.5})}
 function quoteOut(){const c=S.A.calc,p=price(S.G,S.A,res,pq,c.d,+c.u,c.m),el=$('#quote');if(!el)return;if(!p){el.innerHTML='';return}
- const fq=fxAt(S.G,S.A,pq),tx=S.G.tax.US/100,u=+c.u,n=+c.n||1,loc=v=>c.d==='US'?'':`${CUR[c.d]}${(v/fq[c.d]).toFixed(2)}`;
+ const fq=fxAt(S.G,S.A,pq),tx=S.G.tax.US/100,u=+c.u*fq.US,n=+c.n||1,loc=v=>c.d==='US'?'':`${CUR[c.d]}${(v*fq.US/fq[c.d]).toFixed(2)}`;
  const mn=Math.ceil(p.full),op=Math.max(p.open,mn+2),tg=Math.max(mn+1,Math.round((Math.max(p.lead,mn)+op)/2));
  const card=(cls,lab,v,txt)=>`<div class="qc ${cls}"><span>${lab}</span><strong>$${v}</strong>${loc(v)?`<em>${loc(v)}</em>`:''}<p>${txt}</p><p style="display:flex;justify-content:space-between;gap:6px"><span style="color:inherit;font-weight:400;font-size:14px">רווח לרבעון אחרי מס</span><b>${k$((v-p.full)*(1-tx)*u/1000)}</b></p><p style="display:flex;justify-content:space-between;gap:6px"><span style="color:inherit;font-weight:400;font-size:14px">לכל ${n} הרבעונים</span><b>${k$((v-p.full)*(1-tx)*u*n/1000)}</b></p></div>`;
  el.innerHTML=card('o','מציעים',op,'מחיר הפתיחה. נמוך ממה שיעלה לו לבנות מפעל צ\'יפים ולחכות שני רבעונים.')+card('t','שמחים לסגור על',tg,'היעד. עדיין זול לקונה מלייצר בעצמו.')+card('m','לא יורדים מתחת',mn,'העלות המלאה שלנו עד הלקוח. מתחת לזה החוזה לא מחזיר את המפעל.')
   +`<p class="tip" style="grid-column:1/-1">הקונה יכול לשלם עד $${p.ceil.toFixed(0)}${loc(p.ceil)?' ('+loc(p.ceil)+')':''} לפני שהמחשב שלו מפסיד, אז אם הוא מסכים מהר למחיר הפתיחה, כנראה היה אפשר יותר. ${c.d==='BR'?'<b>בברזיל הקונה הוא מתחרה שלנו במחשבים.</b>':''}</p>`}
 
 function calcOut(){const c=S.A.calc,p=price(S.G,S.A,res,pq,c.d,+c.u,c.m);if(!p){$('#calcout').innerHTML='';$('#calct').innerHTML='';return}const tx=S.G.tax.US/100,u=+c.u,n=+c.n||1;
- const m=v=>({pre:v-p.full,post:(v-p.full)*(1-tx),pct:v?(v-p.full)/v*100:0,cm:v-p.floor});const x=m(+c.p);
- $('#calcout').innerHTML=[['עלות מלאה לצ\'יפ',u$(p.full),`רצפה ${u$(p.floor)}`],['רווח לצ\'יפ לפני מס',`<span class="${x.pre<0?'bad':''}">${u$(x.pre)}</span>`,`שולי רווח <span class="n">${x.pct<0?'−':''}${Math.abs(x.pct).toFixed(0)}%</span>`],['רווח לצ\'יפ אחרי מס',u$(x.post),`מס ${S.G.tax.US}% בארה"ב`],['רווח לרבעון אחרי מס',k$(x.post*u/1000),`על ${u.toLocaleString('en-US')} צ'יפים`],[`רווח ל־${n} רבעונים`,k$(x.post*u*n/1000),'אחרי מס'],['תרומה מעל הרצפה',k$(x.cm*u/1000),'לרבעון, לפני מס'],...(c.d!=='US'?[[`המחיר ב${c.d==='EU'?'יורו':'ריאל'}`,`<span class="n">${CUR[c.d]}${(+c.p/fxAt(S.G,S.A,pq)[c.d]).toFixed(2)}</span>`,`עלות מלאה ${CUR[c.d]}${(p.full/fxAt(S.G,S.A,pq)[c.d]).toFixed(2)}`]]:[]),['שילוח',u$(p.fr),c.m==='surf'?`ימי, כולל רבעון מלאי. אווירי ${'$'+p.frA.toFixed(2)}`:`אווירי. ימי ${'$'+p.frS.toFixed(2)}`]]
+ const fU=fxAt(S.G,S.A,pq).US,m=v=>({pre:v-p.full,post:(v-p.full)*(1-tx),pct:v?(v-p.full)/v*100:0,cm:v-p.floor});const x=m(+c.p);
+ $('#calcout').innerHTML=[['עלות מלאה לצ\'יפ',u$(p.full),`רצפה ${u$(p.floor)}`],['רווח לצ\'יפ לפני מס',`<span class="${x.pre<0?'bad':''}">${u$(x.pre)}</span>`,`שולי רווח <span class="n">${x.pct<0?'−':''}${Math.abs(x.pct).toFixed(0)}%</span>`],['רווח לצ\'יפ אחרי מס',u$(x.post),`מס ${S.G.tax.US}% בארה"ב`],['רווח לרבעון אחרי מס',k$(x.post*u*fU/1000),`על ${u.toLocaleString('en-US')} צ'יפים`],[`רווח ל־${n} רבעונים`,k$(x.post*u*n*fU/1000),'אחרי מס'],['תרומה מעל הרצפה',k$(x.cm*u*fU/1000),'לרבעון, לפני מס'],...(c.d!=='US'?[[`המחיר ב${c.d==='EU'?'יורו':'ריאל'}`,`<span class="n">${CUR[c.d]}${(+c.p*fxAt(S.G,S.A,pq).US/fxAt(S.G,S.A,pq)[c.d]).toFixed(2)}</span>`,`עלות מלאה ${CUR[c.d]}${(p.full*fxAt(S.G,S.A,pq).US/fxAt(S.G,S.A,pq)[c.d]).toFixed(2)}`]]:[]),['שילוח',u$(p.fr),c.m==='surf'?`ימי, כולל רבעון מלאי. אווירי ${'$'+p.frA.toFixed(2)}`:`אווירי. ימי ${'$'+p.frS.toFixed(2)}`]]
   .map(([a,b,d])=>`<div class="k"><span>${a}</span><strong>${b}</strong><small>${d}</small></div>`).join('');
  const ps=[...new Set([Math.ceil(p.floor),Math.ceil(p.full),p.lead,Math.round((p.lead+p.open)/2),p.open,30,35,40,45,50,60,70,+c.p].map(v=>Math.round(v*2)/2).filter(v=>v>0&&v<=Math.max(p.ceil,+c.p)))].sort((a,b)=>a-b);
  const tag=v=>v===Math.round(p.lead*2)/2?' · מוביל':v===Math.round(p.open*2)/2?' · פתיחה':v===Math.ceil(p.full)?' · עלות מלאה':v===Math.ceil(p.floor)?' · רצפה':'';
- $('#calct').innerHTML=`<tr><th>מחיר</th>${c.d!=='US'?`<th>ב${c.d==='EU'?'יורו':'ריאל'}</th>`:''}<th>רווח לצ'יפ אחרי מס</th><th>שולי רווח</th><th>לרבעון אחרי מס</th><th>ל־${n} רבעונים</th></tr>`+ps.map(v=>{const y=m(v);return `<tr class="${v===+c.p?'best':''}"><td>${u$(v)}${tag(v)}</td>${c.d!=='US'?`<td><span class="n">${CUR[c.d]}${(v/fxAt(S.G,S.A,pq)[c.d]).toFixed(2)}</span></td>`:''}<td class="${y.pre<0?'bad':''}">${u$(y.post)}</td><td><span class="n">${y.pct<0?'−':''}${Math.abs(y.pct).toFixed(0)}%</span></td><td>${k$(y.post*u/1000)}</td><td>${k$(y.post*u*n/1000)}</td></tr>`}).join('')}
+ $('#calct').innerHTML=`<tr><th>מחיר</th>${c.d!=='US'?`<th>ב${c.d==='EU'?'יורו':'ריאל'}</th>`:''}<th>רווח לצ'יפ אחרי מס</th><th>שולי רווח</th><th>לרבעון אחרי מס</th><th>ל־${n} רבעונים</th></tr>`+ps.map(v=>{const y=m(v);return `<tr class="${v===+c.p?'best':''}"><td>${u$(v)}${tag(v)}</td>${c.d!=='US'?`<td><span class="n">${CUR[c.d]}${(v*fxAt(S.G,S.A,pq).US/fxAt(S.G,S.A,pq)[c.d]).toFixed(2)}</span></td>`:''}<td class="${y.pre<0?'bad':''}">${u$(y.post)}</td><td><span class="n">${y.pct<0?'−':''}${Math.abs(y.pct).toFixed(0)}%</span></td><td>${k$(y.post*u*fU/1000)}</td><td>${k$(y.post*u*n*fU/1000)}</td></tr>`}).join('')}
 function priceUI(){const qs=pQs();if(!qs.length){$('#pq').innerHTML='';$('#pbody').innerHTML='<p class="lead">אין עדיין ייצור צ\'יפים בתוכנית.</p>';$('#ptable').innerHTML='';return}
  if(!qs.includes(pq))pq=qs[0];
  quoteOut();calcOut();fxOut();$('#pq').innerHTML=qs.map(t=>`<button type="button" data-pq="${t}" aria-pressed="${t===pq}">רבעון ${t}</button>`).join('')+`<select data-k="A.pbm" data-str="1" style="width:auto;min-height:40px" aria-label="שילוח במחירון"><option value="surf"${S.A.pbm==='surf'?' selected':''}>שילוח ימי</option><option value="air"${S.A.pbm==='air'?' selected':''}>שילוח אווירי</option></select>`;
- $('#pbody').innerHTML=R.map(d=>{const p=price(S.G,S.A,res,pq,d,volFor(pq,d),S.A.pbm);if(!p)return '';const fxq=fxAt(S.G,S.A,pq),L=v=>d==='US'?'':` <span class="dif" style="display:inline">${CUR[d]}${(v/fxq[d]).toFixed(2)}</span>`;const cur=priceFor(pq,d),prod=p.vr+p.mi+p.fix+p.dep+p.rd;
+ $('#pbody').innerHTML=R.map(d=>{const p=price(S.G,S.A,res,pq,d,volFor(pq,d),S.A.pbm);if(!p)return '';const fxq=fxAt(S.G,S.A,pq),L=v=>d==='US'?'':` <span class="dif" style="display:inline">${CUR[d]}${(v*fxq.US/fxq[d]).toFixed(2)}</span>`;const cur=priceFor(pq,d),prod=p.vr+p.mi+p.fix+p.dep+p.rd;
   const tr=(a,b,c='')=>`<tr class="${c}"><td>${a}</td><td>${b}</td></tr>`;
   const mx=Math.max(p.ceil,cur||0,p.open)*1.02;const rung=(c,lab,v)=>`<div class="rung ${c}"><span>${lab}</span><i style="width:${Math.max(2,v/mx*100)}%"></i><b>$${v.toFixed(v<100?2:0)}</b></div>`;
   const mg=v=>`${u$(v-p.full)} לפני מס, ${u$((v-p.full)*(1-S.G.tax.US/100))} אחרי מס`;
   return `<article class="pbc"><h3>קונה ב${RN[d]}</h3><p class="sub">צ'יפ X${p.g}, ${nu(p.u)} לרבעון. הקונה מייצר מחשב Y${p.gy} שנמכר ב־${l$(p.pY,d)}${p.cp>1?`, ${p.cp} צ'יפים למחשב`:''}.</p>
   <table class="lay">${tr(`הייצור שלנו (רבעון ${pq-1})`,'','grp')}${tr(`עלות משתנה<span class="dif">אחרי התיישנות ושיפור שיטות: ×${p.mult.toFixed(3)}</span>`,u$(p.vr))}${p.mi?tr('שיפור שיטות',u$(p.mi)):''}${tr('עלות קבועה של המפעלים',u$(p.fix))}${tr('פחת מפעלים',u$(p.dep))}${tr("מו\"פ צ'יפים",u$(p.rd))}${tr('עלות ייצור',u$(prod),'tot')}
   ${tr('בדרך ללקוח','','grp')}${tr('החזקת מלאי רבעון',u$(p.car))}${S.A.pbm==='surf'?tr(`שילוח ימי ל${RN[d]}<span class="dif">כולל רבעון מלאי נוסף בדרך. אווירי: ${'$'+p.frA.toFixed(2)}</span>`,u$(p.fr)):tr(`שילוח אווירי ל${RN[d]}<span class="dif">ימי: ${'$'+p.frS.toFixed(2)} כולל רבעון מלאי נוסף</span>`,u$(p.fr))}${tr('עלות מלאה עד הלקוח',u$(p.full),'tot')}
-  ${tr('הצד של הקונה','','grp')}${tr(`לייצר בעצמו ב${RN[d]}`,u$(p.make))}${tr('&nbsp;&nbsp;משתנה + קבועה + פחת',`<span class="n">${p.mvar.toFixed(1)} + ${p.mfix.toFixed(1)} + ${p.mdep.toFixed(1)}</span>`)}${tr('התקרה שלו',u$(p.ceil))}${d!=='US'?tr(`במטבע של הקונה (${CUR[d]}1 = SF ${fxq[d]})`,'','grp')+tr('רצפה',`<span class="n">${CUR[d]}${(p.floor/fxq[d]).toFixed(2)}</span>`)+tr('עלות מלאה',`<span class="n">${CUR[d]}${(p.full/fxq[d]).toFixed(2)}</span>`)+tr('מחיר מוביל',`<span class="n">${CUR[d]}${(p.lead/fxq[d]).toFixed(2)}</span>`)+tr('מחיר פתיחה',`<span class="n">${CUR[d]}${(p.open/fxq[d]).toFixed(2)}</span>`)+(cur?tr('החוזים שלנו',`<span class="n">${CUR[d]}${(cur/fxq[d]).toFixed(2)}</span>`):'')+tr('התקרה שלו',`<span class="n">${CUR[d]}${(p.ceil/fxq[d]).toFixed(2)}</span>`,'tot'):''}</table>
+  ${tr('הצד של הקונה','','grp')}${tr(`לייצר בעצמו ב${RN[d]}`,u$(p.make))}${tr('&nbsp;&nbsp;משתנה + קבועה + פחת',`<span class="n">${p.mvar.toFixed(1)} + ${p.mfix.toFixed(1)} + ${p.mdep.toFixed(1)}</span>`)}${tr('התקרה שלו',u$(p.ceil))}${d!=='US'?tr(`במטבע של הקונה (${CUR[d]}1 = SF ${fxq[d]})`,'','grp')+tr('רצפה',`<span class="n">${CUR[d]}${(p.floor*fxq.US/fxq[d]).toFixed(2)}</span>`)+tr('עלות מלאה',`<span class="n">${CUR[d]}${(p.full*fxq.US/fxq[d]).toFixed(2)}</span>`)+tr('מחיר מוביל',`<span class="n">${CUR[d]}${(p.lead*fxq.US/fxq[d]).toFixed(2)}</span>`)+tr('מחיר פתיחה',`<span class="n">${CUR[d]}${(p.open*fxq.US/fxq[d]).toFixed(2)}</span>`)+(cur?tr('החוזים שלנו',`<span class="n">${CUR[d]}${(cur*fxq.US/fxq[d]).toFixed(2)}</span>`):'')+tr('התקרה שלו',`<span class="n">${CUR[d]}${(p.ceil*fxq.US/fxq[d]).toFixed(2)}</span>`,'tot'):''}</table>
   <div class="ladder">${rung('floor','רצפה',p.floor)}${rung('full','עלות מלאה',p.full)}${rung('lead','מחיר מוביל',p.lead)}${rung('open','מחיר פתיחה',p.open)}${cur?rung('cur','החוזים שלנו',cur):''}${rung('ceil','תקרת הקונה',p.ceil)}</div>
-  <p class="tip">${d==='BR'?'<b>שימו לב:</b> בברזיל אנחנו היחידים שמייצרים מחשבים. צ\'יפים לשם יחזקו מתחרה, אז לא מוכרים לשם. ':''}לפני שהוא קונה מאיתנו הוא צריך לשים ${k$(p.mkPlant)} על מפעל ולחכות שני רבעונים. ${cur?`במחיר החוזים (${u$(cur)}): ${mg(cur)} לצ'יפ.`:`במחיר הפתיחה: ${mg(p.open)} לצ'יפ.`} כל $1 לצ'יפ = ${k$(p.u/1000)} לרבעון.</p></article>`}).join('');
- const rows=[];qs.forEach(t=>R.forEach(d=>{const p=price(S.G,S.A,res,t,d,volFor(t,d),S.A.pbm),cur=priceFor(t,d);if(!p)return;const fq=fxAt(S.G,S.A,t),c2=v=>u$(v)+(d==='US'?'':`<span class="dif">${CUR[d]}${(v/fq[d]).toFixed(2)}</span>`);
+  <p class="tip">${d==='BR'?'<b>שימו לב:</b> צ\'יפים לברזיל יחזקו מתחרה, אז לא מוכרים לשם. ':''}לפני שהוא קונה מאיתנו הוא צריך לשים ${k$(p.mkPlant)} על מפעל ולחכות שני רבעונים. ${cur?`במחיר החוזים (${u$(cur)}): ${mg(cur)} לצ'יפ.`:`במחיר הפתיחה: ${mg(p.open)} לצ'יפ.`} כל $1 לצ'יפ = ${k$(p.u*fxq.US/1000)} לרבעון.</p></article>`}).join('');
+ const rows=[];qs.forEach(t=>R.forEach(d=>{const p=price(S.G,S.A,res,t,d,volFor(t,d),S.A.pbm),cur=priceFor(t,d);if(!p)return;const fq=fxAt(S.G,S.A,t),c2=v=>u$(v)+(d==='US'?'':`<span class="dif">${CUR[d]}${(v*fq.US/fq[d]).toFixed(2)}</span>`);
   rows.push(`<tr${d==='US'?' style="border-top:2px solid var(--ink)"':''}><td>${d==='US'?'רבעון '+t:''}</td><td>${RN[d]}</td><td>${c2(p.floor)}</td><td>${c2(p.full)}</td><td><b>${c2(p.lead)}</b></td><td>${c2(p.open)}</td><td>${c2(p.ceil)}</td><td>${cur?c2(cur):'–'}</td></tr>`)}));
  $('#ptable').innerHTML=`<tr><th>רבעון</th><th>אזור</th><th>רצפה</th><th>עלות מלאה</th><th>מחיר מוביל</th><th>פתיחה</th><th>תקרת הקונה</th><th>החוזים שלנו</th></tr>`+rows.join('')}
 
 // ---------- contracts ----------
 function capUI(){const all=!!+S.A.useAll;$('#cap').innerHTML='<b>כמה צ\'יפים יש בכל רבעון ולאן הם הולכים</b>'+QO().filter(t=>t>=3).map(t=>{const pr=res.rows[t-2],r=res.rows[t-1];if(!pr||!pr.chipMade)return '';
-  const cap=pr.chipMade+(pr.chipLeft||0),own=r.toPC,con=r.sales.filter(x=>x.st!=='rest').reduce((s,x)=>s+x.u,0),cl=r.sales.filter(x=>x.st==='closed').reduce((s,x)=>s+x.u,0),pl=con-cl,rs=r.restU||0,pipe=r.chipLeft||0,free=cap-own-con-rs-pipe,w=v=>`${Math.max(0,v/cap*100)}%`;
+  const cap=pr.chipMade+(pr.chipLeft||0),own=r.toPC,con=r.sales.filter(x=>x.st!=='rest').reduce((s,x)=>s+x.u,0),cl=r.sales.filter(x=>x.st==='closed').reduce((s,x)=>s+x.u,0),pl=con-cl,rs=(r.restU||0)+(r.conU||0),pipe=r.chipLeft||0,free=cap-own-con-rs-pipe,w=v=>`${Math.max(0,v/cap*100)}%`;
   return `<div class="capr"><span>רבעון ${t}</span><span class="bar" title="זמין ${cap}"><i class="pc" style="width:${w(own)}"></i><i class="cl" style="width:${w(cl)}"></i><i class="pl" style="width:${w(pl)}"></i><i style="width:${w(rs)};background:var(--ok)"></i><i style="width:${w(pipe)};background:var(--mut)"></i></span><em class="${free<-1?'bad':''}">${free<-1?'חסר':'פנוי'} ${nu(Math.abs(Math.round(free)))} מתוך ${nu(cap)}</em></div>`}).join('')
-  +`<div class="legend" style="flex-wrap:wrap"><span><i style="background:var(--blu)"></i>למחשבים שלנו</span><span><i style="background:var(--ink)"></i>חוזים סגורים</span><span><i></i>חוזים מתוכננים</span><span><i style="background:var(--ok)"></i>קונים נוספים</span><span><i style="background:var(--mut)"></i>נשלח בים לרבעון הבא</span></div>`}
+  +`<div class="legend" style="flex-wrap:wrap"><span><i style="background:var(--blu)"></i>למחשבים שלנו</span><span><i style="background:var(--ink)"></i>חוזים סגורים</span><span><i></i>חוזים מתוכננים</span><span><i style="background:var(--ok)"></i>קונים נוספים וצרכנים</span><span><i style="background:var(--mut)"></i>נשאר במלאי או נשלח בים</span></div>`}
 function restForm(){$('#restin').innerHTML=[sel('A.rest.on','מוכרים את כל הייצור',[[1,'כן'],[0,'לא, רק חוזים']]),inp('A.rest.from','מרבעון',{min:3}),inp('A.rest.p','מחיר לצ\'יפ לשאר ($, כולל שילוח)',{step:.5}),sel('A.rest.d','לאן בעיקר',R.filter(r=>r!=='BR').map(r=>[r,RN[r]])),sel('A.rest.m','שילוח',[['surf','ימי'],['air','אווירי']])].join('')}
-function ctrForms(){restForm();$('#clist').innerHTML=S.A.contracts.map((c,i)=>`<div class="ctr ${c.st}" id="cc-${i}"><div class="cf">
+function conForm(){const el=$('#conin');if(!el)return;const A=S.A,t=S.G.quarters;A.conX=A.conX||{};A.conX[t]=A.conX[t]||{};['US','EU'].forEach(r=>{A.conX[t][r]=A.conX[t][r]||{u:0,p:0,ads:0}});el.innerHTML=['US','EU'].map(r=>inp(`A.conX.${t}.${r}.u`,`יחידות ב${RN[r]}, רבעון ${t}`,{step:500})+inp(`A.conX.${t}.${r}.p`,`מחיר ב${RN[r]} (${CUR[r]})`)+inp(`A.conX.${t}.${r}.ads`,`פרסום ב${RN[r]} (אלפי ${CUR[r]})`,{step:5})).join('')}
+function ctrForms(){restForm();conForm();$('#clist').innerHTML=S.A.contracts.map((c,i)=>`<div class="ctr ${c.st}" id="cc-${i}"><div class="cf">
  <label class="f" style="grid-column:span 2"><span>חברה</span><input type="text" data-c="${i}" data-f="co" value="${esc(c.co)}"></label>
  <label class="f"><span>איפה הקונה</span><select data-c="${i}" data-f="d">${R.map(r=>`<option value="${r}"${c.d===r?' selected':''}>${RN[r]}</option>`).join('')}</select></label>
  <label class="f"><span>מרבעון</span><input type="number" min="3" max="${S.G.quarters}" data-c="${i}" data-f="from" value="${c.from}"></label>
@@ -619,7 +650,7 @@ function ctrForms(){restForm();$('#clist').innerHTML=S.A.contracts.map((c,i)=>`<
  <button class="btn sm" type="button" data-rmc="${i}" style="align-self:end">מחיקה</button></div>${c.sched?`<div class="scroll"><table class="pq"><tr><th>רבעון</th>${Object.keys(c.sched).map(q=>`<th>${q}</th>`).join('')}</tr><tr><td>יחידות</td>${Object.keys(c.sched).map(q=>`<td><input type="number" step="500" data-cs="${i}" data-q="${q}" data-f="u" value="${c.sched[q].u}"></td>`).join('')}</tr><tr><td>מחיר (${CUR[c.cur||'US']})</td>${Object.keys(c.sched).map(q=>`<td><input type="number" step="0.5" data-cs="${i}" data-q="${q}" data-f="p" value="${c.sched[q].p}"></td>`).join('')}</tr>${c.mode==='mix'?`<tr><td>מזה באוויר<span class="dif">השאר בים, נשלח רבעון קודם</span></td>${Object.keys(c.sched).map(q=>`<td><input type="number" step="50" data-cs="${i}" data-q="${q}" data-f="air" value="${c.sched[q].air??''}"></td>`).join('')}</tr>`:''}</table></div>`:`<p style="margin:0"><button class="btn sm" type="button" data-mksched="${i}">כמויות ומחירים שונים בכל רבעון</button></p>`}<div class="cinfo" id="ci-${i}"></div></div>`).join('')}
 function ctrInfo(){S.A.contracts.forEach((c,i)=>{const el=$('#ci-'+i);if(!el)return;const box=$('#cc-'+i);if(box)box.className='ctr '+c.st;
  const qs=[];for(let q=+c.from;q<=+c.to;q++)qs.push(q);const n=qs.length,minU=Math.min(...qs.map(q=>cU(c,q))),ok=minU>=3000&&n>=3,t=Math.max(+c.from,3);
- const p=price(S.G,S.A,res,Math.min(t+(c.mode==='surf'?1:0),res.Q),c.d,cU(c,t),c.mode),p$=cPSF(S.G,S.A,c,t),cur=c.cur||'US';
+ const p=price(S.G,S.A,res,Math.min(t+(c.mode==='surf'?1:0),res.Q),c.d,cU(c,t),c.mode),p$=cPSF(S.G,S.A,c,t)/fxAt(S.G,S.A,t).US,cur=c.cur||'US';
  const parts=[`<span class="chip" style="color:${ok?'var(--ok)':'var(--acc)'}">${ok?'חוזה מחייב':'לא מחייב: צריך 3,000+ ל־3+ רבעונים'}</span>`];
  if(cur!=='US')parts.push(`ברבעון ${t}: ${CUR[cur]}${cP(c,t)} = <b>${u$(p$)}</b>`);
  if(p){parts.push(`עלות מלאה <b>${u$(p.full)}</b>`,`מחיר מוביל <b>${u$(p.lead)}</b>`,`תקרה <b>${u$(p.ceil)}</b>`,`רווח לצ'יפ אחרי מס <b class="${p$<p.full?'bad':''}">${u$((p$-p.full)*(1-S.G.tax.US/100))}</b>`);
@@ -678,7 +709,7 @@ document.addEventListener('click',e=>{const t=e.target;
  if(t.id==='copySheet'){try{navigator.clipboard.writeText($('#sheetT').textContent+'\n'+$('#sheetBody').innerText).then(()=>{t.textContent='הועתק';setTimeout(()=>t.textContent='העתקה',1500)})}catch(err){}return}
  const mr=t.closest('[data-mrreset]');if(mr){delete S.A.mrSel[+mr.dataset.mrreset];later();return}
  if(t.id==='mkApply'){const x=S.A.msim;for(let q=4;q<=S.G.quarters;q++)S.A.pBR[q-1]=Math.min(+x.p,S.G.brCap);if(+x.n>0){S.A.ch.m='cso';S.A.chO={5:+x.n}}else S.A.ch.m='agents';for(let q=4;q<=S.G.quarters;q++)S.A.adsQ[q-1]=+x.ads;buildForms();later();$('#mkMsg').textContent='הוחל: מחיר, פרסום ומשרדים בתוכנית';return}
- if(t.id==='fxUse'){const c=S.A.conv,fx={...fxAt(S.G,S.A,pq),SF:1};S.A.calc.p=Math.round((+c.v||0)*fx[c.c]*100)/100;if(c.c==='EU'||c.c==='BR')S.A.calc.d=c.c;calcForm();later();t.textContent='הועבר';setTimeout(()=>t.textContent='להעביר את המחיר בדולר למחשבון הרווח',1500);return}
+ if(t.id==='fxUse'){const c=S.A.conv,fx={...fxAt(S.G,S.A,pq),SF:1};S.A.calc.p=Math.round((+c.v||0)*fx[c.c]/fx.US*100)/100;if(c.c==='EU'||c.c==='BR')S.A.calc.d=c.c;calcForm();later();t.textContent='הועבר';setTimeout(()=>t.textContent='להעביר את המחיר בדולר למחשבון הרווח',1500);return}
  const ms=t.closest('[data-mksched]');if(ms){const c=S.A.contracts[+ms.dataset.mksched];c.sched={};for(let q=+c.from;q<=+c.to;q++)c.sched[q]={u:+c.u,p:+c.p};ctrForms();later();return}
  if(t.id==='addC'){S.A.contracts.push({co:'חברה חדשה',d:'EU',from:3,to:S.G.quarters,u:5000,p:40,st:'plan'});ctrForms();later();return}
  if(t.id==='addP'){S.A.plants.push({r:'US',p:'X',q:3});plantsUI();later();return}
@@ -694,13 +725,13 @@ function applyState(j){S.G=deep(clone(DG),j.G);S.A=deep(clone(DA),j.A);if(Array.
 
 // ---------- marketing sim (Brazil) ----------
 function simCalc(o){const A=S.A,G=S.G,m=A.mk,x={...A.msim,...o};const sup=res?Math.max(...res.rows.map(r=>r.made.BR||0)):7650;
- const pf=Math.pow(Math.max(1,x.p)/G.base.Y.BR,-m.pe),a=+x.ads||0,af=a<m.thr?0.92+0.08*a/m.thr:Math.pow(a/m.thr,m.ae);
+ const fN=fxAt(G,A,+A.now||1),gN=at(A.gY,Math.max(1,(+A.now||1)-1)),pf=Math.pow(Math.max(1,x.p)/(G.base.Y.BR*(1+G.gpY.BR*gN/100)),-m.pe),a=+x.ads||0,af=a<m.thr?0.92+0.08*a/m.thr:Math.pow(a/m.thr,m.ae);
  let cf=1;if(x.n>0){cf+=m.cso/100;for(let i=0;i<x.n;i++)cf+=m.lift/100*Math.pow(m.decay/100,i)};if(+x.two)cf*=1+(+m.m2||0)/100
  const dem=m.d0*pf*af*cf,u=Math.round(sup>0?Math.min(dem,sup):dem);
- const g=at(A.gX,4),chip$=A.varX.US*(1+G.gcX*g/100)+airU(G,'US','BR',sup||7650),cpc=CONV[g]?.[at(A.gY,5)]||1,vc=A.varY.BR*(1+G.gcY*at(A.gY,5)/100)+chip$*cpc*G.fx.US/G.fx.BR;
+ const g=at(A.gX,4),chip$=vXat(A,'US',+A.now||1)*(1+G.gcX*g/100)+airU(G,'US','BR',sup||7650),cpc=CONV[g]?.[at(A.gY,5)]||1,vc=A.varY.BR*(1+G.gcY*gN/100)+chip$*cpc*fN.US/fN.BR;
  const sell=x.n>0?(G.csoC.BR+G.csoR.BR*x.n)*1000+u*G.csoVar.BR:u*G.agent.Y.BR,ads=a*1000,rev=u*x.p,con=rev-u*vc-sell-ads;
  return {dem,u,sup,rev,sell,ads,con,vc,capped:dem>sup}}
-function mkForm(){$('#mkin').innerHTML=[inp('A.msim.p','מחיר מחשב (R$)',{step:20}),inp('A.msim.ads','פרסום (אלפי R$ לרבעון)',{step:10}),sel('A.msim.n','משרדי מכירות',[0,1,2,3,4,5,6].map(n=>[n,n?`משרד מרכזי + ${n} אזוריים`:'סוכנים בלבד'])),sel('A.msim.two','דגמים',[[1,'שניים (סטנדרט + דלוקס)'],[0,'אחד']])].join('');
+function mkForm(){$('#mkin').innerHTML=[inp('A.msim.p','מחיר מחשב (R$)',{step:20}),inp('A.msim.ads','פרסום (אלפי R$ לרבעון)',{step:10}),sel('A.msim.n','משרדי מכירות',[0,1,2,3,4,5,6,7,8,9].map(n=>[n,n?`משרד מרכזי + ${n} אזוריים`:'סוכנים בלבד'])),sel('A.msim.two','דגמים',[[1,'שניים (סטנדרט + דלוקס)'],[0,'אחד']])].join('');
  $('#mkpar').innerHTML=[inp('A.mk.d0','ביקוש בסיס ב־R$800 עם סוכנים (יח\')',{step:500}),inp('A.mk.pe','גמישות למחיר',{step:.1}),inp('A.mk.ae','גמישות לפרסום',{step:.1}),inp('A.mk.thr','סף פרסום (אלפי R$)',{step:10}),inp('A.mk.cso','משרד מכירות מוכר יותר מסוכנים ב־ (%)'),inp('A.mk.lift','משרד אזורי ראשון מוסיף (%)',{step:.5}),inp('A.mk.decay','כל משרד נוסף שווה מהקודם (%)',{step:5}),inp('A.mk.m2','דגם שני מוסיף לביקוש (%)',{step:10})].join('');
  const q=QO();$('#pbr').innerHTML=`<tr><th>רבעון</th>${q.map(t=>`<th>${t}</th>`).join('')}</tr><tr><td>מחיר (R$)</td>${q.map(t=>`<td><input type="number" step="20" data-k="A.pBR.${t-1}" value="${S.A.pBR[t-1]}"></td>`).join('')}</tr><tr><td>מחיר דלוקס (R$)</td>${q.map(t=>`<td><input type="number" step="20" data-k="A.pBR2.${t-1}" value="${S.A.pBR2[t-1]||0}"></td>`).join('')}</tr><tr><td>פרסום (אלפי R$)</td>${q.map(t=>`<td><input type="number" step="10" data-k="A.adsQ.${t-1}" value="${S.A.adsQ[t-1]}"></td>`).join('')}</tr><tr><td>מכירות צפויות (מחשבים, 0 = לפי אחוז מהמלאי)</td>${q.map(t=>`<td><input type="number" step="500" data-k="A.brU.${t-1}" value="${S.A.brU[t-1]||0}"></td>`).join('')}</tr><tr id="adpc"></tr>`}
 function adMetric(){const el=$('#adpc');if(!el||!res)return;el.innerHTML=`<td>פרסום למחשב</td>${res.rows.map(r=>`<td style="font-size:13px">${r.pcSold.BR?l$(r.F.ads*1000/r.pcSold.BR,'BR'):'–'}</td>`).join('')}`;
@@ -709,10 +740,10 @@ function adMetric(){const el=$('#adpc');if(!el||!res)return;el.innerHTML=`<td>פ
  <div class="tipc"><h3>המדד: המלאי בסוף הרבעון בברזיל</h3><p>בדוח MIS, Ending Inventory של מחשבים בברזיל:</p><p><b>אפס מלאי</b> (נמכר הכל): הביקוש גדול מהייצור. מעלים מחיר <span class="n">R$20–40</span> ברבעון הבא, והפרסום נשאר.</p><p><b>נשאר יותר מ־5%</b>: קודם מוסיפים R$40K פרסום, ורק אם זה לא עוזר מורידים R$20.</p><p><b>נשאר מעט</b>: לא משנים כלום.</p></div>
  <div class="tipc"><h3>להצליב עם מחקרי שוק</h3><p>מחקר 3: כמה נמכר בכל השוק בברזיל. מחקר 11: כמה חברות מוכרות שם. מחקר 6 (מרבעון 4): כמה המתחרים מפרסמים. אם נכנס מתחרה, הפרסום לוקח ממנו נתח, אז לא מורידים.</p></div>`}
 function mkOut(){if(!res||!$('#mkout'))return;adMetric();const x=S.A.msim,c=simCalc({}),R$=v=>l$(v,'BR');
- $('#mkout').innerHTML=[['מכירות צפויות',nu(c.u),c.capped?`הביקוש ${Math.round(c.dem).toLocaleString('en-US')}, מוגבל בייצור`:`מתוך ייצור של ${c.sup.toLocaleString('en-US')}`],['הכנסה',R$(c.rev),'לרבעון'],['עלות מכירה',R$(c.sell),+x.n?'משרדים':'סוכנים, R$160 למחשב'],['תרומה לרבעון',R$(c.con),k$(c.con*S.G.fx.BR/1000)]].map(([a,b,d])=>`<div class="k"><span>${a}</span><strong>${b}</strong><small>${d}</small></div>`).join('');
- const ps=[];for(let p=700;p<=S.G.brCap;p+=50)ps.push(p);const pr=ps.map(p=>({p,...simCalc({p})})),bp=pr.reduce((b,v)=>v.con>b.con?v:b,pr[0]),fit=pr.filter(v=>v.dem>=v.sup).pop();
+ $('#mkout').innerHTML=[['מכירות צפויות',nu(c.u),c.capped?`הביקוש ${Math.round(c.dem).toLocaleString('en-US')}, מוגבל בייצור`:`מתוך ייצור של ${c.sup.toLocaleString('en-US')}`],['הכנסה',R$(c.rev),'לרבעון'],['עלות מכירה',R$(c.sell),+x.n?'משרדים':'סוכנים, R$160 למחשב'],['תרומה לרבעון',R$(c.con),k$(c.con*fxAt(S.G,S.A,+S.A.now).BR/1000)]].map(([a,b,d])=>`<div class="k"><span>${a}</span><strong>${b}</strong><small>${d}</small></div>`).join('');
+ const ps=[];for(let p=600;p<=1100;p+=40)ps.push(p);const pr=ps.map(p=>({p,...simCalc({p})})),bp=pr.reduce((b,v)=>v.con>b.con?v:b,pr[0]),fit=pr.filter(v=>v.dem>=v.sup).pop();
  $('#mkp').innerHTML=`<tr><th>מחיר</th><th>ביקוש</th><th>נמכר</th><th>תרומה</th></tr>`+pr.map(v=>`<tr class="${v===bp?'best':''}${v.p===+x.p?' cur':''}"><td>${R$(v.p)}${v===fit?' · מוכר את כל הייצור':''}</td><td>${nu(v.dem)}</td><td>${nu(v.u)}</td><td>${R$(v.con)}</td></tr>`).join('');
- const os=[0,1,2,3,4,5,6].map(n=>({n,...simCalc({n})})),bo=os.reduce((b,v)=>v.con>b.con?v:b,os[0]);
+ const os=[0,1,2,3,4,5,6,7,8,9].map(n=>({n,...simCalc({n})})),bo=os.reduce((b,v)=>v.con>b.con?v:b,os[0]);
  $('#mko').innerHTML=`<tr><th>משרדים</th><th>נמכר</th><th>עלות מכירה</th><th>תרומה</th></tr>`+os.map(v=>`<tr class="${v===bo?'best':''}${v.n===+x.n?' cur':''}"><td>${v.n?'מרכזי + '+v.n:'סוכנים'}</td><td>${nu(v.u)}</td><td>${R$(v.sell)}</td><td>${R$(v.con)}</td></tr>`).join('')}
 
 // ---------- R&D and market research ----------
@@ -721,12 +752,12 @@ function rdForm(){const q=QO(),row=(k,lab,step)=>`<tr><td>${lab}</td>${q.map(t=>
 function miPar(){const el=$('#mipar');if(el)el.innerHTML=[inp('G.obs.X.US',"התיישנות צ'יפים בארה\"ב (% לרבעון)",{step:.5}),inp('G.obs.Y.BR','התיישנות מחשבים בברזיל (% לרבעון)',{step:.5}),inp('G.miMax.X.US',"חיסכון מקסימלי, צ'יפים בארה\"ב (%)"),inp('G.miMax.Y.BR','חיסכון מקסימלי, מחשבים בברזיל (%)'),inp('G.miK.X',"כמה צריך לשני שלישים מההשפעה, צ'יפים (K SF)",{step:10}),inp('G.miK.Y','כמה צריך לשני שלישים מההשפעה, מחשבים (K SF)',{step:10}),inp('G.miKeep','כמה מההשפעה נשאר לרבעון הבא (%)',{step:5})].join('')}
 function rdOut(){if(!res||!$('#rdtips'))return;const A=S.A,G=S.G,q=QO(),last=res.rows[res.Q-1];
  const fit=t=>{const g=at(A.gX,t),ok=CONV[g].map((v,y)=>v?`Y${y}${v>1?'×'+v:''}`:'').filter(Boolean);return ok.join(' ')};
- const mr0=$('#mirow');if(mr0)mr0.innerHTML=`<td>עלות משתנה לצ'יפ בארה"ב</td>${res.rows.map(r=>`<td style="font-size:13px">${r.on.X.US?u$(A.varX.US*r.mult.X.US*(1+G.gcX*r.gX/100))+`<span class="dif">${r.red.X.US?'−'+r.red.X.US.toFixed(1)+'% משיפור':'בלי שיפור'}</span>`:'–'}</td>`).join('')}`;
+ const mr0=$('#mirow');if(mr0)mr0.innerHTML=`<td>עלות משתנה לצ'יפ בארה"ב</td>${res.rows.map(r=>`<td style="font-size:13px">${r.on.X.US?u$(vXat(A,'US',r.t)*r.mult.X.US*(1+G.gcX*r.gX/100))+`<span class="dif">${r.red.X.US?'−'+r.red.X.US.toFixed(1)+'% משיפור':'בלי שיפור'}</span>`:'–'}</td>`).join('')}`;
  const fr=$('#rdfit');if(fr)fr.innerHTML=`<td>הצ'יפ מתאים למחשבים</td>${q.map(t=>`<td style="white-space:normal;min-width:90px;font-size:13px">${fit(t)}</td>`).join('')}`;
  const u=last.pcSold.BR||7650,pY0=mktY(G,{gY:[0]},'BR',2),pY1=Math.round(G.base.Y.BR*(1+G.gpY.BR/100)/G.step.Y.BR)*G.step.Y.BR,yGain=(pY1-pY0-A.varY.BR*G.gcY/100)*u*G.fx.BR/1000;
  const tX=A.rdX.reduce((s,v)=>s+(+v||0),0),tY=A.rdY.reduce((s,v)=>s+(+v||0),0);
  const tips=[["הרוב לצ'יפים",`הצ'יפ הוא מה שמוכרים ל־4 חברות, והדרג שלו קובע אם הוא מתאים למחשבים שלהן. לפי טבלת ההמרה, צ'יפ X${at(A.gX,res.Q)} מתאים ל־${fit(res.Q)} (×2 = שני צ'יפים למחשב). אם הלקוח מעלה דרג מחשב והצ'יפ שלנו לא מתאים, הוא קונה ממישהו אחר.`],
-  ['מחשבים: המינימום',`בברזיל כל דרג מחשב מעלה את המחיר רק ב־${G.gpY.BR}% (בערך R$${pY1-pY0}). על ${u.toLocaleString('en-US')} מחשבים זה כ־${k$(yGain)} לרבעון אחרי עליית העלות. אין לנו מתחרים שם, אז מספיק להישאר ב־${G.rdMinY}K SF, המינימום שנותן סיכוי לפטנט.`],
+  ['מחשבים: המינימום',`בברזיל כל דרג מחשב מעלה את המחיר בכ־${G.gpY.BR}% (בערך R$${pY1-pY0}). על ${u.toLocaleString('en-US')} מחשבים זה כ־${k$(yGain)} לרבעון אחרי עליית העלות. המתחרים כבר מוכרים שם Y1 עד Y3.`],
   ['כמה בסך הכל',`בתוכנית: ${k$(tX)} לצ'יפים ו־${k$(tY)} למחשבים על פני המשחק (${Math.round(tX/(tX+tY||1)*100)}% לצ'יפים). מתחת ל־${G.rdMinX}K לצ'יפים או ${G.rdMinY}K למחשבים ברבעון אין סיכוי לפטנט, אז לא שמים סכום קטן מזה.`],
   ['שיפור שיטות',`מפעל מתיישן והעלות המשתנה עולה כל רבעון (בהנחה: ${G.obs.X.US}% לרבעון לצ'יפים בארה"ב). שיפור שיטות מאט את זה, והכי חזק בארה"ב ובצ'יפים. ההשפעה דועכת, אז משקיעים כל רבעון. בתוכנית: ${k$(A.mi.X.reduce((s,v)=>s+(+v||0),0))} לצ'יפים. בברזיל ההשפעה הכי חלשה, אז למחשבים 0. המספרים הם הערכה: לכייל לפי העלות ליחידה בדוח הייצור.`],
   ['מתי להעלות',`לפני רבעון שבו הלקוחות עוברים דרג (מחקר 30 מראה את זה), ולפני חידוש חוזים. אם לא הגענו לדרג בזמן, אפשר לקנות רישיון מחברה אחרת (H5) כגיבוי.`]];
@@ -816,7 +847,7 @@ function hedgeHTML(){const cost=HEDGE.pos.reduce((a,p)=>a+p.cost,0),sc=[0.80,0.8
  return `<div class="frm"><h4><span>גידור דולר · רבעון ${HEDGE.q}</span><em>CFO</em></h4><p class="why">${HEDGE.note} החשיפה העיקרית היא ההון של ארה"ב (בערך $6.1M). ההכנסות מחברות 4 ו־5 מתומחרות ביורו ולא צריכות גידור.</p>
  <table><tr><td>פוזיציה</td><td><b>סכום</b></td><td><b>מימוש ($/SF)</b></td><td><b>פרמיה (K SF)</b></td></tr>${HEDGE.pos.map(p=>`<tr><td>${p.name}</td><td>$${(p.usd/1000).toFixed(0)}M</td><td>${p.strike.toFixed(2)}</td><td>${p.cost}</td></tr>`).join('')}<tr><td><b>סה"כ</b></td><td></td><td></td><td><b>${cost.toFixed(1)}</b></td></tr></table>
  <div class="scroll"><table class="pq" style="margin-top:8px"><tr><td>שער $/SF</td>${sc.map(x=>`<th>${x.toFixed(2)}</th>`).join('')}</tr><tr><td>תשלום מהגידור</td>${sc.map(x=>`<td>${f(hedgePay(x))}</td>`).join('')}</tr><tr><td>נטו אחרי פרמיה</td>${sc.map(x=>`<td>${f(hedgePay(x)-cost)}</td>`).join('')}</tr></table></div>
- <p class="snote">אלפי SF. לפי ההערכה של הצוות, אם יהיה זעזוע הוא יהיה ירידה של 15%–20%, ואז הגידור מחזיר נטו ${f(hedgePay(0.85)-cost)} עד ${f(hedgePay(0.80)-cost)}. אם השער לא זז, ההפסד הוא הפרמיה.</p></div>`}
+ <p class="snote">אלפי SF. לפי ההערכה של הצוות, אם יהיה זעזוע הוא יהיה ירידה של 15%–20%, ואז הגידור מחזיר נטו ${f(hedgePay(0.85)-cost)} עד ${f(hedgePay(0.80)-cost)}. אם השער לא זז, ההפסד הוא הפרמיה.</p><p style="margin:8px 0 0"><b>מה קרה בפועל:</b> הדולר ירד ל־0.80 ברבעון 6, הגידור שילם 1,000 ונשארו 680 נטו. ברבעון 7 הדולר ירד ל־0.76 והריאל ב־20%, ולא היה גידור.</p></div>`}
 const L2=(...xs)=>xs.map(([k,v])=>`<div>${k}: <b>${v}</b></div>`).join('');
 const FINAL={6:{when:'סוכם בצוות 12.12',groups:[
  ['מחירים ושיווק',[
@@ -848,8 +879,50 @@ const FINAL={6:{when:'סוכם בצוות 12.12',groups:[
   ['מחקרי שוק','H1',L2(['מספרים','2, 30, 42'],['עלות','89 אלף SF'])]]],
  ['גידור',[...HEDGE.pos.map(p=>[p.name,'מרצים',L2(['סכום',`$${(p.usd/1000).toFixed(0)}M`],['מימוש',p.strike.toFixed(2)],['פרמיה',`${p.cost} אלף SF`])]),['נגד עליית הדולר','מרצים','<div><b>בוטל.</b> <s>$2M במימוש 1.10, פרמיה 46.7 אלף SF</s></div>',1]]]
 ]}};
+FINAL[7]={head:'מה הוזן בפועל ברבעון 7, מתוך הדוח. הסכומים באלפים, כמו בטפסים.',groups:[
+  ['מחירים ושיווק',[
+   ["צ'יפים לצרכנים",'A1 · ארה"ב',L2(['מחיר סטנדרט','$65'],['פרסום','20 אלף $'])],
+   ["צ'יפים לצרכנים",'A1 · אירופה',L2(['מחיר סטנדרט','€44'],['פרסום','15 אלף €'])],
+   ['מחשבים','A1 · ברזיל',L2(['מחיר סטנדרט (Y0)','R$620'],['מחיר דלוקס (Y2)','R$900'],['פרסום','750 אלף ריאל'])]]],
+  ['ייצור',[
+   ["צ'יפים",'A2 · ארה"ב',L2(['מפעל 1, X2','50 אלף'],['מפעלים 2 ו־3, X3','50 + 50 אלף'],['שיפור שיטות','40 אלף $'])],
+   ["צ'יפים",'A2 · אירופה',L2(['מפעל 1, X1','30 אלף'],['שיפור שיטות','10 אלף €'])],
+   ['מחשבים','A2 · ברזיל',L2(['שני המפעלים, Y1','9 + 9 אלף'],['שיפור שיטות','20 אלף ריאל'])]]],
+  ['מכירות והעברות (H6)',[
+   ['חברה 4, לארה"ב','H6',L2(['80 אלף X3','$48.75, אוויר, 50/50/0'])],
+   ['חברה 4, לאירופה','H6',L2(['20 אלף X3','€26, אוויר, 50/50/0'],['14 אלף X2','€23, אוויר, 50/50/0'])],
+   ['חברה 5, לאירופה','H6',L2(['36 אלף X2','€28, אוויר, 50/50/0'])],
+   ['מאירופה לברזיל','H6 תוך-חברתי',L2(['18 אלף X1 באוויר','R$50, מזומן'],['18 אלף X1 בים','R$48, מזומן'])],
+   ['מאירופה לארה"ב','H6 תוך-חברתי',L2(['10 אלף X1 באוויר','$24.70, מזומן'])]]],
+  ['כסף',[
+   ['ארה"ב','A3',L2(['הלוואה (B)','700 אלף $'],['למשרד הראשי (T)','1,000 אלף €, עם המרה'])],
+   ['אירופה','A3',L2(['הלוואה (B)','120 אלף €'])],
+   ['ברזיל','A3',L2(['הלוואה (B)','2,000 אלף ריאל'],['למשרד הראשי (R)','2,000 אלף ריאל, עם המרה'])],
+   ['תשלום שירות','W1',L2(['מארה"ב למשרד הראשי','625 אלף $'])],
+   ['המרות','W3',L2(['משרד ראשי: מוכרים דולר','703 אלף'],['ארה"ב: מוכרים אירו','660 אלף'],['ברזיל: קונים דולר','491 אלף'])]]],
+  ['משרד ראשי',[['מו"פ ומחקרים','H1',L2(["צ'יפים",'200 אלף SF'],['מחשבים','250 אלף SF'],['מחקרים','30, 77, 41'])]]]]};
+FINAL[8]={head:'<b>הצעה, עוד לא סוכמה בצוות.</b> מבוססת על התוצאות של רבעון 7. בצהוב: מה ששונה מרבעון 7. הסכומים באלפים, כמו בטפסים.',groups:[
+  ['מחירים ושיווק',[
+   ['מחשבים','A1 · ברזיל',L2(['מחיר סטנדרט (642 Y0 שנשארו)','R$620'],['מחיר <b>דלוקס</b> (18,000 Y1)','R$780'],['פרסום מחשבים (PC)','750 אלף ריאל'],['משרדים','9, בלי שינוי']),1],
+   ["צ'יפים לצרכנים",'A1 · ארה"ב',L2(['מחיר סטנדרט (דרג 1)','$65'],['פרסום','20 אלף $'])],
+   ["צ'יפים לצרכנים",'A1 · אירופה',L2(['מחיר סטנדרט (X1)','€44'],['פרסום','15 אלף €'])]]],
+  ['ייצור',[
+   ["צ'יפים",'A2 · ארה"ב',L2(['שלושת המפעלים, X3','50 + 50 + 50 אלף'],['למה לא X2','הוא שוב יירד לדרג 1, כי נשאר שם X1. X3 עולה רק $0.27 יותר'],['שיפור שיטות','40 אלף $']),1],
+   ["צ'יפים",'A2 · אירופה',L2(['מפעל 1, X1','30 אלף'],['שיפור שיטות','10 אלף €'])],
+   ['מחשבים','A2 · ברזיל',L2(['שני המפעלים, Y1','9 + 9 אלף'],["הצ'יפים",'18,000 X1 כבר בברזיל'],['שיפור שיטות','20 אלף ריאל'])]]],
+  ['מכירות והעברות (H6)',[
+   ['חברה 4','H6',L2(['80 אלף X3 לארה"ב','$51.32 (€26 בשער הנוכחי)'],['20 אלף X3 לאירופה','€26'],['החלוקה והדרג','לאשר עם תם']),1],
+   ['חברה 5, לאירופה','H6',L2(['36 אלף','€28'],['קודם','נספח חתום לרבעון 8. החוזה נגמר ברבעון 7'],['דרג','X1, רק אם ברק מסכים. לא לרשום X2']),1],
+   ['מאירופה לברזיל','H6 תוך-חברתי',L2(['18 אלף X1 בים, לייצור של רבעון 9','R$48, מזומן'])]]],
+  ['כסף',[
+   ['ארה"ב','A3',L2(['הלוואה','לא מחדשים'],['למשרד הראשי, <b>R ולא T</b>','1,500 אלף $, עם המרה']),1],
+   ['אירופה','A3',L2(['הלוואה (B)','120 אלף €, חידוש'])],
+   ['ברזיל','A3',L2(['הלוואה','לא מחדשים'],['למשרד הראשי (R)','3,000 אלף ריאל, עם המרה. גם מקטין חשיפה לריאל']),1],
+   ['תשלום שירות','W1',L2(['מארה"ב למשרד הראשי','427 אלף $ (התקרה החדשה)'],['חיסכון במס','כ־162 אלף SF']),1]]],
+  ['משרד ראשי',[['מו"פ ומחקרים','H1',L2(["צ'יפים",'200 אלף SF'],['מחשבים','250 אלף SF'],['מחקרים','אם זה הרבעון האחרון, אין מה לעשות עם התוצאות. אפשר לוותר'])]]]]};
 function finalHTML(t){const F0=FINAL[t];if(!F0)return '';let h='';F0.groups.forEach(([g,rows])=>{h+=`<tr class="sec"><td colspan="2">${g}</td></tr>`+rows.map(([w,f,v,c])=>{const k=c?' class="chg"':'';return `<tr><td${k} style="white-space:normal;width:34%">${w}<div style="color:var(--mut);font-size:13px">${f}</div></td><td${k} style="white-space:normal;font-size:14px">${v}</td></tr>`}).join('')});
- return `<p class="chgnote">ההחלטות הסופיות (${F0.when}). את זה מזינים. הסכומים באלפים, כמו בטפסים.</p><p class="chg" style="padding:6px 8px;border-radius:6px;margin:6px 0">מסומן בצהוב: מה השתנה מאז ההודעה לצוות (14.12): חידוש ההלוואה של 2M ריאל בברזיל, וביטול הגידור נגד עליית הדולר.</p><table class="dec fin" style="table-layout:fixed;width:100%">${h}</table>${t===HEDGE.q?hedgeHTML():''}`}
+ if(F0.head)return `<p class="chgnote">${F0.head}</p><table class="dec fin" style="table-layout:fixed;width:100%">${h}</table>`;
+ return `<p class="chgnote">ההחלטות הסופיות (${F0.when}). בדוח של רבעון 6 המחירים בברזיל נקלטו בטעות תחת צ\'יפים, והצ\'יפים לברזיל יצאו מארה"ב ולא מאירופה. הסכומים באלפים, כמו בטפסים.</p><p class="chg" style="padding:6px 8px;border-radius:6px;margin:6px 0">מסומן בצהוב: מה השתנה מאז ההודעה לצוות (14.12): חידוש ההלוואה של 2M ריאל בברזיל, וביטול הגידור נגד עליית הדולר.</p><table class="dec fin" style="table-layout:fixed;width:100%">${h}</table>${t===HEDGE.q?hedgeHTML():''}`}
 try{const he=document.getElementById('hedge');if(he)he.innerHTML=hedgeHTML()}catch(e){}
 function openSheet(t){sheetQ=Math.max(1,Math.min(res.Q,t||sheetQ));$('#sheetT').textContent=`מה מזינים ברבעון ${sheetQ}`;
  $('#sq').innerHTML=res.rows.map(r=>`<button type="button" data-sq="${r.t}" aria-pressed="${r.t===sheetQ}">${r.t}</button>`).join('');
@@ -861,122 +934,131 @@ function trkForm(){const N=+S.A.now,q=QO(),a=t=>S.A.act[t]||{},v=(t,f)=>a(t)[f]?
  $('#actt').innerHTML=`<tr><th>רבעון</th><th>מזומן בסוף (K SF)</th><th>רווח נקי (K SF)</th><th>צ'יפים לחברות</th><th>מחשבים בברזיל</th><th>מה קרה</th></tr>`+q.filter(t=>t<=N).map(t=>`<tr${t===N?' class="now"':''}><td>${t}${t===N?' · עכשיו':''}</td>
   <td>${inpA(t,'cash',50)}<span class="dif" id="d-cash-${t}"></span></td><td>${inpA(t,'net',50)}<span class="dif" id="d-net-${t}"></span></td><td>${inpA(t,'chips',500)}<span class="dif" id="d-chips-${t}"></span></td><td>${inpA(t,'pcs',100)}<span class="dif" id="d-pcs-${t}"></span></td>
   <td><input type="text" class="note" data-act="${t}" data-f="note" value="${esc(a(t).note||'')}" placeholder="עסקאות, הפתעות, מה למדנו"></td></tr>`).join('');
- $('#fxt').innerHTML=`<tr><th>רבעון</th>${q.map(t=>`<th${t===N?' class="now"':''}>${t}<span class="dif">${t<N?'בפועל':t===N?'עכשיו':'תחזית'}</span></th>`).join('')}</tr>`+[['EU','€1 ='],['BR','R$1 =']].map(([k,l])=>`<tr><td>${l} SF</td>${q.map(t=>`<td${t===N?' class="now"':''}><input type="number" step="0.01" data-k="A.fxq.${k}.${t-1}" value="${S.A.fxq[k][t-1]}"></td>`).join('')}</tr>`).join('')}
+ $('#fxt').innerHTML=`<tr><th>רבעון</th>${q.map(t=>`<th${t===N?' class="now"':''}>${t}<span class="dif">${t<N?'בפועל':t===N?'עכשיו':'תחזית'}</span></th>`).join('')}</tr>`+[['US','$1 ='],['EU','€1 ='],['BR','R$1 =']].map(([k,l])=>`<tr><td>${l} SF</td>${q.map(t=>`<td${t===N?' class="now"':''}><input type="number" step="0.01" data-k="A.fxq.${k}.${t-1}" value="${S.A.fxq[k][t-1]}"></td>`).join('')}</tr>`).join('')}
 function trkOut(){if(!res||!$('#actt'))return;res.rows.forEach(r=>{const a=r.act||{},set=(f,plan,fmt)=>{const el=$(`#d-${f}-${r.t}`);if(el)el.innerHTML='תוכנית '+fmt(plan)+(a[f]!==undefined&&a[f]!==''?' · פער '+fmt(+a[f]-plan,1):'')};
-  set('cash',r.planCash,(v,sg)=>`<span class="n">${sg&&v>0?'+':''}${v<0?'−':''}${Math.abs(Math.round(v)).toLocaleString('en-US')}</span>`);set('net',r.planNet,(v,sg)=>`<span class="n">${sg&&v>0?'+':''}${v<0?'−':''}${Math.abs(Math.round(v)).toLocaleString('en-US')}</span>`);set('chips',r.b2bU,(v,sg)=>`<span class="n">${sg&&v>0?'+':''}${v<0?'−':''}${Math.abs(Math.round(v)).toLocaleString('en-US')}</span>`);set('pcs',r.pcSold.BR,(v,sg)=>`<span class="n">${sg&&v>0?'+':''}${v<0?'−':''}${Math.abs(Math.round(v)).toLocaleString('en-US')}</span>`)});
- const A0=JSON.parse(JSON.stringify(S.A));A0.fxq={EU:Array(S.G.quarters).fill(S.G.fx.EU),BR:Array(S.G.quarters).fill(S.G.fx.BR)};const r0=run(JSON.parse(JSON.stringify(S.G)),A0);
+  set('cash',r.planCash,(v,sg)=>`<span class="n">${sg&&v>0?'+':''}${v<0?'−':''}${Math.abs(Math.round(v)).toLocaleString('en-US')}</span>`);set('net',r.planNet,(v,sg)=>`<span class="n">${sg&&v>0?'+':''}${v<0?'−':''}${Math.abs(Math.round(v)).toLocaleString('en-US')}</span>`);set('chips',a.plan&&a.plan.chips!==undefined?a.plan.chips:r.b2bU,(v,sg)=>`<span class="n">${sg&&v>0?'+':''}${v<0?'−':''}${Math.abs(Math.round(v)).toLocaleString('en-US')}</span>`);set('pcs',a.plan&&a.plan.pcs!==undefined?a.plan.pcs:r.pcSold.BR,(v,sg)=>`<span class="n">${sg&&v>0?'+':''}${v<0?'−':''}${Math.abs(Math.round(v)).toLocaleString('en-US')}</span>`)});
+ const A0=JSON.parse(JSON.stringify(S.A));A0.fxq={US:Array(S.G.quarters).fill(1),EU:Array(S.G.quarters).fill(S.G.fx.EU),BR:Array(S.G.quarters).fill(S.G.fx.BR)};const r0=run(JSON.parse(JSON.stringify(S.G)),A0);
  const c1=res.rows.reduce((s,r)=>s+r.net,0),c0=r0.rows.reduce((s,r)=>s+r.net,0),d=c1-c0;
  const fq=S.A.fxq,brD=fq.BR.some(v=>+v<S.G.fx.BR),brU=fq.BR.some(v=>+v>S.G.fx.BR),euU=fq.EU.some(v=>+v>S.G.fx.EU),euD=fq.EU.some(v=>+v<S.G.fx.EU);
  $('#fximp').innerHTML=Math.abs(d)<1?'השערים כמו בחוקי המשחק לאורך כל הדרך.':[`השפעת השערים על הרווח המצטבר: <b>${d>0?'+':''}${k$(d)}</b> לעומת שערים קבועים.`,brD?'ריאל חלש מוריד את מה שמחשב בברזיל שווה ב־SF. אפשר לפצות במחיר בריאל.':'',brU?'ריאל חזק מעלה את מה שמחשב בברזיל שווה ב־SF.':'',euU?'יורו חזק מייקר לקונים באירופה לייצר צ\'יפים בעצמם, וזה מחזק אותנו במשא ומתן.':'',euD?'יורו חלש מוזיל לקונים באירופה לבנות מפעל צ\'יפים: לבדוק את המחיר המוביל במחירון.':''].filter(Boolean).join(' ')}
 
 // ---------- actual results (MIS reports Q1-Q4) ----------
 const RES={
- q:[1,2,3,4,5],
- plan:{net:[-116,-438,168,1188,1693],cash:[6884,5179,4711,-857,-2253]},
- act:{net:[-161.2,-441.9,237.3,918.9,-731.7],cash:[6839.5,5101.3,4673.5,-1424.8,-4030.9]},
+ q:[1,2,3,4,5,6,7],
+ plan:{net:[-116,-438,168,1188,1693,3558,2943],cash:[6884,5179,4711,-857,-2253,-3070,-727]},
+ act:{net:[-161.2,-441.9,237.3,918.9,-731.7,3239.9,3186.3],cash:[6839.5,5101.3,4673.5,-1424.8,-4030.9,-2237.5,83.4]},
  pl:[
   ['sec','מכירות'],
-  ['מכירת צ\'יפים לחברה 5',[0,0,1301.3,1173.8,1350.0],'רבעון 3: 34,700 צ\'יפים. רבעון 4: 31,300 באוויר. רבעון 5: 36,000 באוויר. €25 לצ\'יפ'],
-  ['עלות הצ\'יפים שנמכרו',[0,0,-283.3,-265.6,-388.6],'$8.16, $8.48 ואז $10.79 לצ\'יפ'],
-  ['מכירת מחשבים בברזיל',[0,0,0,3200.0,2657.6],'רבעון 4: 8,000 מחשבים ב־R$800. רבעון 5: 6,644 ב־R$800'],
-  ['עלות המחשבים שנמכרו',[0,0,0,-850.8,-674.5],'R$213 ואז R$203 למחשב, כולל הצ\'יפ'],
-  ['רווח רישומי על צ\'יפים לברזיל',[0,0,39.9,64.7,53.1],'מכירה לעצמנו: ארה"ב "מרוויחה" וברזיל משלמת יותר. בסה"כ מתקזז כשהמחשבים נמכרים'],
-  ['hi','רווח גולמי',[0,0,1057.8,3322.1,2997.6]],
+  ['מכירת צ\'יפים לחברות (4 ו־5)',[0,0,1301.3,1173.8,1350.0,4410.0,5739.0],'רבעון 3: 34,700 צ\'יפים. רבעון 4: 31,300 באוויר. רבעון 5: 36,000 באוויר. €25 לצ\'יפ. רבעון 6: 136,000. רבעון 7: 150,000'],
+  ['מכירת צ\'יפים לצרכנים',[0,0,0,0,0,289.1,721.6],'רבעון 6: 350 בארה"ב ו־3,843 באירופה. רבעון 7: 5,100 ו־7,116'],
+['עלות הצ\'יפים שנמכרו',[0,0,-283.3,-265.6,-388.6,-1715.4,-2122.4],'$8.16, $8.48 ואז $10.79 לצ\'יפ'],
+  ['מכירת מחשבים בברזיל',[0,0,0,3200.0,2657.6,6820.0,6489.1],'רבעון 4: 8,000 מחשבים ב־R$800. רבעון 5: 6,644 ב־R$800. רבעון 6: 22,000 ב־R$620 (למנחה). רבעון 7: 24,714 ב־R$620 ו־1,000 Y2 ב־R$900'],
+  ['עלות המחשבים שנמכרו',[0,0,0,-850.8,-674.5,-2256.0,-2204.9],'R$213 ואז R$203 למחשב, כולל הצ\'יפ'],
+  ['רווח רישומי על צ\'יפים לברזיל',[0,0,39.9,64.7,53.1,30.9,161.5],'מכירה לעצמנו: ארה"ב "מרוויחה" וברזיל משלמת יותר. בסה"כ מתקזז כשהמחשבים נמכרים'],
+  ['hi','רווח גולמי',[0,0,1057.8,3322.1,2997.6,7578.5,8783.9]],
   ['sec','הוצאות תפעול'],
-  ['שילוח',[0,0,-141.3,-150.5,-151.4],'חברה 5 וברזיל, אוויר וים'],
-  ['משרדי מכירות בברזיל',[0,0,-10.0,-283.3,-236.3],'רבעון 4: משרד מרכזי, 2 אזוריים ופתיחה של עוד 2 (R$567K). רבעון 5: מרכזי + 4 ופתיחה של עוד 4 (R$473K)'],
-  ['פרסום בברזיל',[0,0,0,-75.0,-150.0],'R$150K ואז R$300K'],
-  ['החזקת מלאי',[0,0,0,0,-141.4],'רבעון 5: R$283K על המחשבים שלא נמכרו בברזיל'],
-  ['שיפור שיטות',[0,-20,-20,-20,-20.5]],
-  ['פחת ועלויות קבועות',[0,-240,-300,-394,-934.0],'רבעון 5: 3 מפעלי צ\'יפים בארה"ב ($600K), מפעל צ\'יפים באירופה (€120K), 2 מפעלי מחשבים בברזיל (R$308K)'],
-  ['hi','רווח תפעולי',[0,-260,586.6,2399.2,1364.0]],
+  ['שילוח',[0,0,-141.3,-150.5,-151.4,-1229.3,-435.7],'רבעון 6: 920 מזה הם R$1.84M שילוח אווירי על 22,000 המחשבים של עסקת התיקון'],
+  ['משרדי מכירות בברזיל',[0,0,-10.0,-283.3,-236.3,-213.2,-475.6],'רבעון 4: משרד מרכזי, 2 אזוריים ופתיחה של עוד 2 (R$567K). רבעון 5: מרכזי + 4 ופתיחה של עוד 4 (R$473K)'],
+  ['פרסום בברזיל',[0,0,0,-75.0,-150.0,-413.5,-337.7],'R$150K ואז R$300K'],
+  ['החזקת מלאי',[0,0,0,0,-141.4,-155.0,-14.8],'רבעון 5: R$283K על המחשבים שלא נמכרו בברזיל'],
+  ['שיפור שיטות',[0,-20,-20,-20,-20.5,-49.0,-53.4]],
+  ['פחת ועלויות קבועות',[0,-240,-300,-394,-934.0,-823.6,-772.3],'רבעון 5: 3 מפעלי צ\'יפים בארה"ב ($600K), מפעל צ\'יפים באירופה (€120K), 2 מפעלי מחשבים בברזיל (R$308K)'],
+  ['hi','רווח תפעולי',[0,-260,586.6,2399.2,1364.0,4694.9,6694.3]],
   ['sec','משרד ראשי ומימון'],
-  ['ריבית מניירות ערך ומזומן',[128.3,118.0,110.2,5.5,0.1],'רבעון 4: בלי ניירות ערך ובלי הפיקדון בברזיל'],
-  ['מו"פ',[-220,-220,-220,-400,-650],'צ\'יפים 150, ברבעון 5 350. מחשבים 70, ברבעון 4 250, ברבעון 5 300'],
-  ['מכרז מו"פ X2',[0,0,0,0,-600],'רבעון 5: שולם ב־W1 למנחה. מאפשר X2 כבר ברבעון 5'],
-  ['מחקרי שוק',[-30,-35,-8,-144,-39],'רבעון 4: מחקרים 2, 81 ו־41. רבעון 5: 3, 19 ו־41'],
-  ['ריבית על הלוואות ואשראי',[-30,-31.4,-34.8,-211.1,-445.4],'רבעון 5: אשראי ספקים כ־330 (משרד ראשי 246, ברזיל ~79, ארה"ב ~8), הלוואה 30, הלוואות באזורים כ־80'],
-  ['עמלות המרה',[-8.8,-6.0,-4.7,-31.1,-13.2]],
-  ['hi','רווח לפני מס',[-160.5,-434.3,429.3,1618.5,-383.6]],
-  ['מס',[-0.7,-7.5,-192.0,-699.6,-348.2],'רבעון 5: רק ברזיל, 30% (R$696K). ארה"ב בהפסד אחרי W1 של $570K'],
-  ['hi','רווח נקי',[-161.2,-441.9,237.3,918.9,-731.7]]
+  ['ריבית מניירות ערך ומזומן',[128.3,118.0,110.2,5.5,0.1,15.7,13.7],'רבעון 4: בלי ניירות ערך ובלי הפיקדון בברזיל'],
+  ['מו"פ',[-220,-220,-220,-400,-650,-350,-450],'צ\'יפים 150, ברבעון 5 350. מחשבים 70, ברבעון 4 250, ברבעון 5 300'],
+  ['מכרז מו"פ X2',[0,0,0,0,-600,0,0],'רבעון 5: שולם ב־W1 למנחה. מאפשר X2 כבר ברבעון 5'],
+  ['מחקרי שוק',[-30,-35,-8,-144,-39,-89,-31],'רבעון 4: מחקרים 2, 81 ו־41. רבעון 5: 3, 19 ו־41'],
+  ['ריבית על הלוואות ואשראי',[-30,-31.4,-34.8,-211.1,-445.4,-361.9,-167.3],'רבעון 5: אשראי ספקים כ־330 (משרד ראשי 246, ברזיל ~79, ארה"ב ~8), הלוואה 30, הלוואות באזורים כ־80'],
+  ['עמלות המרה',[-8.8,-6.0,-4.7,-31.1,-13.2,-12.7,-38.7]],
+  ['גידור ופיצוי מחברה 1',[0,0,0,0,0,740,0],'רבעון 6: גידור של $5M בשער 1.00 שילם 1,000, פחות פרמיה של 320. ועוד $75K מחברה 1'],
+  ['רווח או הפסד ממומש ממטבע',[0,0,0,0,0,135.1,-481.2],'רבעון 7: 474 מזה הוא הפסד ישן של הדולר, שנרשם כשהעברנו €1M מארה"ב למשרד הראשי. בהון הוא כבר היה'],
+  ['hi','רווח לפני מס',[-160.5,-434.3,429.3,1618.5,-383.6,4772.0,5539.8]],
+  ['מס',[-0.7,-7.5,-192.0,-699.6,-348.2,-1532.1,-2353.6],'רבעון 5: רק ברזיל, 30% (R$696K). ארה"ב בהפסד אחרי W1 של $570K'],
+  ['hi','רווח נקי',[-161.2,-441.9,237.3,918.9,-731.7,3239.9,3186.3]]
  ],
  bs:[
   ['sec','נכסים'],
-  ['מזומן',[589.5,565.2,492.5,338.6,29.4]],
-  ['ניירות ערך',[6250,5050,4700,0,0],'ברבעונים 2–3 כולל הפיקדון בברזיל (R$1M = 500). ברבעון 4 לא הושקע כלום'],
-  ['לקוחות',[0,0,749.5,2826.9,3815.3],'רבעון 5: חברה 5 $675K ברבעון 6, ובברזיל R$4.15M ברבעון 6 ו־R$2.13M ברבעון 7'],
-  ['מלאי',[0,408.2,1348.0,2456.1,5812.6],'רבעון 5: 150,000 צ\'יפי X2 בארה"ב, 30,000 X1 באירופה, 4,350 צ\'יפים ו־29,356 מחשבים בברזיל (3.0M)'],
-  ['מפעלים נטו',[2000,2640,2440,8956,8252],'רבעון 4: 3 מפעלי צ\'יפים בארה"ב, מפעל צ\'יפים באירופה, 2 מפעלי מחשבים בברזיל'],
-  ['hi','סה"כ נכסים',[8839.5,8663.4,9730.0,14577.6,17909.3]],
+  ['מזומן',[589.5,565.2,492.5,338.6,29.4,706.1,557.4]],
+  ['ניירות ערך',[6250,5050,4700,0,0,0,0],'ברבעונים 2–3 כולל הפיקדון בברזיל (R$1M = 500). ברבעון 4 לא הושקע כלום'],
+  ['לקוחות',[0,0,749.5,2826.9,3815.3,7604.7,9515.9],'רבעון 5: חברה 5 $675K ברבעון 6, ובברזיל R$4.15M ברבעון 6 ו־R$2.13M ברבעון 7'],
+  ['מלאי',[0,408.2,1348.0,2456.1,5812.6,5730.2,4794.6],'רבעון 5: 150,000 צ\'יפי X2 בארה"ב, 30,000 X1 באירופה, 4,350 צ\'יפים ו־29,356 מחשבים בברזיל (3.0M)'],
+  ['מפעלים נטו',[2000,2640,2440,8956,8252,6636.0,5540.0],'רבעון 4: 3 מפעלי צ\'יפים בארה"ב, מפעל צ\'יפים באירופה, 2 מפעלי מחשבים בברזיל'],
+  ['hi','סה"כ נכסים',[8839.5,8663.4,9730.0,14577.6,17909.3,20677.0,20408.0]],
   ['sec','התחייבויות'],
-  ['ספקים ומס לתשלום',[0.7,252.4,1076.7,2461.1,3731.1],'רבעון 5: כולל מס של 348 (ברזיל) שמשולם ברבעון 6'],
-  ['אשראי ספקים (חריגה במזומן)',[0,13.9,19.0,1763.4,4060.3],'רבעון 5: משרד ראשי 3,262, ברזיל R$1.22M, ארה"ב $190K. כ־7.5% לרבעון'],
-  ['הלוואות קצרות באזורים',[0,0,0,800,1296.6],'רבעון 5: $297K בארה"ב ב־4%, R$2M בברזיל ב־6%'],
-  ['הלוואה',[1000,1000,1000,1000,1000],'3% לרבעון, הקרן חוזרת ברבעון 9'],
-  ['hi','הון עצמי',[7838.8,7397.0,7634.2,8553.1,7821.4]]
+  ['ספקים ומס לתשלום',[0.7,252.4,1076.7,2461.1,3731.1,5160.5,5472.0],'רבעון 5: כולל מס של 348 (ברזיל) שמשולם ברבעון 6'],
+  ['אשראי ספקים (חריגה במזומן)',[0,13.9,19.0,1763.4,4060.3,2943.6,474.0],'רבעון 5: משרד ראשי 3,262, ברזיל R$1.22M, ארה"ב $190K. כ־7.5% לרבעון'],
+  ['הלוואות קצרות באזורים',[0,0,0,800,1296.6,1740.0,1508.1],'רבעון 5: $297K בארה"ב ב־4%, R$2M בברזיל ב־6%'],
+  ['הלוואה',[1000,1000,1000,1000,1000,1000,1000],'3% לרבעון, הקרן חוזרת ברבעון 9'],
+  ['hi','הון עצמי',[7838.8,7397.0,7634.2,8553.1,7821.4,9833.0,11953.8]]
  ],
  ops:[
   ['sec','צ\'יפים (ארה"ב)'],
-  ['ייצור',['–','50,000 X0','50,000 X1','50,000 X1','150,000 X2 בארה"ב, 30,000 X1 באירופה']],
-  ['עלות ייצור לצ\'יפ',['–','$8.16','$8.48','$10.79','$15.17 (מפעל 1 $17.16, החדשים $14.18). אירופה €10.45']],
-  ['נמכרו לחברה 5',['–','–','34,700 (30,000 אוויר + 4,700 ים)','31,300 (אוויר)','36,000 X1 (אוויר)']],
-  ['נשלחו לברזיל',['–','–','15,300 (7,650 אוויר + 7,650 ים)','18,700 (10,350 אוויר + 8,350 ים)','14,000 X1 (9,650 אוויר + 4,350 ים)']],
-  ['מלאי בסוף',['–','50,000 X0','50,000 X1','50,000 X1','150,000 X2 בארה"ב, 30,000 X1 באירופה']],
-  ['מפעלים',['1','1','1','3 (2 מייצרים מרבעון 5) + 1 באירופה','3 בארה"ב + 1 באירופה, כולם מייצרים']],
+  ['ייצור',['–','50,000 X0','50,000 X1','50,000 X1','150,000 X2 בארה"ב, 30,000 X1 באירופה',"150,000 בארה\"ב (50 X2, 100 X3), 30,000 X1 באירופה","150,000 בארה\"ב (50 X2, 100 X3), 30,000 X1 באירופה"]],
+  ['עלות ייצור לצ\'יפ',['–','$8.16','$8.48','$10.79','$15.17 (מפעל 1 $17.16, החדשים $14.18). אירופה €10.45',"$16.73 ל־X2, $16.81 ל־X3. אירופה €10.74","$15.56 ל־X2, $15.83 ל־X3. אירופה €10.25"]],
+  ['נמכרו לחברות',['–','–','34,700 (30,000 אוויר + 4,700 ים)','31,300 (אוויר)','36,000 X1 (אוויר)',"136,000 X2 (100,000 לחברה 4, 36,000 לחברה 5)","150,000 (114,000 לחברה 4, 36,000 לחברה 5)"]],
+  ['נשלחו לברזיל',['–','–','15,300 (7,650 אוויר + 7,650 ים)','18,700 (10,350 אוויר + 8,350 ים)','14,000 X1 (9,650 אוויר + 4,350 ים)',"13,650 X2 מארה\"ב (אוויר)","36,000 X1 מאירופה (18,000 אוויר + 18,000 ים)"]],
+  ['מלאי בסוף',['–','50,000 X0','50,000 X1','50,000 X1','150,000 X2 בארה"ב, 30,000 X1 באירופה',"150,000 בארה\"ב, 56,157 באירופה","154,900 בארה\"ב (100,000 X3, 54,900 בדרג 1), 33,041 באירופה, 18,000 בברזיל"]],
+  ['מפעלים',['1','1','1','3 (2 מייצרים מרבעון 5) + 1 באירופה','3 בארה"ב + 1 באירופה, כולם מייצרים',"3 בארה\"ב + 1 באירופה","3 בארה\"ב + 1 באירופה"]],
   ['sec','מחשבים (ברזיל)'],
-  ['ייצור',['–','–','8,000 Y0','18,000 Y0 (2 מפעלים)','18,000 Y0 (2 מפעלים)']],
-  ['עלות למחשב כולל הצ\'יפ',['–','–','R$213 ($106)','R$203 ($102)','R$206 ($103)']],
-  ['נמכרו',['–','–','–','8,000 ב־R$800','6,644 ב־R$800']],
-  ['צ\'יפים בהשלמת חירום',['–','–','350 ב־R$223 לצ\'יפ (R$78K)','–','–']],
-  ['מלאי בסוף',['–','–','8,000 מחשבים, 7,650 צ\'יפים','18,000 מחשבים, 8,350 צ\'יפים','29,356 מחשבים, 4,350 צ\'יפים']],
-  ['משרדי מכירות',['–','–','מרכזי + 2 (פעילים מרבעון 4)','מרכזי + 4 (2 חדשים פעילים מרבעון 5)','מרכזי + 8 (4 חדשים פעילים מרבעון 6)']],
+  ['ייצור',['–','–','8,000 Y0','18,000 Y0 (2 מפעלים)','18,000 Y0 (2 מפעלים)',"18,000 Y0","18,000 Y1"]],
+  ['עלות למחשב כולל הצ\'יפ',['–','–','R$213 ($106)','R$203 ($102)','R$206 ($103)',"R$208 ($130)","R$278 ל־Y1 ($146)"]],
+  ['נמכרו',['–','–','–','8,000 ב־R$800','6,644 ב־R$800',"22,000 ב־R$620 (למנחה)","24,714 Y0 ב־R$620, 1,000 Y2 ב־R$900"]],
+  ['צ\'יפים בהשלמת חירום',['–','–','350 ב־R$223 לצ\'יפ (R$78K)','–','–',"–","–"]],
+  ['מלאי בסוף',['–','–','8,000 מחשבים, 7,650 צ\'יפים','18,000 מחשבים, 8,350 צ\'יפים','29,356 מחשבים, 4,350 צ\'יפים',"25,356 Y0 ו־1,000 Y2","18,000 Y1 ו־642 Y0"]],
+  ['משרדי מכירות',['–','–','מרכזי + 2 (פעילים מרבעון 4)','מרכזי + 4 (2 חדשים פעילים מרבעון 5)','מרכזי + 8 (4 חדשים פעילים מרבעון 6)',"מרכזי + 9 (התשיעי פעיל מרבעון 7)","מרכזי + 9"]],
   ['sec','כסף'],
-  ['ניירות ערך במשרד הראשי (H2)',['6,250','4,550','4,200','0','0']],
-  ['העברות לאזורים',['$2.2M לארה"ב','$50K לארה"ב, R$2.9M לברזיל','$50K לארה"ב, R$300K לברזיל','$3.4M לארה"ב, R$1.22M + $390K לברזיל, €1.01M לאירופה','$550K לארה"ב, €200K לאירופה. ברזיל החזירה R$700K']],
-  ['הלוואות באזורים (A3)',['–','–','–','$375K ארה"ב, R$850K ברזיל','$297K ארה"ב, R$2M ברזיל']],
-  ['תשלום שירותים לראשי (W1)',['–','–','$110K מארה"ב','$230K מארה"ב','$570K מארה"ב, ועוד 600K SF למנחה על המכרז']]
+  ['ניירות ערך במשרד הראשי (H2)',['6,250','4,550','4,200','0','0',"0","0"]],
+  ['העברות לאזורים',['$2.2M לארה"ב','$50K לארה"ב, R$2.9M לברזיל','$50K לארה"ב, R$300K לברזיל','$3.4M לארה"ב, R$1.22M + $390K לברזיל, €1.01M לאירופה','$550K לארה"ב, €200K לאירופה. ברזיל החזירה R$700K',"–","למשרד הראשי: €1M מארה\"ב (T), R$2M מברזיל (R)"]],
+  ['הלוואות באזורים (A3)',['–','–','–','$375K ארה"ב, R$850K ברזיל','$297K ארה"ב, R$2M ברזיל',"$700K ארה\"ב, €120K אירופה, R$2M ברזיל","$700K ארה\"ב, €117K אירופה, R$2M ברזיל"]],
+  ['תשלום שירותים לראשי (W1)',['–','–','$110K מארה"ב','$230K מארה"ב','$570K מארה"ב, ועוד 600K SF למנחה על המכרז',"$625K מארה\"ב","$625K מארה\"ב"]]
  ],
  co:{
-  eq:[[7766,7751,7839,7812,8074,7452,7603,8138],[7234,6987,7397,7459,7797,6443,6976,8278],[6718,6913,7634,5759,7026,5169,6080,8422],[7232,8722,8553,5597,8276,5884,6158,8567],[9272,12150,7821,6139,8911,5634,6141,8715]],
-  net:[[-234,-249,-161,-188,74,-548,-397,138],[-531,-764,-442,-353,-277,-1009,-627,140],[-517,-74,237,-1700,-771,-1274,-896,143],[515,1809,919,-480,828,715,78,145],[2039,3428,-732,542,635,-251,-16,148]],
-  q4:[
-   ['מכירות לצרכנים',[8241,6152,2658,13888,6395,5959,2142,0]],
-   ['מכירות לחברות (צ\'יפים ומחשבים)',[0,5906,1350,0,0,0,0,0]],
-   ['צ\'יפים שנכנסו למחשבים (עלות)',[605,92,238,3784,1350,1738,123,0]],
-   ['פרסום',[425,205,150,480,400,220,150,0]],
-   ['מו"פ',[400,0,650,330,250,500,0,0]],
-   ['מלאי',[2621,2704,5813,11064,5136,6504,3567,0]],
-   ['מזומן וניירות ערך',[1940,1899,29,20,2204,273,248,8750]],
-   ['אשראי ספקים',[0,28,4060,6479,2439,4149,1496,9]],
-   ['הלוואות ואג"ח',[2584,5092,2297,8536,1830,6688,0,0]]
-  ]
- },
+  eq:[[7766,7751,7839,7812,8074,7452,7603,8138],[7234,6987,7397,7459,7797,6443,6976,8278],[6718,6913,7634,5759,7026,5169,6080,8422],[7232,8722,8553,5597,8276,5884,6158,8567],[9272,12141,7821,6140,9222,5626,6029,8715],[11557,13042,9833,8143,12884,8099,5053,8865],[13138,14429,11954,9064,14790,10506,5239,9018]],
+  net:[[-234,-249,-161,-188,74,-548,-397,138],[-531,-764,-442,-353,-277,-1009,-627,140],[-517,-74,237,-1700,-771,-1274,-896,143],[515,1809,919,-480,828,715,78,145],[2039,3419,-732,543,947,-259,-127,148],[2505,3034,3240,3229,3662,3177,-560,151],[2190,2252,3186,1789,3158,3031,262,153]],
+   q4:[
+    ['מכירות לצרכנים',[12149,6692,7211,16017,12329,14053,4102,0]],
+    ['מכירות לחברות אחרות',[0,4855,5739,0,0,0,249,0]],
+    ['רווח גולמי',[7103,6564,8784,7690,8234,9507,2111,0]],
+    ['רווח תפעולי',[5028,3480,6694,5102,5235,6552,851,0]],
+    ['פרסום',[650,182,338,497,805,301,0,0]],
+    ['מו"פ',[500,250,450,0,250,0,0,0]],
+    ['מלאי',[3188,5192,4795,15213,5558,6232,5681,0]],
+    ['מזומן וניירות ערך',[3786,3558,557,20,2434,4222,178,9045]],
+    ['אשראי ספקים',[0,509,474,1753,0,3330,3185,0]],
+    ['הלוואות ואג"ח',[4655,3746,2508,13336,2100,6496,0,0]]
+   ]
+  },
  plants:[
   ['חברה 1',[1,0,0,2,0,0],'צ\'יפים בארה"ב, מחשבים באירופה. מוכרת מחשבים גם בברזיל (ייבוא)'],
   ['חברה 2',[2,1,0,0,0,0],'צ\'יפים ומחשבים בארה"ב. מוכרת צ\'יפים לחברות ומחשבים בארה"ב ובברזיל'],
-  ['חברה 3 (אנחנו)',[3,0,1,0,0,2],'סוף רבעון 5: 3 מפעלי צ\'יפים בארה"ב ומפעל צ\'יפים באירופה, כולם מייצרים. 2 מפעלי מחשבים בברזיל'],
+  ['חברה 3 (אנחנו)',[3,0,1,0,0,2],'סוף רבעון 7: 3 מפעלי צ\'יפים בארה"ב ומפעל צ\'יפים באירופה, כולם מייצרים. 2 מפעלי מחשבים בברזיל'],
   ['חברה 4',[0,1,0,3,0,0],'אין לה מפעל צ\'יפים. קונה מאיתנו מרבעון 6'],
   ['חברה 5',[0,0,0,2,0,0],'אין לה מפעל צ\'יפים. הקונה שלנו. מוכרת מחשבים גם בברזיל'],
   ['חברה 6',[1,1,0,1,0,0],'מוכרת מחשבים בכל שלושת האזורים'],
   ['חברה 7',[0,0,1,1,0,0],'היחידה (חוץ מאיתנו) עם צ\'יפים באירופה'],
   ['חברה 8',[0,0,0,0,0,0],'בלי מפעלים. משקיעה בניירות ערך']
  ],
- stale:[
-  [74,'דוחות כספיים של כל החברות','רבעון 5','חינם כל רבעון. מעודכן'],
-  [17,'דרג שנמכר לצרכנים','רבעון 5','חינם. מעודכן'],
-  [28,'מחירים','רבעון 5','חינם. מעודכן'],
-  [3,'סה"כ מכירות לפי אזור','רבעון 5','מעודכן'],
-  [19,'מלאי בתעשייה','רבעון 5','מעודכן'],
-  [41,'פרמיה על Y1','רבעון 5','מעודכן'],
-  [2,'מכירות לצרכנים לפי חברה','רבעון 4','לא מעודכן. לא יודעים כמה מכרה כל חברה בברזיל ברבעון 5. בתוכנית לרבעון 6'],
-  [81,'משרדי מכירות מומלצים','רבעון 4','סביר. 8 משרדים מתאימים ל־14,000–16,500 מחשבים'],
-  [30,'איזה דרג כל חברה מייצרת לרבעון הבא','רבעון 3','לא מעודכן. בתוכנית לרבעון 6'],
-  [40,'מספר מפעלים לכל חברה','רבעון 3','לא מעודכן. בתוכנית לרבעון 6'],
-  [77,'יבוא לפי אזור (מחיר שוק לצ\'יפים)','רבעון 3','לא מעודכן'],
-  [24,'כמות ייצור יעילה','רבעון 1','ישן']
- ],
+  stale:[
+   [74,'דוחות כספיים של כל החברות','רבעון 7','חינם. מעודכן'],
+   [17,'דרג שנמכר לצרכנים','רבעון 7','חינם. מעודכן'],
+   [28,'מחירים','רבעון 7','חינם. מעודכן'],
+   [30,'מה כל חברה מייצרת לרבעון 8','רבעון 7','מעודכן'],
+   [77,'יבוא לפי אזור','רבעון 7','מעודכן'],
+   [41,'פרמיה על Y1','רבעון 7','מעודכן'],
+   [2,'מכירות לצרכנים לפי חברה','רבעון 6','לא הוזמן ברבעון 7, אז אין נתח שוק לרבעון 7'],
+   [42,'פרמיה על Y2','רבעון 6','סביר'],
+   [19,'מלאי בתעשייה','רבעון 5','לא מעודכן'],
+   [81,'משרדי מכירות מומלצים','רבעון 4','סביר. יש לנו כבר 9, המקסימום'],
+   [40,'מספר מפעלים לכל חברה','רבעון 3','ישן'],
+   [24,'כמות ייצור יעילה','רבעון 1','ישן']
+  ],
  mr:[
+  {h:"רבעון 7: Y1 שווה בברזיל 19%–22% יותר",s:"מחקר 41, רבעון 7",t:"בארה\"ב 26%–37%, באירופה 23%–28%. מחשב Y1 ב־R$740–755 שווה ללקוח בערך כמו Y0 ב־R$620, ובמחיר הזה מכרנו 24,714."},
+  {h:"רבעון 7: חברה 4 עוברת ל־Y4",s:"מחקר 30, רבעון 7",t:"לרבעון 8 היא מייצרת Y4 בארה\"ב ו־Y3 ו־Y4 באירופה. ל־Y4 צריך שני צ'יפי X3 או שלושה X2, אז היא תצטרך יותר צ'יפים, ורק X2 ומעלה מתאימים כמעט בלי בזבוז."},
+  {h:"רבעון 7: מי מייבא ובכמה",s:"מחקר 77, רבעון 7",t:"לברזיל יובאו 35,010 מחשבים ב־124 SF בממוצע ו־45,000 צ'יפים. לאירופה יובאו 158,000 צ'יפים ב־35 SF בממוצע, 70,000 מהם שלנו."},
+  {h:"רבעון 6: השוק בברזיל גדל ל־50,240",s:"מחקר 2, רבעון 6",t:"37,210 ברבעון 5. חברה 5 מכרה 15,230, חברה 4 12,490, חברה 1 11,020, חברה 6 6,700, חברה 2 4,800. אנחנו לא מכרנו שם לצרכנים בגלל טעות ההזנה."},
+  {h:"רבעון 6: שוק הצ'יפים לצרכנים נפתח",s:"מחקר 2, רבעון 6",t:"בארה\"ב נמכרו 24,740 צ'יפים: חברה 6 14,800 X1 ב־$65 וחברה 2 9,600 X2 ב־$60. באירופה אנחנו המוכרים היחידים."},
   {h:'רבעון 5: ברזיל התמלאה במתחרים',s:'מחקרים 3, 28 ו־17, רבעון 5',t:'בברזיל נמכרו 37,210 מחשבים (30,940 ברבעון 4). שש חברות מוכרות שם, כולן Y0: חברה 2 ב־R$730, חברה 4 ב־R$790, אנחנו וחברה 5 ב־R$800, חברה 1 ב־R$840, חברה 6 ב־R$850. מכרנו 6,644, כ־18%. חברה 2 ירדה מ־R$850 ל־R$730, ואנחנו ירדנו מ־8,000 ל־6,644 למרות שהיו לנו 18,000 למכירה ו־4 משרדים פעילים.'},
   {h:'רבעון 5: יותר מחצי מהמלאי בברזיל שלנו',s:'מחקר 19, רבעון 5',t:'בכל ברזיל יש 57,350 מחשבים במלאי, 29,356 מהם שלנו. בקצב של רבעון 5 זה יותר מ־4 רבעונים. ההחזקה עלתה R$283K ברבעון אחד, והכסף ממומן באשראי ספקים.'},
   {h:'רבעון 5: Y1 עדיין לא אצלנו',s:'דוח MIS ומחקר 41, רבעון 5',t:'הדרג המקסימלי למחשב עדיין 0. מחקר 41: Y1 שווה 14–21% יותר בברזיל, 24–32% באירופה, 31–34% בארה"ב. חברות 1 ו־4 כבר מוכרות Y1 (דלוקס) באירופה ובארה"ב, אז אפשר לשקול רישיון מאחת מהן.'},
@@ -997,6 +1079,11 @@ const RES={
   {h:'שדרוג ל־X1 משתלם',s:'מחקרים 31 ו־51, רבעון 2',t:'השוק משלם על X1 יותר: 33–45% בארה"ב ו־26–36% באירופה. לפי היועצים העלות עולה 29–34%.'}
  ],
  lessons:[
+  "רבעון 7: שלושה דרגים באותו אזור מורידים את האמצעי. 10,000 צ'יפי X1 שהעברנו מאירופה לארה\"ב הורידו את 50,000 ה־X2 לדרג 1.",
+  "רבעון 7: €1M נמשכו מארה\"ב כ־T (הון) ולא כ־R (רווחים). תקרת ה־W1 ירדה מ־$625K ל־$427K. מכאן והלאה מושכים קודם R.",
+  "רבעון 7: היו באזורים 537K SF במזומן בזמן שהמשרד הראשי שילם 35K ריבית על אשראי ספקים.",
+  "רבעון 6: המחיר והפרסום של המחשבים בברזיל הוזנו בעמודות של הצ'יפים. לפני שליחה בודקים את טופס A1 שורה־שורה, במיוחד PC מול CHIP וסטנדרט מול דלוקס.",
+  "רבעון 6: הגידור נגד הדולר עלה 320K והחזיר 1,000K. ברבעון 7 לא היה גידור על הריאל, והפיחות שלו עלה 1.25M בהון.",
   'רבעון 5: המודל מכר כל מה שבמלאי. בפועל מכרנו 6,644 מחשבים מתוך 18,000, וההפרש מהתוכנית הוא בעיקר זה. מעכשיו המודל מוכר בברזיל לפי תחזית ביחידות (לשונית שיווק בברזיל).',
   'רבעון 5: ייצרנו 180,000 צ\'יפים כשהיו חוזים ל־36,000 ועוד 14,000 לברזיל. 150,000 X2 מחכים לחברה 4. ייצור מעבר לחוזים נשאר במלאי ומממן אשראי ספקים.',
   'רבעון 5: אשראי ספקים של 4.06M SF, רובו במשרד הראשי (3.26M). כ־7.5% לרבעון. הלוואות באזורים ב־4–6% זולות יותר.',
@@ -1016,126 +1103,162 @@ const RES={
 const CFO={
  where:[
   ['sec','משרד ראשי'],
-  ['מזומן בפרנק',['SF 388','SF 390','SF 478','SF −323','SF 17'],'רבעון 5: פלוס 17, אבל מולו אשראי ספקים של 3,262 במשרד הראשי'],
-  ['מזומן בדולר',['–','–','–','$343','$3'],'W1 של $230K ועוד יתרה. לא הומר לפרנק'],
-  ['ניירות ערך, 2% לרבעון',['SF 6,250','SF 4,550','SF 4,200','SF 0','SF 0'],'מחדשים כל רבעון ב־H2. ברבעון 4 לא הושקע כלום'],
+  ['מזומן בפרנק',['SF 388','SF 390','SF 478','SF −323','SF 17',"SF −43","SF 20"],'רבעון 5: פלוס 17, אבל מולו אשראי ספקים של 3,262 במשרד הראשי'],
+  ['מזומן בדולר',['–','–','–','$343','$3',"$78","$0"],'W1 של $230K ועוד יתרה. לא הומר לפרנק'],
+  ['ניירות ערך, 2% לרבעון',['SF 6,250','SF 4,550','SF 4,200','SF 0','SF 0',"SF 0","SF 0"],'מחדשים כל רבעון ב־H2. ברבעון 4 לא הושקע כלום'],
   ['sec','ארה"ב (דולר)'],
-  ['מזומן',['$201','$0','$0','$151','$0'],'רבעון 5: אפס, ועוד $190K אשראי ספקים'],
+  ['מזומן',['$201','$0','$0','$151','$0',"$328","$344"],'רבעון 5: אפס, ועוד $190K אשראי ספקים'],
   ['sec','אירופה (יורו)'],
-  ['מזומן',['–','–','–','€10','€6'],'€1.01M הועברו, €1M הלכו למפעל הצ\'יפים'],
+  ['מזומן',['–','–','–','€10','€6',"€0","€62"],'€1.01M הועברו, €1M הלכו למפעל הצ\'יפים'],
   ['sec','ברזיל (ריאל)'],
-  ['מזומן בריאל',['–','R$350','R$161','R$304','R$0'],'רבעון 5: אפס, ועוד R$1.22M אשראי ספקים'],
-  ['יתרת דולר',['–','–','−$66','$0','–'],'נסגרה ברבעון 4'],
-  ['פיקדון ממשלתי, 4.5% לרבעון',['–','R$1,000','R$1,000','–','–'],'חובה עד סוף רבעון 3. שוחרר ברבעון 4'],
-  ['hi','סה"כ מזומן וניירות ערך (SF)',['6,840','5,615','5,192','339','29'],'כולל הפיקדון בברזיל'],
-  ['hi','נטו, אחרי אשראי ספקים ובלי הפיקדון (SF)',['6,840','5,101','4,674','−1,425','−4,031'],'זה המספר שהמודל ממשיך ממנו']
+  ['מזומן בריאל',['–','R$350','R$161','R$304','R$0',"R$1,122","R$457"],'רבעון 5: אפס, ועוד R$1.22M אשראי ספקים'],
+  ['יתרת דולר',['–','–','−$66','$0','–',"−$172","–"],'נסגרה ברבעון 4'],
+  ['פיקדון ממשלתי, 4.5% לרבעון',['–','R$1,000','R$1,000','–','–',"–","–"],'חובה עד סוף רבעון 3. שוחרר ברבעון 4'],
+  ['hi','סה"כ מזומן וניירות ערך (SF)',['6,840','5,615','5,192','339','29',"706","557"],'כולל הפיקדון בברזיל'],
+  ['hi','נטו, אחרי אשראי ספקים ובלי הפיקדון (SF)',['6,840','5,101','4,674','−1,425','−4,031',"−2,238","83"],'זה המספר שהמודל ממשיך ממנו']
  ],
  owe:[
   ['sec','חייבים לנו'],
-  ['חברה 5',['–','–','€434 ($651)','€391 ($587)','€450 ($675)'],'מחצית מהמכירה של כל רבעון, נכנסת לארה"ב ברבעון שאחריו'],
-  ['לקוחות בברזיל',['–','–','–','R$1,920 + R$2,560','R$4,155 + R$2,126'],'30% נכנס ברבעון המכירה, 30% ברבעון הבא ו־40% אחריו. רבעון 5: R$4,155 ברבעון 6, R$2,126 ברבעון 7'],
-  ['ברזיל לארה"ב (פנימי)',['–','–','$99','–','–'],'ברבעון 4 שולם במזומן. מתקזז בדוח המאוחד'],
+  ['חברות 4 ו־5',['–','–','€434 ($651)','€391 ($587)','€450 ($675)',"€504 (חברה 5), €230 + $1,380 (חברה 4)","€504 (חברה 5), €421 + $1,950 (חברה 4)"],'באלפים. מחצית מהמכירה של כל רבעון, נכנסת לארה"ב ברבעון שאחריו'],
+  ['לקוחות בברזיל',['–','–','–','R$1,920 + R$2,560','R$4,155 + R$2,126',"R$6,218 + R$4,092","R$8,959 + R$6,489"],'30% נכנס ברבעון המכירה, 30% ברבעון הבא ו־40% אחריו. רבעון 5: R$4,155 ברבעון 6, R$2,126 ברבעון 7'],
+  ['ברזיל לארה"ב (פנימי)',['–','–','$99','–','–',"$123","–"],'ברבעון 4 שולם במזומן. מתקזז בדוח המאוחד'],
   ['sec','אנחנו חייבים'],
-  ['ספקים ומס בארה"ב',['$1','$245','$447','$479','$1,366'],'רבעון 5: ייצור של 150,000 צ\'יפים, משולם ברבעון 6. אין מס'],
-  ['ספקים ומס בברזיל',['–','R$15','R$653 + R$607','R$2,667 + R$1,296','R$2,964 + R$1,296'],'רבעון 5: R$2,964 ברבעון 6 (מזה R$696 מס), R$1,296 ברבעון 7'],
-  ['אשראי ספקים',['–','$14 בארה"ב','$19 בארה"ב','SF 1,763 במשרד הראשי','SF 3,262 + R$1,216 + $190'],'נפתח לבד כשהמזומן במינוס. היקר ביותר, כ־7.5%'],
-  ['הלוואות קצרות באזורים',['–','–','–','$375 + R$850','$297 + R$2,000'],'4% בארה"ב, 6% בברזיל. מחדשים כל רבעון ב־A3'],
-  ['הלוואה בנקאית',['SF 1,000','SF 1,000','SF 1,000','SF 1,000','SF 1,000'],'3% לרבעון, הקרן ברבעון 9']
+  ['ספקים ומס בארה"ב',['$1','$245','$447','$479','$1,366',"$2,379","$3,175"],'רבעון 5: ייצור של 150,000 צ\'יפים, משולם ברבעון 6. אין מס'],
+  ['ספקים ומס בברזיל',['–','R$15','R$653 + R$607','R$2,667 + R$1,296','R$2,964 + R$1,296',"R$4,453 + R$1,296","R$5,068 + R$1,639"],'רבעון 5: R$2,964 ברבעון 6 (מזה R$696 מס), R$1,296 ברבעון 7'],
+  ['אשראי ספקים',['–','$14 בארה"ב','$19 בארה"ב','SF 1,763 במשרד הראשי','SF 3,262 + R$1,216 + $190',"SF 2,698 + €164","SF 474"],'נפתח לבד כשהמזומן במינוס. היקר ביותר, כ־7.5%'],
+  ['הלוואות קצרות באזורים',['–','–','–','$375 + R$850','$297 + R$2,000',"$700 + €120 + R$2,000","$700 + €117 + R$2,000"],'4% בארה"ב, 6% בברזיל. מחדשים כל רבעון ב־A3'],
+  ['הלוואה בנקאית',['SF 1,000','SF 1,000','SF 1,000','SF 1,000','SF 1,000',"SF 1,000","SF 1,000"],'3% לרבעון, הקרן ברבעון 9']
  ],
  int:[
   ['sec','קיבלנו'],
-  ['ניירות ערך ומזומן במשרד הראשי',['SF 127','SF 93','SF 86','SF 2','SF 0']],
-  ['פיקדון ומזומן בברזיל',['–','R$50','R$47','R$4.5','–']],
-  ['מזומן בארה"ב',['$1.4','–','–','$1.1','–']],
+  ['ניירות ערך ומזומן במשרד הראשי',['SF 127','SF 93','SF 86','SF 2','SF 0',"SF 0.4","SF 0"]],
+  ['פיקדון ומזומן בברזיל',['–','R$50','R$47','R$4.5','–',"R$17","R$15"]],
+  ['מזומן בארה"ב',['$1.4','–','–','$1.1','–',"$8.6","$9.0"]],
   ['sec','שילמנו'],
-  ['ריבית על ההלוואה',['SF 30','SF 30','SF 30','SF 30','SF 30']],
-  ['אשראי ספקים',['–','$1.4','$1.8','SF 141','SF 246 + R$158 + $15'],'רבעון 5: רובו במשרד הראשי'],
-  ['הלוואות באזורים',['–','–','–','$15 + R$51','$15 + R$120']],
-  ['מינוס בדולר בברזיל',['–','–','R$5.9','–','–']],
-  ['עמלות המרה',['SF 8.8','SF 6.0','SF 4.7 + $3.9','SF 23.7 + $7.4','SF 4 + $7.6 + R$3.3']]
+  ['ריבית על ההלוואה',['SF 30','SF 30','SF 30','SF 30','SF 30',"SF 30","SF 30"]],
+  ['אשראי ספקים',['–','$1.4','$1.8','SF 141','SF 246 + R$158 + $15',"SF 204 + €15","SF 35"],'רבעון 5: רובו במשרד הראשי'],
+  ['הלוואות באזורים',['–','–','–','$15 + R$51','$15 + R$120',"$28 + €4 + R$120","$28 + €4 + R$120"]],
+  ['מינוס בדולר בברזיל',['–','–','R$5.9','–','–',"R$12","R$40"]],
+  ['עמלות המרה',['SF 8.8','SF 6.0','SF 4.7 + $3.9','SF 23.7 + $7.4','SF 4 + $7.6 + R$3.3',"SF 2 + $13","SF 2 + $29 + €4 + R$23"]]
  ],
  act:[
-  {h:'4.06M אשראי ספקים: לגלגל להלוואות באזורים',t:'כ־7.5% לרבעון, כ־300K SF ריבית ברבעון. הלוואה בארה"ב ב־4% ובברזיל ב־6% זולות יותר. לחדש את R$2M בברזיל ואת $297K בארה"ב ב־A3, ולהגדיל אם הבנק מאשר.'},
-  {h:'מה נכנס ברבעון 6',t:'$675K מחברה 5 (מרבעון 5), R$4.15M מלקוחות בברזיל, 50% במזומן מחברה 4 (100,000 צ\'יפים ב־€23, כ־€1.15M) ו־50% מחברה 5 (36,000 ב־€28). ועוד 30% מהמכירות בברזיל של רבעון 6.'},
-  {h:'מה יוצא ברבעון 6',t:'ספקים $1.37M בארה"ב ו־R$2.27M בברזיל, מס R$696K בברזיל, ריבית, ייצור ושילוח של 136,000 צ\'יפים באוויר לאירופה. לכן חשוב לא לייצר צ\'יפים מעבר למה שנמכר.'},
-  {h:'W1 ומס',t:'ארה"ב תרוויח ברבעון 6 מחוזי הצ\'יפים. W1 עד 10% מחשבון השליטה: עד $625K מארה"ב (מס 50%) או עד R$520K מברזיל (מס 30%). המודל בוחר את החיסכון הגדול.'},
-  {h:'חברה 4: גבייה',t:'מלאי 11M, אשראי ספקים 6.5M, וקונה צ\'יפים גם מחברה 2. 50% מהתשלום נדחה לרבעון 7. לוודא את ההזמנה לפני שמשלחים ולשקול יותר מזומן מראש.'}
+  {h:"לסגור את אשראי הספקים ואת ההלוואות",t:"474K SF במשרד הראשי בכ־8% לרבעון. בתחזית של רבעון 8 נשאר מספיק מזומן גם בלי לחדש את ההלוואות: $700K, €117K ו־R$2M."},
+  {h:"מה נכנס ברבעון 8",t:"$2.15M ועוד €925K מחברות 4 ו־5 ומהצרכנים בארה\"ב, R$8.96M מלקוחות בברזיל, ועוד 50% במזומן מהמכירות של רבעון 8 לחברות ו־30% בברזיל."},
+  {h:"מה יוצא ברבעון 8",t:"ספקים ומס: $3.18M בארה\"ב (מזה $1.76M מס), R$5.07M בברזיל (מזה R$2.54M מס), €158K באירופה."},
+  {h:"W1 ומשיכת כסף",t:"התקרה בארה\"ב ירדה ל־$427K, כי €1M נמשכו מחשבון ההון. ברבעון 8 מושכים כ־R: בארה\"ב יש $2.73M רווחים שמורים, ובברזיל R$11.2M."},
+  {h:"חשיפה למטבע",t:"הון של R$16.4M בברזיל (6.6M SF) ו־$7.0M בארה\"ב (5.3M SF). כל 10% פיחות בריאל שווים 658K SF בהון, וכל 10% בדולר 532K. כרגע אין גידור."},
+  {h:"חברה 4: מחיר וגבייה",t:"בארה\"ב חויבו $34.50 ואז $48.75, לפי השער של הרבעון הקודם. לפי השער של אותו רבעון זה היה $43.13 ו־$51.32, הפרש של $895K בשני הרבעונים. לבדוק מול תם מה הכוונה בחוזה. יש לה 15.2M מלאי ו־1.75M אשראי ספקים."}
  ]
 };
-function cfoOut(){const tb=rows=>`<div class="scroll"><table class="rt"><tr><th></th><th>רבעון 1</th><th>רבעון 2</th><th>רבעון 3</th><th>רבעון 4</th><th>רבעון 5</th><th></th></tr>${rows.map(r=>r[0]==='sec'?`<tr class="sec"><td colspan="7">${r[1]}</td></tr>`:r[0]==='hi'?`<tr class="hi"><td>${r[1]}</td>${r[2].map(v=>`<td><bdi dir="ltr">${v}</bdi></td>`).join('')}<td class="nt">${r[3]||''}</td></tr>`:`<tr><td>${r[0]}</td>${r[1].map(v=>`<td><bdi dir="ltr">${v}</bdi></td>`).join('')}<td class="nt">${r[2]||''}</td></tr>`).join('')}</table></div>`;
+function cfoOut(){const tb=rows=>`<div class="scroll"><table class="rt"><tr><th></th>${RES.q.map(q=>`<th>רבעון ${q}</th>`).join('')}<th></th></tr>${rows.map(r=>r[0]==='sec'?`<tr class="sec"><td colspan="${RES.q.length+2}">${r[1]}</td></tr>`:r[0]==='hi'?`<tr class="hi"><td>${r[1]}</td>${r[2].map(v=>`<td><bdi dir="ltr">${v}</bdi></td>`).join('')}<td class="nt">${r[3]||''}</td></tr>`:`<tr><td>${r[0]}</td>${r[1].map(v=>`<td><bdi dir="ltr">${v}</bdi></td>`).join('')}<td class="nt">${r[2]||''}</td></tr>`).join('')}</table></div>`;
  return `<div style="border-top:3px solid var(--ink);margin-top:28px;padding-top:6px"><h2 style="margin-top:8px">פינת ה־CFO</h2><p class="lead">איפה כל הכסף, מה חייבים לנו ומה אנחנו חייבים, ואיפה נפתח אשראי ספקים. באלפים, במטבע של כל מקום, סוף כל רבעון.</p>
  <h3>איפה הכסף</h3>${tb(CFO.where)}<h3>חובות ואשראי</h3>${tb(CFO.owe)}<h3>ריבית: כמה קיבלנו וכמה שילמנו</h3>${tb(CFO.int)}
- <h3>מה עושים ברבעון 6 (אחרי התוצאות של רבעון 5)</h3><div class="cards">${CFO.act.map(x=>`<div class="card"><h3>${x.h}</h3><p style="margin:4px 0 0">${x.t}</p></div>`).join('')}</div></div>`}
-const RAT={ext:[8241,12058,4008,13888,6395,5959,2142,0],op:[4017,6164,1364,4144,1957,1678,224,0],gm:[6724,8963,2998,8814,4627,4388,1557,0],net:[2039,3428,-732,542,635,-251,-16,148],eq:[9272,12150,7821,6139,8911,5634,6141,8715],ta:[16180,21566,17909,27715,17271,20420,9571,8750],ca:[12780,12130,9657,21415,14471,12958,5821,8750],cl:[6084,5824,9088,17048,8360,11786,3431,35],tl:[6909,9416,10088,21576,8360,14786,3431,35],sc:[0,28,4060,6479,2439,4149,1496,9],inv:[2621,2704,5813,11064,5136,6504,3567,0],rd:[400,0,650,330,250,500,0,0],cash:[1940,1899,29,20,2204,273,248,8750],eq0:8000};
+ <h3>מה עושים ברבעון 8 (אחרי התוצאות של רבעון 7)</h3><div class="cards">${CFO.act.map(x=>`<div class="card"><h3>${x.h}</h3><p style="margin:4px 0 0">${x.t}</p></div>`).join('')}</div></div>`}
+const RAT={ext:[12149,11547,12950,16017,12329,14053,4351,0],op:[5028,3480,6694,5102,5235,6552,851,0],gm:[7103,6564,8784,7690,8234,9507,2111,0],net:[2190,2252,3186,1789,3158,3031,262,153],eq:[13138,14429,11954,9064,14790,10506,5239,9018],ta:[20190,22415,20408,32284,21332,25610,11956,9045],ca:[17600,16227,14868,27395,18988,21498,9113,9045],cl:[6767,5380,7454,16695,6541,12104,6717,27],tl:[7053,7986,8454,23220,6541,15104,6717,27],sc:[0,509,474,1753,0,3330,3185,0],inv:[3188,5192,4795,15213,5558,6232,5681,0],rd:[500,250,450,0,250,0,0,0],cash:[3786,3558,557,20,2434,4222,178,9045],eq0:8000};
 function ratOut(){const R=RAT,C=[0,1,2,3,4,5,6,7],pct=v=>v==null||!isFinite(v)?'–':`<bdi dir="ltr">${v<0?'−':''}${Math.abs(v*100).toFixed(0)}%</bdi>`,x=v=>v==null||!isFinite(v)?'–':`<bdi dir="ltr">${v.toFixed(1)}</bdi>`;
  const rows=[
-  ['sec','רווחיות, רבעון 5'],
-  {l:'שולי רווח גולמי',v:C.map(i=>R.ext[i]?R.gm[i]/R.ext[i]:null),f:pct,hi:1,n:'רווח גולמי מתוך המכירות החיצוניות (לצרכנים ולחברות אחרות). הרווח הגולמי כולל גם העברות פנימיות, אז זה גבוה אצל כולם'},
-  {l:'שולי רווח תפעולי',v:C.map(i=>R.ext[i]?R.op[i]/R.ext[i]:null),f:pct,hi:1,n:'כמה נשאר אחרי שילוח, משרדי מכירות, פרסום, מפעלים ופחת. רבעון 5: 34% אצלנו, ירדנו מ־55%. ארבעה מפעלי צ\'יפים עם פחת מלא, ומכירות חיצוניות של 4M בלבד'},
-  {l:'שולי רווח נקי',v:C.map(i=>R.ext[i]?R.net[i]/R.ext[i]:null),f:pct,hi:1,n:'אחרי מו"פ, מחקרי שוק, ריבית ומס. אצלנו מכרז ה־X2 (600), מו"פ (650) וריבית (445) הורידו להפסד'},
-  {l:'תשואה על ההון ברבעון',v:C.map(i=>R.net[i]/R.eq[i]),f:pct,hi:1,n:'רווח נקי מתוך ההון העצמי. אנחנו האחרונים ברבעון 5. חברה 2 ב־28%'},
-  {l:'תשואה מתחילת המשחק',v:C.map(i=>R.eq[i]/R.eq0-1),f:pct,hi:1,n:'כולם התחילו עם 8,000. ירדנו מתחת ל־0 (7,821). חברות 2, 1, 5 ו־8 מעל'},
-  ['sec','איתנות ונזילות, סוף רבעון 5'],
-  {l:'יחס שוטף',v:C.map(i=>R.ca[i]/R.cl[i]),f:x,hi:1,n:'נכסים שוטפים לחלק להתחייבויות שוטפות. ירדנו ל־1.06, האחרונים. רוב הנכסים השוטפים הם מלאי'},
-  {l:'מינוף (התחייבויות להון)',v:C.map(i=>R.tl[i]/R.eq[i]),f:v=>`<bdi dir="ltr">${v.toFixed(2)}</bdi>`,hi:0,n:'1.29. עלינו מ־0.70. חברה 4 ב־3.5'},
-  {l:'אשראי ספקים מתוך ההון',v:C.map(i=>R.sc[i]/R.eq[i]),f:pct,hi:0,n:'האשראי היקר (כ־7.5% לרבעון). אצלנו 52% (4.06M SF). חברה 4 על 106%'},
-  {l:'מזומן וניירות ערך מתוך הנכסים',v:C.map(i=>R.cash[i]/R.ta[i]),f:pct,hi:1,n:'0.2%. כמעט כל הכסף תקוע במלאי, בלקוחות ובמפעלים'},
+  ['sec','רווחיות, רבעון 7'],
+  {l:'שולי רווח גולמי',v:C.map(i=>R.ext[i]?R.gm[i]/R.ext[i]:null),f:pct,hi:1,n:'68%, יחד עם חברה 6 הגבוה מכולם. הרווח הגולמי כולל גם העברות פנימיות, אז הוא קצת גבוה אצל כולם'},
+  {l:'שולי רווח תפעולי',v:C.map(i=>R.ext[i]?R.op[i]/R.ext[i]:null),f:pct,hi:1,n:'52%, הגבוה מכולם. ברבעון 5 היינו ב־34%. מכרנו פי 3 על אותם מפעלים'},
+  {l:'שולי רווח נקי',v:C.map(i=>R.ext[i]?R.net[i]/R.ext[i]:null),f:pct,hi:1,n:'25%. כולל הפסד מטבע של 481K. חברה 5 ב־26%'},
+  {l:'תשואה על ההון ברבעון',v:C.map(i=>R.net[i]/R.eq[i]),f:pct,hi:1,n:'27% ברבעון. חברה 6 ב־29%'},
+  {l:'תשואה מתחילת המשחק',v:C.map(i=>R.eq[i]/R.eq0-1),f:pct,hi:1,n:'49%. חברות 5, 2 ו־1 לפנינו'},
+  ['sec','איתנות ונזילות, סוף רבעון 7'],
+  {l:'יחס שוטף',v:C.map(i=>R.ca[i]/R.cl[i]),f:x,hi:1,n:'נכסים שוטפים לחלק להתחייבויות שוטפות. 2.0, עלינו מ־1.06 ברבעון 5'},
+  {l:'מינוף (התחייבויות להון)',v:C.map(i=>R.tl[i]/R.eq[i]),f:v=>`<bdi dir="ltr">${v.toFixed(2)}</bdi>`,hi:0,n:'0.71, ירדנו מ־1.29 ברבעון 5'},
+  {l:'אשראי ספקים מתוך ההון',v:C.map(i=>R.sc[i]/R.eq[i]),f:pct,hi:0,n:'האשראי היקר (כ־8% לרבעון). ירדנו מ־52% ברבעון 5 ל־4%'},
+  {l:'מזומן וניירות ערך מתוך הנכסים',v:C.map(i=>R.cash[i]/R.ta[i]),f:pct,hi:1,n:'3%. רוב הכסף אצל הלקוחות (9.5M SF)'},
   ['sec','איך משתמשים בנכסים'],
-  {l:'מלאי מתוך הנכסים',v:C.map(i=>R.inv[i]/R.ta[i]),f:pct,hi:0,n:'מלאי גבוה = כסף תקוע. אצלנו 32% (5.8M), חברה 4 על 40%'},
-  {l:'מכירות חיצוניות מתוך הנכסים',v:C.map(i=>R.ext[i]/R.ta[i]),f:pct,hi:1,n:'כמה מכירות מייצר כל שקל נכסים ברבעון. אצלנו 22%, יחד עם חברה 7 הכי נמוך. הייצור הלך למלאי'},
-  {l:'מו"פ ברבעון (אלפי SF)',v:C.map(i=>R.rd[i]),f:v=>`<bdi dir="ltr">${v}</bdi>`,hi:-1,n:'אנחנו הכי הרבה (650): צ\'יפים 350, מחשבים 300. ועוד 600 על המכרז'}
+  {l:'מלאי מתוך הנכסים',v:C.map(i=>R.inv[i]/R.ta[i]),f:pct,hi:0,n:'23%, ירדנו מ־32% ברבעון 5'},
+  {l:'מכירות חיצוניות מתוך הנכסים',v:C.map(i=>R.ext[i]/R.ta[i]),f:pct,hi:1,n:'63%. ברבעון 5 היינו ב־22%'},
+  {l:'מו"פ ברבעון (אלפי SF)',v:C.map(i=>R.rd[i]),f:v=>`<bdi dir="ltr">${v}</bdi>`,hi:-1,n:'צ\'יפים 200, מחשבים 250. חברה 1 השקיעה 500, רק במחשבים'}
  ];
  const ch=`<tr><th></th>${C.map(i=>`<th${i===2?' style="color:var(--acc)"':''}>${i===2?'אנחנו':'חברה '+(i+1)}</th>`).join('')}<th>הדירוג שלנו</th><th></th></tr>`;
  const rk=r=>{if(r.hi<0)return '';const ok=r.v.map((v,i)=>({v,i})).filter(o=>o.v!=null&&isFinite(o.v));if(!ok.some(o=>o.i===2))return '–';const rd=v=>Math.round(v*100)/100,me=rd(ok.find(o=>o.i===2).v);return `${ok.filter(o=>r.hi?rd(o.v)>me:rd(o.v)<me).length+1} מתוך ${ok.length}`};
- return `<p class="lead">יחסים מתוך מחקר 74 של רבעון 5. בעמודת הדירוג, 1 = הכי טוב (במינוף, באשראי ספקים ובמלאי, נמוך = טוב).</p><div class="scroll"><table class="rt">${ch}${rows.map(r=>Array.isArray(r)?`<tr class="sec"><td colspan="11">${r[1]}</td></tr>`:`<tr><td>${r.l}</td>${r.v.map((v,i)=>`<td${i===2?' style="font-weight:800;color:var(--acc)"':''}>${r.f(v)}</td>`).join('')}<td style="font-weight:800">${rk(r)}</td><td class="nt">${r.n}</td></tr>`).join('')}</table></div>
- <h3>הצ'יפ שלנו ברבעון 5</h3><div class="scroll"><table class="rt"><tr><th></th><th>לצ'יפ</th><th></th></tr>
-  <tr><td>מחיר לחברה 5</td><td><bdi dir="ltr">$37.50</bdi></td><td class="nt">€25, 36,000 צ'יפים X1 באוויר</td></tr>
-  <tr><td>עלות הצ'יפ שנמכר</td><td><bdi dir="ltr">−$10.79</bdi></td><td class="nt">מהמלאי של רבעון 4. ה־X2 שיוצרו ברבעון 5 עלו $15.17 בממוצע</td></tr>
-  <tr><td>שילוח</td><td><bdi dir="ltr">−$2.73</bdi></td><td class="nt">$98K לחברה 5. השילוח לברזיל ($53K) נכנס למחיר הפנימי</td></tr>
-  <tr><td>מפעל, פחת ושיפור שיטות</td><td><bdi dir="ltr">−$4.07</bdi></td><td class="nt">$610K לרבעון על 150,000 צ'יפים שיוצרו בארה"ב</td></tr>
-  <tr class="hi"><td>רווח תפעולי לצ'יפ</td><td><bdi dir="ltr">$19.91</bdi></td><td class="nt">53% מהמחיר. לחברה 4 ב־€23 ($34.50) עם עלות X2 של $15.17: כ־$12–13</td></tr></table></div>`}
+ return `<p class="lead">יחסים מתוך מחקר 74 של רבעון 7. בעמודת הדירוג, 1 = הכי טוב (במינוף, באשראי ספקים ובמלאי, נמוך = טוב).</p><div class="scroll"><table class="rt">${ch}${rows.map(r=>Array.isArray(r)?`<tr class="sec"><td colspan="11">${r[1]}</td></tr>`:`<tr><td>${r.l}</td>${r.v.map((v,i)=>`<td${i===2?' style="font-weight:800;color:var(--acc)"':''}>${r.f(v)}</td>`).join('')}<td style="font-weight:800">${rk(r)}</td><td class="nt">${r.n}</td></tr>`).join('')}</table></div>
+ <h3>הצ'יפ שלנו ברבעון 7</h3><div class="scroll"><table class="rt"><tr><th></th><th>לצ'יפ</th><th></th></tr>
+   <tr><td>מחיר ממוצע לחברות 4 ו־5</td><td><bdi dir="ltr">$50.34</bdi></td><td class="nt">150,000 צ'יפים</td></tr>
+   <tr><td>עלות הצ'יפ שנמכר</td><td><bdi dir="ltr">−$16.79</bdi></td><td class="nt">מהמלאי של רבעון 6</td></tr>
+   <tr><td>שילוח</td><td><bdi dir="ltr">−$2.49</bdi></td><td class="nt">$374K, הכול באוויר</td></tr>
+   <tr><td>מפעל, פחת ושיפור שיטות</td><td><bdi dir="ltr">−$4.35</bdi></td><td class="nt">$652K על 150,000 צ'יפים שיוצרו בארה"ב</td></tr>
+   <tr class="hi"><td>רווח תפעולי לצ'יפ</td><td><bdi dir="ltr">$26.71</bdi></td><td class="nt">53% מהמחיר. ברבעון 5 היה $19.91</td></tr></table></div>`}
+// ---------- Q6-Q7 in depth: what sold where, what worked, what surprised (reports of Q6 after corrections and Q7) ----------
+const Q67={
+ // [who, area, Q6 units, Q6 rev K SF, Q7 units, Q7 price, Q7 rev, Q7 left after product cost and freight]
+ sales:[
+  ['מחשבי Y0','ברזיל, צרכנים',22000,6820,24714,'R$620',6129.1,4081],
+  ['מחשבי Y2','ברזיל, צרכנים',0,0,1000,'R$900',360,203.2],
+  ['צ\'יפי X3','ארה"ב, חברה 4',80000,2208,80000,'$48.75',2964,1812.5],
+  ['צ\'יפי X3 ו־X2','אירופה, חברה 4',20000,690,34000,'€26 / €23',1263,749.2],
+  ['צ\'יפי X2','אירופה, חברה 5',36000,1512,36000,'€28',1512,979.6],
+  ['צ\'יפי X1','אירופה, צרכנים',3843,270.9,7116,'€44',469.7,356.4],
+  ['צ\'יפי X1','ארה"ב, צרכנים',350,18.2,5100,'$65',251.9,156.2]],
+ // Brazil PCs: company, Q6 units std (K), del (K), Q6 prices, Q7 prices with grade
+ br:[[5,6.23,9.00,'Y0 780 · Y1 850','Y0 780 · Y1 850'],[4,12.49,0,'Y0 750','Y0 730'],[1,7.02,4.00,'Y0 760 · Y3 1,100','Y1 850 · Y3 1,150'],[6,2.69,4.01,'Y0 800 · Y1 880','Y0 800 · Y1 880'],[2,4.80,0,'Y0 730','Y1 780'],[3,0,0,'לא נקלט מחיר','Y0 620 · Y2 900']],
+ good:[
+  ['המחיר בברזיל','הורדנו מ־R$800 ל־R$620, הגדלנו פרסום מ־R$300K ל־R$750K והכפלנו את המשרדים. המכירות עלו מ־6,644 ברבעון 5 ל־25,714, פי 3.9. הרווח הגולמי בברזיל עלה מ־R$3.97M ל־R$10.7M, גם אחרי ההנחה.'],
+  ['חוזי הצ\'יפים','150,000 צ\'יפים, מחיר ממוצע $50.34 מול עלות $16.79 ושילוח $2.49. 44% מההכנסות ו־42% ממה שנשאר אחרי עלות המוצר והשילוח.'],
+  ['הגידור על הדולר','קנינו הגנה על $5M בשער 1.00. הפרמיה עלתה 320K, הדולר ירד ל־0.80, וקיבלנו 1,000K. נטו 680K, קצת יותר מחצי ממה שהפיחות מחק מההון באותו רבעון (1.25M).'],
+  ['המכרז עם חברה 1','1,000 מחשבי Y2 שעלו R$392 נמכרו כולם ב־R$900. הרווח הגולמי היה R$508K, ועוד פיצוי של $75K שקיבלנו מחברה 1.'],
+  ['ניקוי המאזן','אשראי הספקים ירד מ־4.06M ברבעון 5 ל־474K. הריבית ירדה מ־445K ל־167K ברבעון. היחס השוטף עלה מ־1.06 ל־2.0.']],
+ wow:[
+  ['מהמקום האחרון לראשון ברווח','ברבעון 5 הפסדנו 732K, הכי הרבה מכל 8 החברות. ברבעון 6 היינו שניים (3.24M) וברבעון 7 ראשונים (3.19M). חברה 5 צמודה עם 3.16M.'],
+  ['ברזיל: יותר מכל מוכר ברבעון 6','ברבעון 6 המוכרת הגדולה הייתה חברה 5 עם 15,230. אנחנו מכרנו ברבעון 7 25,714, 69% יותר. בתוכנית היו 11,000.'],
+  ['לבד על צ\'יפים לצרכנים באירופה','אין אף חברה אחרת שמוכרת שם צ\'יפים לצרכנים. הורדנו מ־€47 ל־€44 והמכירות עלו ב־85%, ל־7,116.'],
+  ['ארה"ב: ביקוש שלא ראינו','ברבעון 6 נמכרו 350 צ\'יפים, אבל זה כל מה שנשאר במלאי. ברבעון 7 היו 10,000 X1 ונמכרו 5,100 ב־$65, כשחברה 7 מוכרת את אותו דרג ב־$58.'],
+  ['המתחרים לא ענו במחיר','רק חברה 4 ירדה בברזיל (מ־R$750 ל־R$730). חברות 1 ו־2 עברו ל־Y1 והעלו מחיר.']],
+ bad:[
+  ['טעות ההזנה ברבעון 6','המחירים בברזיל נכנסו בעמודות של הצ\'יפים, ולא מכרנו לצרכנים. התיקון הציל את הרבעון (22,000 מחשבים למנחה), אבל כלל R$1.84M שילוח אווירי (920K SF).'],
+  ['הפיחות של הריאל','20% ברבעון אחד. 1.25M SF פחות בהון ועוד כ־590K פחות ברווח הנקי, כי הרווח בריאל שווה פחות. לא היה גידור על הריאל.'],
+  ['X2 שירד לדרג 1','העברנו 10,000 X1 לארה"ב. נשארו 4,900, ושלושה דרגים באותו אזור הורידו את 50,000 ה־X2 לדרג 1.'],
+  ['Y1 הגיע מאוחר','יוצר ברבעון 7 ונמכר רק ברבעון 8. חברות 1, 2, 5 ו־6 כבר מוכרות Y1 ומעלה בברזיל.']]
+};
+function q67HTML(mode){const D=Q67,f=v=>`<bdi dir="ltr">${Math.round(v).toLocaleString('en-US')}</bdi>`,T=k=>D.sales.reduce((a,x)=>a+x[k],0),r7=T(6),c7=T(7),b=v=>`<bdi dir="ltr">${v}</bdi>`;
+ const mx=Math.max(...D.sales.map(x=>x[6]));
+ const tbl=`<h3 style="margin-top:20px">כמה מכרנו ואיפה</h3><p class="lead">הכנסות באלפי SF, בשערים של כל רבעון. "נשאר" = אחרי עלות המוצר והשילוח ללקוח, לפני עמלות, פרסום, מפעלים ומס.</p><div class="scroll"><table class="rt"><tr><th>מה ולמי</th><th>יחידות, רבעון 6</th><th>הכנסה, רבעון 6</th><th>יחידות, רבעון 7</th><th>מחיר</th><th>הכנסה, רבעון 7</th><th>מההכנסות</th><th>נשאר</th></tr>${D.sales.map(x=>`<tr><td>${x[0]}<span class="dif">${x[1]}</span></td><td>${x[2]?f(x[2]):'–'}</td><td>${x[3]?f(x[3]):'–'}</td><td>${f(x[4])}</td><td>${b(x[5])}</td><td>${f(x[6])}<span aria-hidden="true" style="display:block;height:6px;border-radius:3px;margin-top:3px;background:var(--${x[0].startsWith('מח')?'acc':'blu'});width:${Math.max(2,x[6]/mx*100)}%"></span></td><td>${b(Math.round(x[6]/r7*100)+'%')}</td><td>${f(x[7])}</td></tr>`).join('')}<tr class="hi"><td>סה"כ</td><td></td><td>${f(T(3))}</td><td></td><td></td><td>${f(r7)}</td><td>${b('100%')}</td><td>${f(c7)}</td></tr></table></div><p class="tip">22,000 המחשבים של רבעון 6 נמכרו למנחה כתיקון של טעות ההזנה, לא לצרכנים. ברבעון 6 הצ\'יפים לחברה 4 ולצרכנים בארה"ב היו X2.</p>`;
+ const cards=(h,a)=>`<h3 style="margin-top:20px">${h}</h3><div class="cards">${a.map(([x,t])=>`<div class="card"><h3>${x}</h3><p style="margin:4px 0 0">${t}</p></div>`).join('')}</div>`;
+ const tot=D.br.reduce((a,x)=>a+x[1]+x[2],0);
+ const mk=`<h3 style="margin-top:20px">השוק בברזיל מולנו</h3><p class="lead">מכירות לפי חברה: מחקר 2 של רבעון 6 (סה"כ ${f(tot*1000)} מחשבים). ברבעון 7 לא הזמנו אותו, אז לרבעון 7 יש רק מחירים ודרגים. מחירים בריאל.</p><div class="scroll"><table class="rt"><tr><th>חברה</th><th>נמכרו ברבעון 6</th><th>נתח ברבעון 6</th><th>מחירים ברבעון 6</th><th>מחירים ברבעון 7</th></tr>${D.br.map(x=>`<tr${x[0]===3?' class="hi"':''}><td>${x[0]===3?'אנחנו':'חברה '+x[0]}</td><td>${x[1]+x[2]?f((x[1]+x[2])*1000):'–'}</td><td>${x[1]+x[2]?b(Math.round((x[1]+x[2])/tot*100)+'%'):'–'}</td><td>${b(x[3])}</td><td>${b(x[4])}</td></tr>`).join('')}</table></div><p class="tip">מתחרה קשה במיוחד: חברה 2 עם Y1 ב־R$780. Y1 שווה ללקוח 19%–22% יותר, אז זה בערך כמו Y0 ב־R$650.</p>`;
+ return mode==='ins'?mk+cards('איפה הפתענו את השוק',D.wow):tbl+cards('מה עבד הכי טוב',D.good)+cards('איפה הפתענו את השוק',D.wow)+cards('מה לא עבד',D.bad)+mk}
 function resOut(){const el=$('#resb');if(!el)return;const f=v=>typeof v!=='number'?esc(String(v)):`<bdi dir="ltr" style="white-space:nowrap">${Math.round(v)<0?'−':''}${Math.abs(Math.round(v)).toLocaleString('en-US')}</bdi>`;
- const hd=(x=['רבעון 1','רבעון 2','רבעון 3','רבעון 4','רבעון 5'])=>`<tr><th></th>${x.map(q=>`<th>${q}</th>`).join('')}<th></th></tr>`;
- const tb=(rows)=>`<div class="scroll"><table class="rt">${hd()}${rows.map(r=>r[0]==='sec'?`<tr class="sec"><td colspan="7">${r[1]}</td></tr>`:r[0]==='hi'?`<tr class="hi"><td>${r[1]}</td>${r[2].map(v=>`<td>${f(v)}</td>`).join('')}<td></td></tr>`:`<tr><td>${r[0]}</td>${r[1].map(v=>`<td>${f(v)}</td>`).join('')}<td class="nt">${r[2]||''}</td></tr>`).join('')}</table></div>`;
- const A=RES.act,P=RES.plan,cum=A.net.reduce((s,v)=>s+v,0),eq3=RES.co.eq[4],rk=[...eq3].sort((a,b)=>b-a).indexOf(eq3[2])+1;
+ const hd=(x=RES.q.map(q=>'רבעון '+q))=>`<tr><th></th>${x.map(q=>`<th>${q}</th>`).join('')}<th></th></tr>`;
+ const tb=(rows)=>`<div class="scroll"><table class="rt">${hd()}${rows.map(r=>r[0]==='sec'?`<tr class="sec"><td colspan="${RES.q.length+2}">${r[1]}</td></tr>`:r[0]==='hi'?`<tr class="hi"><td>${r[1]}</td>${r[2].map(v=>`<td>${f(v)}</td>`).join('')}<td></td></tr>`:`<tr><td>${r[0]}</td>${r[1].map(v=>`<td>${f(v)}</td>`).join('')}<td class="nt">${r[2]||''}</td></tr>`).join('')}</table></div>`;
+ const A=RES.act,P=RES.plan,cum=A.net.reduce((s,v)=>s+v,0),eq3=RES.co.eq[RES.co.eq.length-1],rk=[...eq3].sort((a,b)=>b-a).indexOf(eq3[2])+1;
  const sec=(id,t,sub,body,open)=>`<details class="acc" id="r-${id}"${open?' open':''}><summary><span>${t}</span><small>${sub}</small></summary><div class="accb">${body}</div></details>`;
  const top=`<div class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:14px">
-  <div class="k"><span>רווח נקי ברבעון 5</span><strong style="color:var(--acc)"><bdi dir="ltr">${f(-732)}K</bdi></strong><small>בתוכנית <bdi dir="ltr">${f(1693)}K</bdi> · מקום 8 מתוך 8</small></div>
-  <div class="k"><span>רווח מצטבר 1–5</span><strong><bdi dir="ltr">${f(Math.round(cum))}K</bdi></strong><small>בתוכנית <bdi dir="ltr">${f(P.net.reduce((s,v)=>s+v,0))}K</bdi></small></div>
-  <div class="k"><span>הון עצמי</span><strong>7.82M</strong><small>מקום ${rk} מתוך 8</small></div>
-  <div class="k"><span>מחשבים במלאי בברזיל</span><strong style="color:var(--acc)">29,356</strong><small>מכרנו 6,644 מתוך 18,000 שיוצרו</small></div>
-  <div class="k"><span>מזומן נטו</span><strong style="color:var(--acc)"><bdi dir="ltr">${f(-4031)}K</bdi></strong><small>29 מזומן פחות 4,060 אשראי ספקים</small></div></div>
-  <div class="cards" style="margin-bottom:6px">
-   <div class="card"><h3>מה הולך טוב</h3><p style="margin:4px 0 0">חוזי הצ'יפים: €25 לצ'יפ מול עלות של $10.79, כ־$20 רווח תפעולי לצ'יפ. זכינו במכרז, ייצרנו 150,000 X2 בזמן לחוזה של חברה 4, ו־X3 כבר אפשרי. ברזיל עדיין מרוויחה (R$1.62M נטו) עם R$392 רווח תפעולי למחשב.</p></div>
-   <div class="card"><h3>מה צריך לתקן</h3><p style="margin:4px 0 0">ייצרנו הרבה יותר ממה שמכרנו. בברזיל המכירות ירדו מ־8,000 ל־6,644 למרות פי 2 משרדים, כי חברה 2 הורידה ל־R$730. 184,000 צ'יפים במלאי. אשראי ספקים של 4.06M SF וריבית של 445K ברבעון.</p></div>
-   <div class="card"><h3>הסיכון הגדול</h3><p style="margin:4px 0 0">Y1 לא הושג (הדרג המקסימלי למחשב עדיין 0), ובברזיל שישה מוכרים עם Y0. לפי ה־Data Log, עם שני מפעלים ודגם אחד אי אפשר לסמוך על מכירה של שני מפעלים. וחברה 4 קונה צ'יפי X2 גם מחברה 2.</p></div></div></div>`;
+   <div class="k"><span>רווח נקי ברבעון 7</span><strong><bdi dir="ltr">${f(3186)}K</bdi></strong><small>בתוכנית <bdi dir="ltr">${f(2943)}K</bdi> · מקום 1 מתוך 8</small></div>
+   <div class="k"><span>רווח מצטבר 1–7</span><strong><bdi dir="ltr">${f(Math.round(cum))}K</bdi></strong><small>בתוכנית <bdi dir="ltr">${f(P.net.reduce((s,v)=>s+v,0))}K</bdi></small></div>
+   <div class="k"><span>הון עצמי</span><strong>11.95M</strong><small>מקום ${rk} מתוך 8. ברבעון 5: מקום 5</small></div>
+   <div class="k"><span>מחשבים שנמכרו בברזיל</span><strong>25,714</strong><small>ברבעון 5: 6,644</small></div>
+   <div class="k"><span>מזומן נטו</span><strong><bdi dir="ltr">${f(83)}K</bdi></strong><small>557 מזומן פחות 474 אשראי ספקים. ברבעון 5: <bdi dir="ltr">${f(-4031)}K</bdi></small></div></div>
+   ${q67HTML('res')}</div>`;
  const pva=`<div class="scroll"><table class="rt">${hd()}
   <tr><td>רווח נקי בתוכנית</td>${P.net.map(v=>`<td>${f(v)}</td>`).join('')}<td></td></tr>
   <tr class="hi"><td>רווח נקי בפועל</td>${A.net.map(v=>`<td>${f(v)}</td>`).join('')}<td></td></tr>
-  <tr><td>הפרש</td>${A.net.map((v,i)=>`<td style="color:var(--${v-P.net[i]>=0?'ok':'acc'})">${f(v-P.net[i])}</td>`).join('')}<td class="nt">רבעון 5: התוכנית מכרה 18,000 מחשבים ובפועל 6,644 (הכנסה נמוכה ב־4.5M, חלקה מתקזז בעלות ובמס). ריבית 445K מול 130K, ועלות מלאי 141K. רבעון 4: ריבית אשראי ספקים ומחקרי שוק</td></tr>
+  <tr><td>הפרש</td>${A.net.map((v,i)=>`<td style="color:var(--${v-P.net[i]>=0?'ok':'acc'})">${f(v-P.net[i])}</td>`).join('')}<td class="nt">רבעון 7: מכרנו 25,714 מחשבים במקום 11,000, ומולם הפסד מטבע של 481K. רבעון 6: 22,000 מחשבים במקום 29,356. רבעון 5: התוכנית מכרה 18,000 מחשבים ובפועל 6,644 (הכנסה נמוכה ב־4.5M, חלקה מתקזז בעלות ובמס). ריבית 445K מול 130K, ועלות מלאי 141K. רבעון 4: ריבית אשראי ספקים ומחקרי שוק</td></tr>
   <tr><td>מזומן בתוכנית</td>${P.cash.map(v=>`<td>${f(v)}</td>`).join('')}<td></td></tr>
-  <tr class="hi"><td>מזומן בפועל</td>${A.cash.map(v=>`<td>${f(v)}</td>`).join('')}<td class="nt">מזומן וניירות ערך פחות אשראי ספקים, בלי הפיקדון בברזיל. רבעון 5: 29 פחות 4,060</td></tr></table></div>`;
+  <tr class="hi"><td>מזומן בפועל</td>${A.cash.map(v=>`<td>${f(v)}</td>`).join('')}<td class="nt">מזומן וניירות ערך פחות אשראי ספקים, בלי הפיקדון בברזיל. רבעון 5: 29 פחות 4,060. רבעון 7: 557 פחות 474</td></tr></table></div>`;
  const CO=[1,2,3,4,5,6,7,8],ch=`<tr><th></th>${CO.map(c=>`<th${c===3?' style="color:var(--acc)"':''}>${c===3?'אנחנו':'חברה '+c}</th>`).join('')}</tr>`,cr=(l,a,cls='')=>`<tr class="${cls}"><td>${l}</td>${a.map((v,i)=>`<td${i===2?' style="font-weight:800"':''}>${f(v)}</td>`).join('')}</tr>`;
  const comp=`<p class="lead">באלפי SF, מתוך מחקר 74. כל החברות התחילו עם 8,000.</p><div class="scroll"><table class="rt">${ch}
-  <tr class="sec"><td colspan="9">הון עצמי</td></tr>${RES.co.eq.map((a,i)=>cr(`רבעון ${i+1}`,a,i===4?'hi':'')).join('')}
-  <tr class="sec"><td colspan="9">רווח נקי</td></tr>${RES.co.net.map((a,i)=>cr(`רבעון ${i+1}`,a,i===4?'hi':'')).join('')}
-  <tr class="sec"><td colspan="9">רבעון 5</td></tr>${RES.co.q4.map(x=>cr(x[0],x[1])).join('')}</table></div>
+  <tr class="sec"><td colspan="9">הון עצמי</td></tr>${RES.co.eq.map((a,i)=>cr(`רבעון ${i+1}`,a,i===RES.q.length-1?'hi':'')).join('')}
+  <tr class="sec"><td colspan="9">רווח נקי</td></tr>${RES.co.net.map((a,i)=>cr(`רבעון ${i+1}`,a,i===RES.q.length-1?'hi':'')).join('')}
+  <tr class="sec"><td colspan="9">רבעון 7</td></tr>${RES.co.q4.map(x=>cr(x[0],x[1])).join('')}</table></div>
   <h3>מי בונה מה ואיפה</h3><p class="lead">מספר מפעלים מתוך מחקרים 40 ו־30 של רבעון 3 (ברבעון 4 לא הזמנו), ושלנו לפי סוף רבעון 4.</p><div class="scroll"><table class="rt"><tr><th></th><th>צ'יפים ארה"ב</th><th>מחשבים ארה"ב</th><th>צ'יפים אירופה</th><th>מחשבים אירופה</th><th>צ'יפים ברזיל</th><th>מחשבים ברזיל</th><th></th></tr>
   ${RES.plants.map(p=>`<tr${p[0].includes('אנחנו')?' class="hi"':''}><td>${p[0]}</td>${p[1].map(v=>`<td>${v||'–'}</td>`).join('')}<td class="nt">${p[2]}</td></tr>`).join('')}
   <tr class="hi"><td>סה"כ</td>${[0,1,2,3,4,5].map(i=>`<td>${RES.plants.reduce((s,p)=>s+p[1][i],0)}</td>`).join('')}<td></td></tr></table></div>`;
  const cards=a=>`<div class="cards">${a.map(x=>typeof x==='string'?`<div class="card"><p style="margin:0">${x}</p></div>`:`<div class="card"><h3>${x.h}</h3><p style="margin:4px 0 6px">${x.t}</p>${x.s?`<small style="color:var(--mut)">${x.s}</small>`:''}</div>`).join('')}</div>`;
- const staleT=`<h3>כמה המחקרים מעודכנים</h3><p class="lead">כל תובנה כאן נכונה לרבעון שבו לקחנו את המחקר. מחקר שלא הזמנו מחדש מתאר את המצב של אז, לא של היום. לפני ההחלטות של רבעון 5 כדאי לשקול לחדש את 30 ו־40.</p><div class="scroll"><table class="rt"><tr><th>מחקר</th><th>מה הוא אומר</th><th>נלקח לאחרונה</th><th></th></tr>${RES.stale.map(x=>`<tr${x[2]==='רבעון 4'?'':' style="color:var(--acc)"'}><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td class="nt">${x[3]}</td></tr>`).join('')}</table></div><h3>התובנות</h3>`;
+ const staleT=`<h3>כמה המחקרים מעודכנים</h3><p class="lead">כל תובנה כאן נכונה לרבעון שבו לקחנו את המחקר. מחקר שלא הזמנו מחדש מתאר את המצב של אז, לא של היום.</p><div class="scroll"><table class="rt"><tr><th>מחקר</th><th>מה הוא אומר</th><th>נלקח לאחרונה</th><th></th></tr>${RES.stale.map(x=>`<tr${x[2]==='רבעון 7'?'':' style="color:var(--acc)"'}><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td class="nt">${x[3]}</td></tr>`).join('')}</table></div><h3>התובנות</h3>`;
  const keep=[...el.querySelectorAll('details.acc[open]')].map(d=>d.id);
  el.innerHTML=top+
   sec('pva','תוכנית מול בפועל','רווח נקי ומזומן, רבעון אחרי רבעון',pva,1)+
   sec('rat','יחסים פיננסיים מול המתחרים','שולי רווח, תשואה על ההון, נזילות ומינוף. איפה אנחנו בדירוג',ratOut())+
-  sec('cfo','פינת ה־CFO','איפה הכסף, אשראי ספקים, ריבית ומה עושים ברבעון 6',cfoOut().replace(/<h2[^>]*>פינת ה־CFO<\/h2>/,'').replace('border-top:3px solid var(--ink);margin-top:28px;padding-top:6px',''))+
+  sec('cfo','פינת ה־CFO','איפה הכסף, אשראי ספקים, ריבית ומה עושים ברבעון 8',cfoOut().replace(/<h2[^>]*>פינת ה־CFO<\/h2>/,'').replace('border-top:3px solid var(--ink);margin-top:28px;padding-top:6px',''))+
   sec('mr','תובנות ממחקרי השוק','מה אנחנו מבינים מהמחקרים, ומה כבר לא מעודכן',staleT+cards(RES.mr))+
   sec('les','מה למדנו מהדוחות','טעויות ותיקונים לרבעונים הבאים',cards(RES.lessons))+
   sec('pl','דוח רווח והפסד','מאוחד, באלפי SF, בשורות ברורות',`<p class="lead">כתבתי מחדש את השורות של הדוח כדי שיהיה ברור מאיפה בא כל שקל. דמי השירות (W1) בין ארה"ב למשרד הראשי מתקזזים ולא מופיעים.</p>${tb(RES.pl)}`)+
   sec('bs','מאזן','נכסים, התחייבויות והון בסוף כל רבעון',tb(RES.bs))+
   sec('ops','תפעול','ייצור, עלויות, משלוחים ומלאי',tb(RES.ops))+
-  sec('co','המתחרים','הון, רווח ונתוני רבעון 4 של כל 8 החברות, ומי בונה מה',comp);
+  sec('co','המתחרים','הון, רווח ונתוני רבעון 7 של כל 8 החברות, ומי בונה מה',comp);
  keep.forEach(id=>{const d=document.getElementById(id);if(d)d.open=true})}
 // ---------- insights: market research + competitors (latest: Q4 report) ----------
 const INS={
@@ -1253,7 +1376,7 @@ function insOut(){const el=$('#insb');if(!el)return;const I=INS,C=I.co,A=S.A,G=S
   ${card('משרדים בברזיל משתלמים במיוחד','לפי המדריך, משרדי מכירות עובדים הכי טוב לצ\'יפים בארה"ב ולמחשבים בברזיל, והתקורה שלהם הכי נמוכה בברזיל. אבל עלות הפתיחה עולה מהר כשפותחים הרבה באותו רבעון, אז עדיף בהדרגה.','המדריך, C&A Expense')}
   ${card('מה המתחרים מוציאים על מכירה',`C&A לכל מחשב שנמכר: חברה 5 כ־56 SF, חברה 6 כ־54, חברה 7 כ־60, חברות 1 ו־4 כ־39, אנחנו כ־35. פרסום לכל מחשב: חברה 4 כ־21 SF, אנחנו כ־9, חברה 5 כ־6.`,'מחקרים 2 ו־74')}</div>`;
  // ---- freshness + MR plan
- const st=RES.stale.map(x=>`<tr${x[2]==='רבעון 4'?'':' style="color:var(--acc)"'}><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td class="nt">${x[3]}</td></tr>`).join('');
+ const st=RES.stale.map(x=>`<tr${x[2]==='רבעון 7'?'':' style="color:var(--acc)"'}><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td class="nt">${x[3]}</td></tr>`).join('');
  const rec=[[30,'מי עולה בדרג ברבעון הבא','לפני מחיר ל־Y1 ולפני X2 לחברה 4'],[40,'מפעלים לכל חברה','מי בנה ברבעון 4, בעיקר בברזיל ובצ\'יפים'],[25,'משרדי מכירות לכל חברה','כמה משרדים יש למתחרים בברזיל'],[77,'יבוא לפי אזור','מחיר השוק לצ\'יפים'],[80,'מכירות בין חברות','מי מוכר צ\'יפים למי, ובכמה'],[6,'פרסום לפי חברה ומוצר','כמה המתחרים מפרסמים בברזיל']];
  const frS=`<div class="scroll"><table class="rt"><tr><th>מחקר</th><th>מה הוא אומר</th><th>נלקח לאחרונה</th><th></th></tr>${st}</table></div>
   <h3>מה כדאי להזמין ברבעון 5</h3><div class="scroll"><table class="rt"><tr><th>מחקר</th><th>מה</th><th>למה</th><th>עלות (K SF)</th></tr>${rec.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td class="nt">${x[2]}</td><td>${MRC[x[0]]??'?'}</td></tr>`).join('')}<tr class="hi"><td></td><td>סה"כ</td><td></td><td>${rec.reduce((s,x)=>s+(MRC[x[0]]||0),0)}</td></tr></table></div><p class="tip">זו המלצה. את המחקרים בפועל בוחרים בלשונית מו"פ ומחקרים.</p>`;
@@ -1270,7 +1393,7 @@ function insOut(){const el=$('#insb');if(!el)return;const I=INS,C=I.co,A=S.A,G=S
   <div class="scroll"><table class="rt"><tr><th></th><th>ארה"ב</th><th>אירופה</th><th>ברזיל</th><th>משרד ראשי</th><th></th></tr>
    <tr><td>מס חברות</td><td>50%</td><td>40%</td><td>30%</td><td>15%</td><td class="nt">במשרד הראשי רק על רווח מפעילות מקומית. ברוב הרבעונים יש שם הפסד (מו"פ, מחקרים, ריבית), אז בפועל 0</td></tr>
    <tr><td>הפסד שעובר לרבעון הבא</td><td>60%</td><td>30%</td><td>0%</td><td>100%</td><td class="nt">רק לרבעון אחד. המודל עודכן לזה</td></tr>
-   <tr class="hi"><td>תקרת W1 ברבעון ${N}</td><td>${f(5700*G.w1Pct/100)} אלף $</td><td>${f(1010*G.w1Pct/100)} אלף €</td><td>${f(5200*G.w1Pct/100)} אלף R$</td><td></td><td class="nt">${G.w1Pct}% מחשבון ה־HO Control בסוף רבעון 4. רק אזור אחד ברבעון</td></tr></table></div>
+   <tr class="hi"><td>תקרת W1 ברבעון ${N}</td><td>${f(4276.3*G.w1Pct/100)} אלף $</td><td>${f(1210*G.w1Pct/100)} אלף €</td><td>${f(5200*G.w1Pct/100)} אלף R$</td><td></td><td class="nt">${G.w1Pct}% מחשבון ה־HO Control בסוף רבעון 7. רק אזור אחד ברבעון</td></tr></table></div>
   <div class="cards">
   ${card('W1 ברבעון '+N,w?`המודל בוחר ${f(w.amt)} אלף ${CUR[w.r]==='$'?'דולר':CUR[w.r]} מ${RN[w.r]} (התקרה ${f(w.cap)}), חיסכון של כ־${k$(w.save)} מס. גם אם הרווח בארה"ב קטן מהסכום, 60% מההפסד עובר לרבעון הבא. הכסף מגיע למשרד הראשי, אז כדאי להמיר אותו לפרנק (W3) ולהקטין את אשראי הספקים.`:'אין W1 משתלם ברבעון הזה.','המדריך: W1 ו־12A')}
   ${card('מחיר העברה של צ\'יפים לברזיל',`ארה"ב במס 50% וברזיל ב־30%, אז כל דולר רווח שנשאר בארה"ב עולה יותר. לכן המחיר הפנימי = ערך המלאי הממוצע${sh1?` (ברבעון ${N}: $${sh1.tp.toFixed(2)} לצ'יפ)`:''}, בלי להוסיף את השילוח. השילוח נרשם כהוצאה בארה"ב ומוריד מס של 50% במקום 30%. ברבעון 4 הוספנו את השילוח למחיר (‎$12.98 באוויר, $10.66 בים), וזה העביר כ־$63K הוצאה מארה"ב לברזיל, כ־$13K מס מיותר.`,'המדריך: Component procurement and transfer pricing')}
@@ -1278,16 +1401,16 @@ function insOut(){const el=$('#insb');if(!el)return;const I=INS,C=I.co,A=S.A,G=S
   ${card('להחזיר כסף כ־R ולא כ־T','החזרת רווחים (A3, R) מקטינה את הרווחים של האזור. העברה רגילה (A3, T) מקטינה את חשבון ה־HO Control, ואיתו את התקרה של W1 ברבעונים הבאים. לכן המתכנן מחזיר קודם R עד גובה הרווחים של האזור, ורק את השאר T. בסוף רבעון 4: ארה"ב $244K רווחים, ברזיל R$2.48M.','המדריך: Repatriation of capital')}
   ${card('למכור צ\'יפים לאירופה דרך חברת הבת באירופה?','המס באירופה 40% מול 50% בארה"ב, אז על צ\'יפ שמרוויח כ־$21 נחסוך כ־$2.1. אבל צריך לשלוח לאירופה בים רבעון מראש ואז שוב בתוך אירופה ללקוח (באוויר €2.4 לצ\'יפ, בהנחה מעל 10,000), ועוד עלות אחסון של רבעון. זה אוכל כמעט את כל החיסכון ומוסיף סיכון לחוזים. לא כדאי, חוץ מהצ\'יפים שמיוצרים ממילא במפעל באירופה.','הדאטה לוג: עלויות שילוח ואחסון')}</div>`;
  const keep=[...el.querySelectorAll('details.acc[open]')].map(d=>d.id);
- el.innerHTML=top+head+
-  sec('mk','השווקים','כמה נמכר, מי מכר, באיזה מחיר ונתח',mkS,1)+
-  sec('el','גמישויות','מחיר, פרסום, גמישות צולבת ומלאי שנגמר: המדריך, הנתונים והמודל',elS,1)+
+ el.innerHTML=sec('q67','המצב היום: רבעונים 6 ו־7','מי מוכר מה בברזיל, ואיפה הפתענו',q67HTML('ins'),1)+`<p class="lead" style="margin-top:18px">מכאן והלאה: הניתוח של רבעון 4.</p>`+top+head+
+  sec('mk','השווקים','כמה נמכר, מי מכר, באיזה מחיר ונתח',mkS)+
+  sec('el','גמישויות','מחיר, פרסום, גמישות צולבת ומלאי שנגמר: המדריך, הנתונים והמודל',elS)+
   sec('tech','טכנולוגיה ומו"פ','פרמיות על דרג גבוה, מי משקיע ומה יש לנו',tchS)+
   sec('cmp','המתחרים במספרים','כל 8 החברות, עם הדירוג שלנו',cmpT)+
   sec('chip','שוק הצ\'יפים בין חברות','מי צריך, כמה, ומי עוד מוכר',chS)+
   sec('off','משרדי מכירות','מחקר 81 לכל האזורים, ומה המתחרים מוציאים',offS)+
   sec('tax','מס: מחירי העברה, W1 והחזרת כסף','איך נשאר כמה שיותר רווח במקום שהמס בו נמוך',taxS)+
   sec('fr','כמה המחקרים עדכניים','מה מעודכן, מה ישן, ומה להזמין ברבעון 5',frS)+
-  sec('dec','מה זה אומר להחלטות של רבעון 5','המסקנות, בקצרה',dec,1);
+  sec('dec','מה זה אומר להחלטות של רבעון 5','המסקנות של אז, בקצרה',dec);
  keep.forEach(id=>{const d=document.getElementById(id);if(d)d.open=true})}
 const FB={apiKey:"AIzaSyDzZCtwsfmQAuTX9JC8gjACHnemRYFQtDg",authDomain:"intopia-planner.firebaseapp.com",projectId:"intopia-planner",storageBucket:"intopia-planner.firebasestorage.app",messagingSenderId:"1073216274261",appId:"1:1073216274261:web:95620a3596d78569b7f9dc"};
 const SY={ref:null,can:true,lastV:null,timer:0,writing:false,again:false,at:0};
