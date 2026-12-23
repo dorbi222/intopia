@@ -1194,7 +1194,7 @@ function ratOut(){const R=RAT,C=[0,1,2,3,4,5,6,7],pct=v=>v==null||!isFinite(v)?'
   ['sec','איך משתמשים בנכסים'],
   {l:'מלאי מתוך הנכסים',v:C.map(i=>R.inv[i]/R.ta[i]),f:pct,hi:0,n:'19%, ירדנו מ־32% ברבעון 5'},
   {l:'מכירות חיצוניות מתוך הנכסים',v:C.map(i=>R.ext[i]/R.ta[i]),f:pct,hi:1,n:'52%. ברבעון 5 היינו ב־22%'},
-  {l:'מו"פ ברבעון (אלפי SF)',v:C.map(i=>R.rd[i]),f:v=>`<bdi dir="ltr">${v}</bdi>`,hi:-1,n:'חברות 2, 5, 6 ו־7 הפסיקו להשקיע ברבעון האחרון'}
+  {l:'מו"פ ברבעון (אלפי SF)',v:C.map(i=>R.rd[i]),f:v=>`<bdi dir="ltr">${v}</bdi>`,hi:-1,n:'חברות 2, 5, 6 ו־7 לא השקיעו כלום ברבעון 8'}
  ];
  const ch=`<tr><th></th>${C.map(i=>`<th${i===2?' style="color:var(--acc)"':''}>${i===2?'אנחנו':'חברה '+(i+1)}</th>`).join('')}<th>הדירוג שלנו</th><th></th></tr>`;
  const rk=r=>{if(r.hi<0)return '';const ok=r.v.map((v,i)=>({v,i})).filter(o=>o.v!=null&&isFinite(o.v));if(!ok.some(o=>o.i===2))return '–';const rd=v=>Math.round(v*1000)/1000,me=rd(ok.find(o=>o.i===2).v);return `${ok.filter(o=>r.hi?rd(o.v)>me:rd(o.v)<me).length+1} מתוך ${ok.length}`};
